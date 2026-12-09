@@ -10,3 +10,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+/* Scan des sources des packages partagés (hors dossier applicatif) */
+@source "../../../../packages/ui/src";
+@source "../../../../packages/hooks/src";
+@source "../../../../packages/utils/src";

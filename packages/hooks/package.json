@@ -8,8 +8,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@university/types": "*",
-    "@university/utils": "*",
     "react": "^18.3.0"
   },
   "devDependencies": {

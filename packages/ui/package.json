@@ -8,7 +8,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@university/utils": "*",
     "class-variance-authority": "^0.7.0",
     "lucide-react": "^0.460.0",
     "react": "^18.3.0"

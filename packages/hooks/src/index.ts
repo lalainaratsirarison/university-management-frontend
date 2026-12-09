@@ -96,3 +96,80 @@ export function useOnClickOutside<T extends HTMLElement>(
     };
   }, [ref, handler]);
 }
+// === useTheme — dark/light avec persistance et respect système ===
+export type Theme = "light" | "dark";
+
+export function useTheme() {
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+      const stored = window.localStorage.getItem("inedit-theme");
+      if (stored === "light" || stored === "dark") return stored;
+    } catch { /* ignore */ }
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", theme === "dark");
+    try {
+      window.localStorage.setItem("inedit-theme", theme);
+    } catch { /* ignore */ }
+  }, [theme]);
+
+  const toggle = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
+  return { theme, setTheme, toggle };
+}
+
+// === useMediaQuery ===
+export function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = (e: MediaQueryListEvent) => setMatches(e.matches);
+    mq.addEventListener("change", onChange);
+    setMatches(mq.matches);
+    return () => mq.removeEventListener("change", onChange);
+  }, [query]);
+  return matches;
+}
+
+// === usePageMeta — titre + description de page (SEO) ===
+export function usePageMeta(title: string, description?: string) {
+  useEffect(() => {
+    document.title = title ? `${title} — INEDIT Université` : "INEDIT Université";
+    if (description) {
+      let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.name = "description";
+        document.head.appendChild(meta);
+      }
+      meta.content = description;
+    }
+  }, [title, description]);
+}
+
+// === useScrollReveal — ajoute une classe quand l'élément entre dans le viewport ===
+export function useScrollReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.classList.add("opacity-0", "translate-y-6");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            el.classList.remove("opacity-0", "translate-y-6");
+            el.classList.add("transition-all", "duration-700", "ease-out");
+            observer.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}

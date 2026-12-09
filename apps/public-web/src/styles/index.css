@@ -1,12 +1,13 @@
-@import "tailwindcss";
+/* Design System INEDIT Université */
+@import "@university/ui/styles/tokens.css";
 
-@theme {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --font-sans: "Inter", "system-ui", "-apple-system", "sans-serif";
+/* Palette de formes du hero (masque décoratif) */
+.hero-pattern {
+  background-image: radial-gradient(circle at 20% 20%, rgb(88 133 212 / 0.25), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgb(249 115 22 / 0.18), transparent 40%);
 }
 
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
+/* Scan des sources des packages partagés (hors dossier applicatif) */
+@source "../../../../packages/ui/src";
+@source "../../../../packages/hooks/src";
+@source "../../../../packages/utils/src";

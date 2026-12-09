@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderHook, act, waitFor } from "@testing-library/react";
+import { renderHook, act } from "@testing-library/react";
 import { useDebounce, useLocalStorage, usePagination, usePermission } from "../index";
 
 describe("useDebounce", () => {
@@ -34,6 +34,16 @@ describe("useDebounce", () => {
 });
 
 describe("useLocalStorage", () => {
+  let store: Record<string, string>;
+  beforeEach(() => {
+    store = {};
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => store[k] ?? null,
+      setItem: vi.fn((k: string, v: string) => { store[k] = v; }),
+      removeItem: vi.fn((k: string) => { delete store[k]; }),
+    });
+  });
+
   it("returns initial value when localStorage is empty", () => {
     const { result } = renderHook(() => useLocalStorage("test-key", "default"));
     expect(result.current[0]).toBe("default");

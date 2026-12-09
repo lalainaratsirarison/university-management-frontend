@@ -8,7 +8,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@university/types": "*",
     "axios": "^1.7.0"
   },
   "devDependencies": {

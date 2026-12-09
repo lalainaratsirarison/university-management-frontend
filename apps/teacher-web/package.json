@@ -10,11 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@university/ui": "*",
-    "@university/hooks": "*",
-    "@university/utils": "*",
-    "@university/types": "*",
-    "@university/api-client": "*",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "react-router-dom": "^6.28.0",
