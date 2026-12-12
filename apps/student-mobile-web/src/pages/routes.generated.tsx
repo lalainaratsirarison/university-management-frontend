@@ -1,4 +1,4 @@
-// Généré par scripts/convert-stitch.py
+// Généré depuis le manifeste des pages du projet
 import { Navigate, Route, Routes } from "react-router-dom";
 import MobileConnexionComponent from "./auth/uniportail_mobile_connexion";
 import MobileMesExamensConvocationsEtu05Component from "./examination/uniportail_mobile_mes_examens_convocations_etu_05";

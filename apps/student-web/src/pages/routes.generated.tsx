@@ -1,4 +1,4 @@
-// Généré par scripts/convert-stitch.py
+// Généré depuis le manifeste des pages du projet
 import { Navigate, Route, Routes } from "react-router-dom";
 import AssiduitDeLTudiantComponent from "./students/uniportail_assiduit_de_l_tudiant";
 import DocumentsAdministratifsDeLTudiantComponent from "./students/uniportail_documents_administratifs_de_l_tudiant";

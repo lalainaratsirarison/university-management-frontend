@@ -1,4 +1,4 @@
-// Généré par scripts/convert-stitch.py
+// Manifeste des pages du projet (source de vérité des routes)
 export const pages = [
   {
     "folder": "plateforme_de_gestion_tableau_de_bord",

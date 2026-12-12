@@ -1,4 +1,4 @@
-// Généré par scripts/convert-stitch.py
+// Généré depuis le manifeste des pages du projet
 import { Navigate, Route, Routes } from "react-router-dom";
 import FeuilleDAppelPrSencesEns04Component from "./attendance/uniportail_feuille_d_appel_pr_sences_ens_04";
 import MesCoursEmploiDuTempsEns02Component from "./scheduling/uniportail_mes_cours_emploi_du_temps_ens_02";

@@ -1,4 +1,4 @@
-// Généré par scripts/convert-stitch.py
+// Manifeste des pages du projet (source de vérité des routes)
 export const pages = [
   {
     "folder": "uniportail_feuille_d_appel_pr_sences_ens_04",

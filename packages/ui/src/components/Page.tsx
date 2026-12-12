@@ -1,9 +1,46 @@
 import type { ReactNode } from "react";
 import { cn } from "@university/utils";
+import { Sidebar } from "./Sidebar";
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn("mx-auto w-full max-w-[1600px] px-4 md:px-8", className)}>{children}</div>;
 }
+
+/** Coquille standard des pages métier : sidebar officielle + en-tête + contenu. */
+export function StandardPage({ title, description, domain, children, actions }: {
+  title: string;
+  description?: string;
+  domain?: string;
+  children?: ReactNode;
+  actions?: ReactNode;
+}) {
+  return (
+    <div className="min-h-screen bg-background">
+      <Sidebar active="dashboard" />
+      <div className="md:pl-20">
+        <Container className="py-6 pb-24 md:pb-10">
+          <PageHeader
+            title={title}
+            description={description}
+            actions={actions}
+            breadcrumb={
+              <Breadcrumb
+                items={[
+                  { label: "UniPortail", href: "/" },
+                  { label: domain ?? "Portail" },
+                  { label: title },
+                ]}
+              />
+            }
+          />
+          {children}
+        </Container>
+      </div>
+    </div>
+  );
+}
+
+
 
 export function PageHeader({ title, description, actions, breadcrumb }: {
   title: string;

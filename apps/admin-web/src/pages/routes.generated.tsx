@@ -1,4 +1,4 @@
-// Généré par scripts/convert-stitch.py
+// Généré depuis le manifeste des pages du projet
 import { Navigate, Route, Routes } from "react-router-dom";
 import PlateformeDeGestionTableauDeBordComponent from "./analytics/plateforme_de_gestion_tableau_de_bord";
 import AlertesSeuilsDAssiduitAdm73Component from "./attendance/uniportail_alertes_seuils_d_assiduit_adm_73";

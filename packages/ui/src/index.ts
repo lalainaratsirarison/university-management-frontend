@@ -1,4 +1,6 @@
 // Design System INEDIT Université — Campus Moderne
+// Composants extraits des catalogues Stitch (uniportail_composants_variants, menu_lateral).
+
 export { Button, type ButtonProps } from "./components/Button";
 export { Input, type InputProps } from "./components/Input";
 export { Badge, type BadgeProps } from "./components/Badge";
@@ -9,15 +11,19 @@ export {
   CardDescription,
   CardContent,
   CardFooter,
+  HeroCard,
+  ActionCard,
+  ListCard,
   StatCard,
-} from "./components/Card";
+  ProfileCard,
+  AvatarStack,
+} from "./components/Cards";
 export { Spinner, Skeleton, Alert, EmptyState, Toast } from "./components/Feedback";
 export { Modal, Tabs } from "./components/Overlay";
 export { DataTable, Pagination, type Column } from "./components/Data";
-export { Sidebar, type SidebarItem } from "./components/Sidebar";
-export { Select, Textarea, Checkbox, Toggle, Slider, MultiSelect, DatePicker, FileUpload } from "./components/FormControls";
 export {
   Container,
+  StandardPage,
   PageHeader,
   Breadcrumb,
   SectionHeading,
@@ -25,7 +31,27 @@ export {
   Logo,
   MaterialIcon,
 } from "./components/Page";
+export { Sidebar, type SidebarItem } from "./components/Sidebar";
+export {
+  MenuItem,
+  QuickAction,
+  ContextMenu,
+  ActionList,
+  SearchBar,
+  FilterBar,
+  SidebarExtended,
+  BottomNav,
+} from "./components/Navigation";
+export {
+  Tooltip,
+  Accordion,
+  RadioGroup,
+  CheckboxGroup,
+  ProgressBar,
+  StepProgress,
+  MiniChart,
+} from "./components/CatalogExtras";
+export { Select, Textarea, Checkbox, Toggle, Slider, MultiSelect, DatePicker, FileUpload } from "./components/FormControls";
 
-// Bibliothèques générées depuis les templates Stitch triés
+// Bibliothèques générées (modales, références design)
 export * from "./modals";
-// Les références design (catalogues) restent accessibles via `@university/ui/catalog`.

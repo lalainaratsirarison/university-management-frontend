@@ -9,7 +9,10 @@ describe("Button", () => {
 
   it("applies Campus Moderne variants", () => {
     const { rerender } = render(<Button variant="gold">Gold</Button>);
-    expect(screen.getByRole("button")).toHaveClass("bg-gold");
+    expect(screen.getByRole("button")).toHaveClass("bg-tertiary-fixed-dim");
+
+    rerender(<Button variant="coral">Corail</Button>);
+    expect(screen.getByRole("button")).toHaveClass("bg-secondary-container");
 
     rerender(<Button variant="danger">Danger</Button>);
     expect(screen.getByRole("button")).toHaveClass("bg-error");
