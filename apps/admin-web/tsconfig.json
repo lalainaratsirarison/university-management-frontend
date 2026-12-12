@@ -1,8 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src",
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
@@ -13,12 +11,5 @@
       "@university/api-client": ["../../packages/api-client/src"]
     }
   },
-  "include": ["src"],
-  "references": [
-    { "path": "../../packages/ui" },
-    { "path": "../../packages/hooks" },
-    { "path": "../../packages/utils" },
-    { "path": "../../packages/types" },
-    { "path": "../../packages/api-client" }
-  ]
+  "include": ["src"]
 }

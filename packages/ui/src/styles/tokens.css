@@ -1,0 +1,204 @@
+/*
+ * Campus Moderne — Design System INEDIT Université
+ * Source unique : templates/stitch_plateforme_de_gestion/campus_moderne/DESIGN.md
+ * Tailwind CSS v4 (CSS-first)
+ */
+
+@theme {
+  /* === Couleurs (bloc `colors` du DESIGN.md) === */
+  --color-surface: #f8f9fa;
+  --color-surface-dim: #d9dadb;
+  --color-surface-bright: #f8f9fa;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f4f5;
+  --color-surface-container: #edeeef;
+  --color-surface-container-high: #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #444748;
+  --color-inverse-surface: #2e3132;
+  --color-inverse-on-surface: #f0f1f2;
+  --color-outline: #747878;
+  --color-outline-variant: #c4c7c7;
+  --color-surface-tint: #5f5e5e;
+
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1c1b1b;
+  --color-on-primary-container: #858383;
+  --color-inverse-primary: #c8c6c5;
+
+  --color-secondary: #a23e1c;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fe835b;
+  --color-on-secondary-container: #711e00;
+
+  --color-tertiary: #000000;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #251a00;
+  --color-on-tertiary-container: #a47f00;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-primary-fixed: #e5e2e1;
+  --color-primary-fixed-dim: #c8c6c5;
+  --color-on-primary-fixed: #1c1b1b;
+  --color-on-primary-fixed-variant: #474646;
+  --color-secondary-fixed: #ffdbd0;
+  --color-secondary-fixed-dim: #ffb59e;
+  --color-on-secondary-fixed: #3a0b00;
+  --color-on-secondary-fixed-variant: #822706;
+  --color-tertiary-fixed: #ffdf94;
+  --color-tertiary-fixed-dim: #f1c031;
+  --color-on-tertiary-fixed: #251a00;
+  --color-on-tertiary-fixed-variant: #594400;
+
+  --color-background: #f8f9fa;
+  --color-on-background: #191c1d;
+  --color-surface-variant: #e1e3e4;
+
+  /* Accents « Brand & Style » (cartes fortes) */
+  --color-hero: #111111;
+  --color-action: #f47b54;
+  --color-gold: #f9c738;
+  --color-magenta: #e61e64;
+
+  /* === Typographie === */
+  --font-headline-lg: "Outfit", sans-serif;
+  --font-headline-lg-mobile: "Outfit", sans-serif;
+  --font-headline-md: "Outfit", sans-serif;
+  --font-headline-sm: "Outfit", sans-serif;
+  --font-title-md: "Plus Jakarta Sans", sans-serif;
+  --font-body-lg: "Plus Jakarta Sans", sans-serif;
+  --font-body-md: "Plus Jakarta Sans", sans-serif;
+  --font-body-sm: "Plus Jakarta Sans", sans-serif;
+  --font-label-lg: "Plus Jakarta Sans", sans-serif;
+  --font-label-sm: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-headline-lg-mobile--letter-spacing: -0.02em;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.015em;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--font-weight: 600;
+  --text-headline-sm--letter-spacing: -0.01em;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+  --text-label-sm--letter-spacing: 0.02em;
+
+  /* === Rayons, espacements === */
+  --radius-sm: 0.5rem;
+  --radius-DEFAULT: 1rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  --spacing-gutter: 1.5rem;
+  --spacing-margin: 2rem;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* === Ombres ambiantes === */
+  --shadow-ambient: 0 8px 24px rgba(17, 17, 17, 0.04);
+}
+
+/* Utilitaires présents dans les exports Stitch */
+@utility ambient-shadow {
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+}
+@utility ambient-shadow-sm {
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.04);
+}
+@utility ambient-shadow-lg {
+  box-shadow: 0 24px 48px rgba(17, 17, 17, 0.12);
+}
+@utility ambient-shadow-hover {
+  transition: box-shadow 200ms ease;
+  &:hover {
+    box-shadow: 0 12px 32px rgba(17, 17, 17, 0.1);
+  }
+}
+@utility shadow-ambient {
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+}
+@utility ambient-card {
+  @apply rounded-lg bg-surface-container-lowest ambient-shadow;
+}
+@utility ambient-card-shadow {
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+}
+@utility ambient-modal-shadow {
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.16);
+}
+@utility action-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-label-lg transition-colors;
+}
+@utility action-toast {
+  @apply fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-lg bg-hero px-5 py-3 font-label-sm text-on-primary ambient-shadow-lg;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-secondary-container);
+    outline-offset: 2px;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0b1226;
+  --color-on-background: #f0f1f2;
+  --color-surface: #10182a;
+  --color-surface-container-lowest: #16203a;
+  --color-surface-container-low: #131d33;
+  --color-surface-container: #16203a;
+  --color-on-surface: #f0f1f2;
+  --color-on-surface-variant: #b6bdc9;
+}

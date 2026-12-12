@@ -1,8 +1,25 @@
-// Composants UI partagés entre les applications frontend
-// Basés sur Tailwind CSS v4 + Radix UI primitives
-
+// Design System INEDIT Université — Campus Moderne
 export { Button, type ButtonProps } from "./components/Button";
 export { Input, type InputProps } from "./components/Input";
 export { Badge, type BadgeProps } from "./components/Badge";
-export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./components/Card";
-export { Spinner } from "./components/Spinner";
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  StatCard,
+} from "./components/Card";
+export { Spinner, Skeleton, Alert, EmptyState, Toast } from "./components/Feedback";
+export { Modal, Tabs } from "./components/Overlay";
+export { DataTable, Pagination, type Column } from "./components/Data";
+export {
+  Container,
+  PageHeader,
+  Breadcrumb,
+  SectionHeading,
+  Avatar,
+  Logo,
+  MaterialIcon,
+} from "./components/Page";

@@ -1,49 +1,49 @@
-import { cn } from "@university/utils";
 import { type ButtonHTMLAttributes, forwardRef } from "react";
+import { cn } from "@university/utils";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  variant?: "gold" | "dark" | "action" | "outline" | "ghost" | "danger";
   size?: "sm" | "md" | "lg";
   isLoading?: boolean;
 }
 
 const variantStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500",
-  secondary: "bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500",
-  outline: "border border-gray-300 bg-transparent text-gray-700 hover:bg-gray-50 focus:ring-gray-500",
-  ghost: "bg-transparent text-gray-700 hover:bg-gray-100 focus:ring-gray-500",
-  danger: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500",
+  gold: "bg-gold text-hero hover:bg-tertiary-fixed-dim",
+  dark: "bg-hero text-on-primary hover:bg-primary-container",
+  action: "bg-action text-white hover:bg-secondary",
+  outline: "border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low",
+  ghost: "bg-transparent text-on-surface hover:bg-surface-container",
+  danger: "bg-error text-on-error hover:bg-on-error-container",
 };
 
 const sizeStyles: Record<NonNullable<ButtonProps["size"]>, string> = {
-  sm: "px-3 py-1.5 text-sm",
-  md: "px-4 py-2 text-sm",
-  lg: "px-6 py-3 text-base",
+  sm: "h-8 px-4 text-label-sm",
+  md: "h-10 px-6 text-label-lg",
+  lg: "h-11 px-8 text-label-lg",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", isLoading, disabled, children, ...props }, ref) => {
-    return (
-      <button
-        ref={ref}
-        disabled={disabled || isLoading}
-        className={cn(
-          "inline-flex items-center justify-center rounded-md font-medium transition-colors",
-          "focus:outline-none focus:ring-2 focus:ring-offset-2",
-          "disabled:opacity-50 disabled:cursor-not-allowed",
-          variantStyles[variant],
-          sizeStyles[size],
-          className
-        )}
-        {...props}
-      >
-        {isLoading ? (
-          <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-        ) : null}
-        {children}
-      </button>
-    );
-  }
+  ({ className, variant = "dark", size = "md", isLoading, disabled, children, ...props }, ref) => (
+    <button
+      ref={ref}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
+      className={cn(
+        "inline-flex items-center justify-center gap-2 rounded-full font-label-lg transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container focus-visible:ring-offset-2",
+        "disabled:pointer-events-none disabled:opacity-50",
+        variantStyles[variant],
+        sizeStyles[size],
+        className
+      )}
+      {...props}
+    >
+      {isLoading ? (
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+      ) : null}
+      {children}
+    </button>
+  )
 );
 
 Button.displayName = "Button";

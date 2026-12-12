@@ -1,6 +1,37 @@
 // Hooks personnalisés partagés entre les applications frontend
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
+
+/** Thème clair/sombre persisté dans localStorage. */
+export function useTheme() {
+  const [stored, setStored] = useLocalStorage<"light" | "dark">("inedit-theme", "light");
+  const [theme, setTheme] = useState<"light" | "dark">(stored);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    setStored(theme);
+  }, [theme, setStored]);
+
+  const toggle = useCallback(() => setTheme((t) => (t === "light" ? "dark" : "light")), []);
+  return { theme, setTheme, toggle };
+}
+
+/** Media query réactive (SSR-safe). */
+export function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(() =>
+    typeof window === "undefined" ? false : window.matchMedia(query).matches
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
+    setMatches(mql.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, [query]);
+
+  return matches;
+}
 
 // === useDebounce ===
 export function useDebounce<T>(value: T, delay: number = 300): T {

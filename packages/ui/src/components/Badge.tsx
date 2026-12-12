@@ -1,27 +1,26 @@
+import type { HTMLAttributes } from "react";
 import { cn } from "@university/utils";
-import { type HTMLAttributes } from "react";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  variant?: "default" | "success" | "warning" | "danger" | "info";
+  tone?: "neutral" | "success" | "warning" | "danger" | "accent" | "magenta";
 }
 
-const variantStyles: Record<NonNullable<BadgeProps["variant"]>, string> = {
-  default: "bg-gray-100 text-gray-800",
-  success: "bg-green-100 text-green-800",
-  warning: "bg-yellow-100 text-yellow-800",
-  danger: "bg-red-100 text-red-800",
-  info: "bg-blue-100 text-blue-800",
+const tones: Record<NonNullable<BadgeProps["tone"]>, string> = {
+  neutral: "bg-surface-container text-on-surface-variant",
+  success: "bg-[#e7f6ec] text-[#166534]",
+  warning: "bg-tertiary-fixed text-on-tertiary-fixed-variant",
+  danger: "bg-error-container text-on-error-container",
+  accent: "bg-secondary-fixed text-on-secondary-fixed-variant",
+  magenta: "bg-[#fce7f1] text-magenta",
 };
 
-export function Badge({ className, variant = "default", ...props }: BadgeProps) {
+export function Badge({ tone = "neutral", className, children, ...props }: BadgeProps) {
   return (
     <span
-      className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
-        variantStyles[variant],
-        className
-      )}
+      className={cn("inline-flex items-center gap-1 rounded-full px-3 py-1 font-label-sm", tones[tone], className)}
       {...props}
-    />
+    >
+      {children}
+    </span>
   );
 }
