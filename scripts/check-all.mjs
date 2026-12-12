@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 
-const apps = ["public-web", "admin-web", "student-web", "teacher-web"];
+const apps = ["public-web", "admin-web", "student-web", "teacher-web", "student-mobile-web"];
 const command = process.argv[2] ?? "typecheck";
 
 if (command === "typecheck") {

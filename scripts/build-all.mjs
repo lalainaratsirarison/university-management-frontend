@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 
-const apps = ["public-web", "admin-web", "student-web", "teacher-web"];
+const apps = ["public-web", "admin-web", "student-web", "teacher-web", "student-mobile-web"];
 
 for (const app of apps) {
   console.log(`\n=== Building ${app} ===`);

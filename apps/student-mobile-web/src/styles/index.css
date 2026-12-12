@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "@university/ui/styles/tokens.css";
+
+@source "../../../../packages/ui/src/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--color-background);
+}

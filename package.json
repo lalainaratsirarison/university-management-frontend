@@ -8,6 +8,7 @@
     "dev:admin": "npm run dev --prefix apps/admin-web",
     "dev:student": "npm run dev --prefix apps/student-web",
     "dev:teacher": "npm run dev --prefix apps/teacher-web",
+    "dev:mobile": "npm run dev --prefix apps/student-mobile-web",
     "build": "node scripts/build-all.mjs",
     "typecheck": "node scripts/check-all.mjs typecheck",
     "test": "vitest run",
