@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS = ("admin-web", "student-web", "teacher-web", "student-mobile-web")
+CONTENT_FILE = ROOT / "scripts" / "page-content.json"
+CONTENT = json.loads(CONTENT_FILE.read_text(encoding="utf-8")) if CONTENT_FILE.exists() else {}
 
 
 def read_manifest(app: str) -> list[dict]:
@@ -33,31 +35,94 @@ def safe_text(value: str) -> str:
     return value.replace("\ufffd", "-").replace("\x00", "").strip()
 
 
+def esc(value: str) -> str:
+    return safe_text(str(value)).replace("\\", "\\\\").replace('"', '\\"')
+
+
 def page_source(page: dict) -> str:
-    title = safe_text(page["title"]).replace('"', '\\"')
-    domain = safe_text(page["domain"]).replace('"', '\\"')
+    title = esc(page["title"])
+    domain = esc(page["domain"])
     folder = page["folder"]
     component = page["component"]
+    config = CONTENT.get(folder, {})
+    description = esc(config.get("description", "Gerez les informations et les actions de ce module depuis un espace clair et structure."))
+
+    imports = ["StandardPage", "StatCard"]
+    blocks: list[str] = []
+
+    hero = config.get("hero")
+    if hero:
+        imports.append("HeroCard")
+        blocks.append(
+            '<HeroCard\n'
+            f'          label="{esc(hero["label"])}"\n'
+            f'          value="{esc(hero["value"])}"\n'
+            f'          hint="{esc(hero.get("hint", ""))}"\n'
+            f'          icon="{esc(hero.get("icon", "school"))}"\n'
+            '        />'
+        )
+
+    stats = config.get("stats", [
+        {"label": "Elements", "value": "0", "icon": "data_object"},
+        {"label": "En attente", "value": "0", "icon": "schedule", "tone": "gold"},
+        {"label": "Alertes", "value": "0", "icon": "notifications", "tone": "coral"},
+    ])
+    stat_lines = "\n".join(
+        f'          <StatCard label="{esc(s["label"])}" value="{esc(s["value"])}"'
+        f' icon="{esc(s.get("icon", "data_object"))}"'
+        + (f' tone="{esc(s["tone"])}"' if s.get("tone") else "")
+        + " />"
+        for s in stats
+    )
+    blocks.append(f'      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">\n{stat_lines}\n      </div>')
+
+    action = config.get("action")
+    if action or not config.get("items"):
+        imports.append("Button")
+    if not config.get("items"):
+        imports.append("EmptyState")
+    if action:
+        imports.append("ActionCard")
+        blocks.append(
+            '<ActionCard\n'
+            f'          badge="{esc(action.get("badge", ""))}"\n'
+            f'          title="{esc(action["title"])}"\n'
+            f'          description="{esc(action.get("description", ""))}"\n'
+            f'          icon="{esc(action.get("icon", "arrow_forward"))}"\n'
+            f'          action={{<Button variant="dark" size="sm">{esc(action.get("button", "Ouvrir"))}</Button>}}\n'
+            '        />'
+        )
+
+    items = config.get("items")
+    if items:
+        imports.append("ListCard")
+        item_lines = "\n".join(
+            f'          <ListCard title="{esc(i["title"])}" subtitle="{esc(i.get("subtitle", ""))}"'
+            f' meta="{esc(i.get("meta", ""))}" indicator="{esc(i.get("indicator", ""))}" />'
+            for i in items
+        )
+        blocks.append(f'      <div className="mt-6 space-y-3">\n{item_lines}\n      </div>')
+    else:
+        blocks.append(
+            '      <div className="mt-6">\n'
+            '        <EmptyState\n'
+            '          icon={<span className="material-symbols-outlined">cloud_upload</span>}\n'
+            '          title="Pret a etre connecte"\n'
+            '          description="Les donnees proviendront des endpoints backend via le client API."\n'
+            '          action={<Button variant="gold" icon="add">Nouvelle action</Button>}\n'
+            '        />\n'
+            '      </div>'
+        )
+
+    import_line = "import { " + ", ".join(dict.fromkeys(imports)) + ' } from "@university/ui";'
+    body = "\n".join(f'      {b}' if b.startswith("<") else b for b in blocks)
     return (
-        f'/* Page définie dans le projet — référence visuelle: references/stitch/{folder}/screen.png */\n'
-        'import { StandardPage, StatCard, Button, EmptyState } from "@university/ui";\n\n'
+        f'/* Page definie dans le projet — reference visuelle: references/stitch/{folder}/screen.png */\n'
+        f'{import_line}\n\n'
         f'export default function {component}() {{\n'
         '  return (\n'
-        f'    <StandardPage title="{title}" domain="{domain}"\n'
-        f'      description="Gerez les informations et les actions de ce module depuis un espace clair et structure.">\n'
-        '      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">\n'
-        '        <StatCard label="Elements" value="0" icon="data_object" />\n'
-        '        <StatCard label="En attente" value="0" icon="schedule" tone="gold" />\n'
-        '        <StatCard label="Alertes" value="0" icon="notifications" tone="coral" />\n'
-        '      </div>\n'
-        '      <div className="mt-6">\n'
-        '        <EmptyState\n'
-        '          icon={<span className="material-symbols-outlined">cloud_upload</span>}\n'
-        '          title="Prêt à être connecté"\n'
-        '          description="Les données proviendront des endpoints backend via le client API."\n'
-        '          action={<Button variant="gold" icon="add">Nouvelle action</Button>}\n'
-        '        />\n'
-        '      </div>\n'
+        f'    <StandardPage title="{title}" domain="{domain}" description="{description}">\n'
+        f'{body}\n'
         '    </StandardPage>\n'
         '  );\n'
         '}\n'

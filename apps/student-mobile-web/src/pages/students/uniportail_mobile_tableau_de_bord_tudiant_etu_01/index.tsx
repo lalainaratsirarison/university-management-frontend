@@ -1,22 +1,22 @@
-/* Page définie dans le projet — référence visuelle: references/stitch/uniportail_mobile_tableau_de_bord_tudiant_etu_01/screen.png */
-import { StandardPage, StatCard, Button, EmptyState } from "@university/ui";
+/* Page definie dans le projet — reference visuelle: references/stitch/uniportail_mobile_tableau_de_bord_tudiant_etu_01/screen.png */
+import { StandardPage, StatCard, HeroCard, ListCard } from "@university/ui";
 
 export default function MobileTableauDeBordTudiantEtu01Component() {
   return (
-    <StandardPage title="UniPortail — Tableau de bord Étudiant" domain="students"
-      description="Gerez les informations et les actions de ce module depuis un espace clair et structure.">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <StatCard label="Elements" value="0" icon="data_object" />
-        <StatCard label="En attente" value="0" icon="schedule" tone="gold" />
-        <StatCard label="Alertes" value="0" icon="notifications" tone="coral" />
-      </div>
-      <div className="mt-6">
-        <EmptyState
-          icon={<span className="material-symbols-outlined">cloud_upload</span>}
-          title="Prêt à être connecté"
-          description="Les données proviendront des endpoints backend via le client API."
-          action={<Button variant="gold" icon="add">Nouvelle action</Button>}
+    <StandardPage title="UniPortail — Tableau de bord Étudiant" domain="students" description="Votre tableau de bord etudiant, optimise pour le mobile.">
+      <HeroCard
+          label="Semestre 2"
+          value="Bonjour, Camille"
+          hint="L3 Informatique — N 22401842"
+          icon="person_outline"
         />
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <StatCard label="Moyenne" value="14,8 / 20" icon="trending_up" />
+          <StatCard label="Assiduite" value="96 %" icon="verified" tone="gold" />
+      </div>
+      <div className="mt-6 space-y-3">
+          <ListCard title="Algorithmique Avancee (CM)" subtitle="10h00 - 12h00 — Amphitheatre A" meta="Aujourd'hui" indicator="CM" />
+          <ListCard title="TP Note Algorithme" subtitle="Publie il y a 2 jours" meta="Note" indicator="17,0/20" />
       </div>
     </StandardPage>
   );
