@@ -1,50 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_num_rotation_automatique_adm_22/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function NumRotationAutomatiqueAdm22Component() {
   return (
     <>
-    <aside className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface dark:bg-inverse-surface">
-      <div className="flex flex-col items-center gap-8">
-        <a className="flex flex-col items-center gap-1 group" href="#" title="UniPortail — Administration">
-          <div className="w-11 h-11 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm shadow-sm group-hover:scale-105 transition-all duration-200">
-            {"U"}
-          </div>
-        </a>
-        <nav aria-label="Navigation principale" className="flex flex-col items-center gap-3">
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" data-icon="dashboard" href="#" title="Tableau de bord">
-            <span className="material-symbols-outlined">
-              dashboard
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" data-icon="school" href="#" title="Étudiants">
-            <span className="material-symbols-outlined">
-              school
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" data-icon="calendar_month" href="#" title="Emploi du temps">
-            <span className="material-symbols-outlined">
-              calendar_month
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" data-icon="grading" href="#" title="Notes & Examens">
-            <span className="material-symbols-outlined">
-              grading
-            </span>
-          </a>
-        </nav>
-      </div>
-      <div className="flex flex-col items-center gap-3">
-        <a aria-current="page" className="w-12 h-12 rounded-2xl flex items-center justify-center bg-surface-container-lowest text-primary dark:text-inverse-primary font-bold shadow-[0_8px_24px_rgba(17,17,17,0.06)] transition-all duration-200" data-icon="settings" href="#" title="Paramètres">
-          <span className="material-symbols-outlined" style={{"fontVariationSettings": "'FILL' 1"}}>
-            settings
-          </span>
-        </a>
-        <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" data-icon="logout" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined">
-            logout
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="dashboard" />
     <nav aria-label="Navigation mobile" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-4 py-2 flex items-center justify-around shadow-[0_-4px_20px_rgba(17,17,17,0.06)]">
       <a className="flex flex-col items-center gap-0.5 py-1 px-2 text-on-surface-variant" data-icon="dashboard" href="#">
         <span className="material-symbols-outlined text-[22px]">

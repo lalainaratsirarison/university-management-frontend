@@ -4,6 +4,10 @@
  * Tailwind CSS v4 (CSS-first)
  */
 
+/* Les exports Stitch utilisent les variantes `dark:`. On les pilote avec
+   notre propre attribut data-theme (et non prefers-color-scheme du système). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   /* === Couleurs (bloc `colors` du DESIGN.md) === */
   --color-surface: #f8f9fa;
@@ -127,13 +131,13 @@
   --radius-xl: 3rem;
   --radius-full: 9999px;
 
-  --spacing-gutter: 1.5rem;
-  --spacing-margin: 2rem;
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
+  --space-gutter: 1.5rem;
+  --space-margin: 2rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
 
   /* === Ombres ambiantes === */
   --shadow-ambient: 0 8px 24px rgba(17, 17, 17, 0.04);

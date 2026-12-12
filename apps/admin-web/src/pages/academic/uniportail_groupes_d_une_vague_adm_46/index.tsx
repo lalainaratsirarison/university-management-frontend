@@ -1,48 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_groupes_d_une_vague_adm_46/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function GroupesDUneVagueAdm46Component() {
   return (
     <>
-    <aside className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface dark:bg-inverse-surface">
-      <div className="flex flex-col items-center gap-space-lg">
-        <a className="w-11 h-11 rounded-2xl bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold tracking-tight transition-all duration-200 hover:scale-105" href="#" title="UniPortail">
-          {"U"}
-        </a>
-        <nav aria-label="Navigation principale" className="flex flex-col items-center gap-space-md mt-4">
-          <a className="group relative w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Tableau de bord">
-            <span className="material-symbols-outlined text-[22px]">
-              dashboard
-            </span>
-          </a>
-          <a className="group relative w-12 h-12 rounded-2xl flex items-center justify-center bg-surface-container-lowest text-primary dark:text-inverse-primary font-bold ambient-shadow transition-all duration-200" href="#" title="Étudiants">
-            <span className="material-symbols-outlined text-[22px]" style={{"fontVariationSettings": "'FILL' 1"}}>
-              school
-            </span>
-          </a>
-          <a className="group relative w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Emploi du temps">
-            <span className="material-symbols-outlined text-[22px]">
-              calendar_month
-            </span>
-          </a>
-          <a className="group relative w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Notes & Examens">
-            <span className="material-symbols-outlined text-[22px]">
-              grading
-            </span>
-          </a>
-        </nav>
-      </div>
-      <div className="flex flex-col items-center gap-space-sm">
-        <a className="w-11 h-11 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Paramètres">
-          <span className="material-symbols-outlined text-[22px]">
-            settings
-          </span>
-        </a>
-        <a className="w-11 h-11 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-error hover:bg-error-container/40 transition-all duration-200" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined text-[22px]">
-            logout
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="dashboard" />
     <div className="md:pl-20 min-h-screen flex flex-col pb-24 md:pb-12">
       <header className="sticky top-0 z-30 bg-surface/90 backdrop-blur-md">
         <div className="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto gap-4">

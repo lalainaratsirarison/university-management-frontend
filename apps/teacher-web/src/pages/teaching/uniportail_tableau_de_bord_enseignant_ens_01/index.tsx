@@ -1,61 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_tableau_de_bord_enseignant_ens_01/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function TableauDeBordEnseignantEns01Component() {
   return (
     <>
-    <aside className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface-container-low rounded-r-lg">
-      <a className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary text-on-primary font-headline-sm text-headline-sm tracking-tight transition-all duration-200 hover:scale-105" href="#" title="UniPortail">
-        {"U"}
-      </a>
-      <nav aria-label="Navigation principale" className="flex flex-col items-center gap-3 w-full px-3">
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl bg-surface-container-lowest text-primary font-bold ambient-shadow transition-all duration-200" href="#" title="Tableau de bord">
-          <span className="material-symbols-outlined" style={{"fontVariationSettings": "'FILL' 1"}}>
-            dashboard
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Mes cours">
-          <span className="material-symbols-outlined">
-            menu_book
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Enseignements">
-          <span className="material-symbols-outlined">
-            co_present
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Présences">
-          <span className="material-symbols-outlined">
-            fact_check
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Notes">
-          <span className="material-symbols-outlined">
-            grading
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Examens">
-          <span className="material-symbols-outlined">
-            assignment
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Profil">
-          <span className="material-symbols-outlined">
-            person
-          </span>
-        </a>
-      </nav>
-      <div className="flex flex-col items-center gap-3 w-full px-3">
-        <a className="flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Paramètres">
-          <span className="material-symbols-outlined">
-            settings
-          </span>
-        </a>
-        <a className="flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-all duration-200" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined">
-            logout
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="dashboard" />
     <div className="md:pl-20 min-h-screen pb-24 md:pb-12">
       <header className="bg-surface sticky top-0 z-30">
         <div className="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto gap-4">

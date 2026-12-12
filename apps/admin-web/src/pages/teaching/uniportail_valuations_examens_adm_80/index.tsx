@@ -1,66 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_valuations_examens_adm_80/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function ValuationsExamensAdm80Component() {
   return (
     <>
-    <aside aria-label="Navigation principale" className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface dark:bg-inverse-surface">
-      <div className="flex flex-col items-center gap-1">
-        <a className="w-11 h-11 rounded-2xl bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm tracking-tight transition-all duration-200 hover:scale-105" href="#" title="UniPortail · Administration">
-          {"U"}
-        </a>
-      </div>
-      <nav className="flex flex-col items-center gap-4">
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Tableau de bord">
-          <span className="material-symbols-outlined text-[22px]" data-icon="dashboard">
-            dashboard
-          </span>
-          <span className="sr-only">
-            Tableau de bord
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Étudiants">
-          <span className="material-symbols-outlined text-[22px]" data-icon="school">
-            school
-          </span>
-          <span className="sr-only">
-            Étudiants
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Emploi du temps">
-          <span className="material-symbols-outlined text-[22px]" data-icon="calendar_month">
-            calendar_month
-          </span>
-          <span className="sr-only">
-            Emploi du temps
-          </span>
-        </a>
-        <a aria-current="page" className="group relative flex items-center justify-center w-12 h-12 rounded-2xl bg-surface-container-lowest ambient-shadow text-primary dark:text-inverse-primary font-bold transition-all duration-200" href="#" title="Notes & Examens">
-          <span className="material-symbols-outlined text-[22px]" data-icon="grading" data-weight="fill" style={{"fontVariationSettings": "'FILL' 1"}}>
-            grading
-          </span>
-          <span className="sr-only">
-            Notes & Examens
-          </span>
-        </a>
-      </nav>
-      <div className="flex flex-col items-center gap-3">
-        <a className="flex items-center justify-center w-11 h-11 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Paramètres">
-          <span className="material-symbols-outlined text-[20px]" data-icon="settings">
-            settings
-          </span>
-          <span className="sr-only">
-            Paramètres
-          </span>
-        </a>
-        <a className="flex items-center justify-center w-11 h-11 rounded-2xl text-on-surface-variant dark:text-surface-variant hover:text-error hover:bg-error-container/40 transition-all duration-200" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined text-[20px]" data-icon="logout">
-            logout
-          </span>
-          <span className="sr-only">
-            Déconnexion
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="dashboard" />
     <div className="md:pl-20 min-h-screen flex flex-col pb-24 md:pb-12">
       <header className="sticky top-0 z-30 bg-surface/90 backdrop-blur-md">
         <div className="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto">

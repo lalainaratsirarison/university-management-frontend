@@ -14,6 +14,7 @@ export {
 export { Spinner, Skeleton, Alert, EmptyState, Toast } from "./components/Feedback";
 export { Modal, Tabs } from "./components/Overlay";
 export { DataTable, Pagination, type Column } from "./components/Data";
+export { Sidebar, type SidebarItem } from "./components/Sidebar";
 export { Select, Textarea, Checkbox, Toggle, Slider, MultiSelect, DatePicker, FileUpload } from "./components/FormControls";
 export {
   Container,

@@ -1,48 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_mon_profil_pr_f_rences/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function MonProfilPrFRencesComponent() {
   return (
     <>
-    <aside className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface dark:bg-inverse-surface">
-      <div className="flex flex-col items-center gap-space-xs">
-        <a className="w-11 h-11 rounded-DEFAULT bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm transition-all duration-200 hover:scale-105" href="#" title="UniPortail — Administration">
-          {"U"}
-        </a>
-      </div>
-      <nav aria-label="Navigation principale" className="flex flex-col items-center gap-space-md">
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Tableau de bord">
-          <span className="material-symbols-outlined">
-            dashboard
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Étudiants">
-          <span className="material-symbols-outlined">
-            school
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Emploi du temps">
-          <span className="material-symbols-outlined">
-            calendar_month
-          </span>
-        </a>
-        <a className="group relative flex items-center justify-center w-12 h-12 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Notes & Examens">
-          <span className="material-symbols-outlined">
-            grading
-          </span>
-        </a>
-      </nav>
-      <div className="flex flex-col items-center gap-space-sm">
-        <a aria-current="page" className="flex items-center justify-center w-12 h-12 rounded-DEFAULT bg-surface-container-lowest ambient-shadow text-primary dark:text-inverse-primary font-bold transition-all duration-200" href="#" title="Paramètres">
-          <span className="material-symbols-outlined" style={{"fontVariationSettings": "'FILL' 1"}}>
-            settings
-          </span>
-        </a>
-        <a className="flex items-center justify-center w-12 h-12 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:text-error hover:bg-error-container/40 transition-all duration-200" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined">
-            logout
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="dashboard" />
     <div className="md:pl-20 min-h-screen flex flex-col pb-24 md:pb-12">
       <header className="bg-surface dark:bg-inverse-surface sticky top-0 z-30">
         <div className="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto gap-4">

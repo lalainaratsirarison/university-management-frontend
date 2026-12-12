@@ -1,48 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_vagues_d_une_classe_adm_45/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function VaguesDUneClasseAdm45Component() {
   return (
     <>
-    <aside className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface dark:bg-inverse-surface">
-      <div className="flex flex-col items-center gap-8">
-        <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center">
-          <img className="w-full h-full object-cover" data-alt="Portrait éditorial du Doyen de l'université dans un bureau lumineux et contemporain, vêtu d'un blazer sombre sur une chemise claire, lumière naturelle douce, esthétique minimaliste et chaleureuse avec des tons neutres et une pointe de corail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj_b1jQRKGOIGSLqFiBjC3gqi85mjOPBxC-MZM_3Luth2m9e_meV2vtBhbOIGf-tbKWb1PiSQC_RJ2ShI6Kw6w7cdPt93ZscllIFtGRHV3qp0mwgrFZ34dV7UNNpyZU1rLsTgxgW1F2J_Em8_ZMi85AsKVjBVfzFQpTFYI3ARjJhSnEp5bWN9w5DUKCqVlIlSurB9ijM37g7jF8mJnMvmmqqz-PueboENeXmrGAeQ" />
-        </div>
-        <nav aria-label="Navigation principale" className="flex flex-col items-center gap-4">
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Tableau de bord">
-            <span className="material-symbols-outlined">
-              dashboard
-            </span>
-          </a>
-          <a aria-current="page" className="w-12 h-12 rounded-2xl flex items-center justify-center bg-surface-container-lowest ambient-shadow text-primary dark:text-inverse-primary font-bold hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Étudiants">
-            <span className="material-symbols-outlined" style={{"fontVariationSettings": "'FILL' 1"}}>
-              school
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Emploi du temps">
-            <span className="material-symbols-outlined">
-              calendar_month
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Notes & Examens">
-            <span className="material-symbols-outlined">
-              grading
-            </span>
-          </a>
-        </nav>
-      </div>
-      <div className="flex flex-col items-center gap-4">
-        <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Paramètres">
-          <span className="material-symbols-outlined">
-            settings
-          </span>
-        </a>
-        <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-error hover:bg-error-container transition-all duration-200" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined">
-            logout
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="dashboard" />
     <div className="md:pl-20 min-h-screen flex flex-col pb-24 md:pb-12">
       <header className="bg-surface dark:bg-inverse-surface sticky top-0 z-30">
         <div className="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto gap-4">

@@ -12,8 +12,10 @@ Le nom du dossier Stitch reste l'identifiant de la page.
 """
 
 import json
+import os
 import re
 import shutil
+import time
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -81,6 +83,29 @@ CATALOG_NAMES = {
     "uniportail_animations_d_entr_e_transitions_gsap_style": "AnimationsEntreeTransitionsCatalog",
     "uniportail_animations_de_chargement_tats_dynamiques_1": "AnimationsChargementEtatsDynamiquesCatalog",
 }
+
+
+def remove_tree(path: Path) -> None:
+    """Suppression tolérante aux verrous Windows / HMR Vite."""
+    if not path.exists():
+        return
+    for _ in range(6):
+        try:
+            shutil.rmtree(path)
+            return
+        except OSError:
+            for root, dirs, files in os.walk(path, topdown=False):
+                for name in files:
+                    try:
+                        (Path(root) / name).unlink()
+                    except OSError:
+                        pass
+                for name in dirs:
+                    try:
+                        (Path(root) / name).rmdir()
+                    except OSError:
+                        pass
+            time.sleep(0.15)
 
 
 def js_string(value: str) -> str:
@@ -190,7 +215,7 @@ def component_name(folder: str) -> str:
 
 
 def status_of(folder: str) -> str:
-    if folder in CATALOG_MERGED or "superadmin" in folder:
+    if folder in CATALOG_MERGED or folder == "menu_lateral" or "superadmin" in folder:
         return "deferred"
     if folder in CATALOG_NAMES:
         return "catalog"
@@ -263,10 +288,9 @@ def main() -> None:
         if pages_root.exists():
             for child in pages_root.iterdir():
                 if child.is_dir():
-                    shutil.rmtree(child)
+                    remove_tree(child)
     for lib in (ROOT / "packages/ui/src/modals", ROOT / "packages/ui/src/catalog", ROOT / "packages/ui/src/mobile"):
-        if lib.exists():
-            shutil.rmtree(lib)
+        remove_tree(lib)
 
     for folder_dir in sorted(TEMPLATES.iterdir()):
         if not folder_dir.is_dir():
@@ -289,11 +313,41 @@ def main() -> None:
         inner = re.sub(r"<!--.*?-->", "", inner, flags=re.S)
         parser = BodyParser()
         parser.feed(inner)
-        jsx = "\n".join(emit(c, 2) for c in parser.root.children)
+
+        # Les pages desktop utilisent le menu latéral officiel (template menu_lateral)
+        # au lieu de la sidebar propre à chaque export Stitch.
+        app_for_page = app_of(folder)
+        use_sidebar = status == "page" and app_for_page != "student-mobile-web"
+        children: list[Node] = []
+        inserted_sidebar = False
+        for child in parser.root.children:
+            css_class = child.attrs.get("class", "")
+            if (
+                use_sidebar
+                and child.tag == "aside"
+                and "fixed" in css_class
+                and ("w-20" in css_class or "w-16" in css_class)
+            ):
+                children.append(Node("#sidebar"))
+                inserted_sidebar = True
+            else:
+                children.append(child)
+        jsx_lines = []
+        for child in children:
+            if child.tag == "#sidebar":
+                active = "calendar" if "scheduling" in domain_of(folder) else (
+                    "messaging" if domain_of(folder) == "communication" else "dashboard"
+                )
+                jsx_lines.append(f'    <Sidebar active="{active}" />')
+            else:
+                jsx_lines.append(emit(child, 2))
+        jsx = "\n".join(jsx_lines)
 
         name = component_name(folder)
+        import_line = 'import { Sidebar } from "@university/ui";\n' if inserted_sidebar else ""
         content = (
             f"/* Généré depuis templates/stitch_plateforme_de_gestion/{folder}/code.html — {status}. */\n"
+            f"{import_line}"
             f"export default function {name}() {{\n  return (\n    <>\n{jsx}\n    </>\n  );\n}}\n"
         )
 

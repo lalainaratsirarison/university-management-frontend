@@ -1,48 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_calendrier_acad_mique_adm_41/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function CalendrierAcadMiqueAdm41Component() {
   return (
     <>
-    <aside className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface dark:bg-inverse-surface">
-      <div className="flex flex-col items-center gap-8">
-        <a className="w-11 h-11 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center transition-all duration-200 hover:scale-105" href="#" title="UniPortail — Administration">
-          <img alt="Portrait du Doyen de l'université" className="w-full h-full object-cover" data-alt="Portrait éditorial minimaliste d'un doyen d'université souriant, lumière naturelle douce, fond neutre gris clair, style campus moderne et professionnel avec palette noir, blanc et touches de corail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIWHoHtzds5woJG3J7rP0xTRriGETzD0DFmKvQCj0SOUIFjlQmtH5zma07JOPP2RiyjuMf_7xhsjHkmKVb7_3HMIEb0rLiulhSbLN2lsAhWkeB6Eh5Ht50kUPSfqLXBqfRo0ZPy5DP7vaVhwcp1Gd3XZbO3Y0bktl7i8h6jYmjbhEArbXLp7i08tcHu39Xgng5MQiXrsz_Gm4ANCMPz3TkZYZsW8VqQaEs-Ox7t5Q" />
-        </a>
-        <nav aria-label="Navigation principale" className="flex flex-col items-center gap-4">
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Tableau de bord">
-            <span className="material-symbols-outlined">
-              dashboard
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Étudiants">
-            <span className="material-symbols-outlined">
-              school
-            </span>
-          </a>
-          <a aria-current="page" className="w-12 h-12 rounded-2xl flex items-center justify-center bg-surface-container-lowest ambient-shadow text-primary dark:text-inverse-primary font-bold transition-all duration-200" href="#" title="Emploi du temps">
-            <span className="material-symbols-outlined" style={{"fontVariationSettings": "'FILL' 1"}}>
-              calendar_month
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Notes & Examens">
-            <span className="material-symbols-outlined">
-              grading
-            </span>
-          </a>
-        </nav>
-      </div>
-      <div className="flex flex-col items-center gap-3">
-        <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-all duration-200" href="#" title="Paramètres">
-          <span className="material-symbols-outlined">
-            settings
-          </span>
-        </a>
-        <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-error hover:bg-error-container/40 transition-all duration-200" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined">
-            logout
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="dashboard" />
     <nav aria-label="Navigation mobile" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest ambient-shadow px-4 py-2 flex items-center justify-around">
       <a className="flex flex-col items-center gap-1 py-1.5 px-3 rounded-2xl text-on-surface-variant" href="#">
         <span className="material-symbols-outlined text-[22px]">

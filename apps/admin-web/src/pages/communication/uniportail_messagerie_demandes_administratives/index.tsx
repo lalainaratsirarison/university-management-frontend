@@ -1,48 +1,9 @@
 /* Généré depuis templates/stitch_plateforme_de_gestion/uniportail_messagerie_demandes_administratives/code.html — page. */
+import { Sidebar } from "@university/ui";
 export default function MessagerieDemandesAdministrativesComponent() {
   return (
     <>
-    <aside className="hidden md:flex flex-col items-center justify-between py-8 w-20 h-screen fixed left-0 top-0 z-40 bg-surface-container-low rounded-r-lg">
-      <div className="flex flex-col items-center gap-space-lg">
-        <div className="w-11 h-11 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center ambient-shadow">
-          <img className="w-full h-full object-cover" data-alt="Portrait éditorial minimaliste du Doyen de l'université dans un bureau lumineux moderne. L'éclairage doux met en valeur un costume sombre élégant sur un fond blanc et gris clair épuré, reflétant une esthétique universitaire contemporaine et chaleureuse." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXxVelQpeqzruSBMaP4kG97jj4c7WdLWawkkPCJlgGA8BkRHFLVLhk49rJ8Q7rg3atb0MSFICcQia-Egepkr07-r4zcyj8Jud8rwXPjC0Ux4YkjjhI98huxan5ut8vjscNSoC6050swsqf2t4KltUd2blTXe4_j3BIsHZ9un0kV6uRVsL7DDQW3kJdC8RthGRPZkeSMiC9Rf8LMApkKmQmskMPYUTHsKn8zf49Kqc" />
-        </div>
-        <nav aria-label="Navigation principale" className="flex flex-col items-center gap-space-md mt-4">
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Tableau de bord">
-            <span className="material-symbols-outlined">
-              dashboard
-            </span>
-          </a>
-          <a aria-current="page" className="w-12 h-12 rounded-2xl flex items-center justify-center bg-surface-container-lowest text-primary font-bold ambient-shadow transition-all duration-200" href="#" title="Étudiants">
-            <span className="material-symbols-outlined" style={{"fontVariationSettings": "'FILL' 1"}}>
-              school
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Emploi du temps">
-            <span className="material-symbols-outlined">
-              calendar_month
-            </span>
-          </a>
-          <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Notes & Examens">
-            <span className="material-symbols-outlined">
-              grading
-            </span>
-          </a>
-        </nav>
-      </div>
-      <div className="flex flex-col items-center gap-space-sm">
-        <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-all duration-200" href="#" title="Paramètres">
-          <span className="material-symbols-outlined">
-            settings
-          </span>
-        </a>
-        <a className="w-12 h-12 rounded-2xl flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-all duration-200" href="#" title="Déconnexion">
-          <span className="material-symbols-outlined">
-            logout
-          </span>
-        </a>
-      </div>
-    </aside>
+    <Sidebar active="messaging" />
     <div className="md:pl-20 min-h-screen flex flex-col pb-20 md:pb-0">
       <header className="bg-surface sticky top-0 z-30">
         <div className="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-7xl mx-auto">
