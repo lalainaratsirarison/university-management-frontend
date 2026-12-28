@@ -11,7 +11,9 @@ import { ProfilePage } from "./pages/ProfilePage";
 import { TeachingPage } from "./pages/TeachingPage";
 import { SchedulePage } from "./pages/SchedulePage";
 import { AttendancePage } from "./pages/AttendancePage";
-import { GradesPage } from "./pages/GradesPage";
+import { AttendanceSheetPage } from "./pages/AttendanceSheetPage";
+import { EvaluationsPage } from "./pages/EvaluationsPage";
+import { EvaluationGradesPage } from "./pages/EvaluationGradesPage";
 import { ExamsPage } from "./pages/ExamsPage";
 
 export default function App() {
@@ -27,7 +29,10 @@ export default function App() {
               <Route path={teacherNavigation.teaching.to} element={<TeachingPage />} />
               <Route path={teacherNavigation.schedule.to} element={<SchedulePage />} />
               <Route path={teacherNavigation.attendance.to} element={<AttendancePage />} />
-              <Route path={teacherNavigation.grades.to} element={<GradesPage />} />
+              <Route path="/presences/seances/:id" element={<AttendanceSheetPage />} />
+              <Route path={teacherNavigation.evaluations.to} element={<EvaluationsPage />} />
+              <Route path="/evaluations/:id/notes" element={<EvaluationGradesPage />} />
+              <Route path="/notes" element={<Navigate to="/evaluations" replace />} />
               <Route path={teacherNavigation.exams.to} element={<ExamsPage />} />
               <Route path="/profil" element={<ProfilePage />} />
               <Route path="*" element={<NotFoundPage />} />
