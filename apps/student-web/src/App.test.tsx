@@ -120,3 +120,11 @@ it("affiche sur l’accueil les notes publiées, sans moyenne figée", async () 
   expect(screen.getByText("27 / 30")).toBeInTheDocument();
   expect(screen.queryByText("Moyenne générale")).not.toBeInTheDocument();
 });
+
+it.each(["/", "/notes"])("signale des notes illisibles au lieu d’annoncer qu’il n’y en a pas (%s)", async (path) => {
+  localStorage.setItem(evaluationsKey, "{abîmé");
+  renderApp(path);
+  await signIn();
+  expect(await screen.findByText("Les notes n’ont pas pu être chargées.")).toBeInTheDocument();
+  expect(screen.queryByText("Aucune note publiée")).not.toBeInTheDocument();
+});
