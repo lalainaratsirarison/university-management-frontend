@@ -1,5 +1,8 @@
+import { teacherName } from "@university/mocks/teachers/teacherModels";
 import { PortalPreferences } from "../../../shared/PortalPreferences";
+import { useTeacher } from "../useTeacher";
 
 export function ProfilePage() {
-  return <PortalPreferences name="Prof. Marc Laurent" />;
+  const teacher = useTeacher();
+  return <PortalPreferences name={teacherName(teacher)} />;
 }

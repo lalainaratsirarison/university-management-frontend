@@ -5,12 +5,14 @@ import { Alert, Badge, Button, Dialog, ItemList, Panel, Select, Textarea } from 
 import { AcademicDashboard } from "../../../shared/AcademicDashboard";
 
 import { grades } from "../mocks/grades";
+import { useStudent } from "../useStudent";
 
 export function DashboardPage() {
+  const student = useStudent();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   return <>
-    <AcademicDashboard title="Bonjour, Camille Dupont" description="Vous avez 3 cours prévus aujourd’hui et 2 nouvelles notes publiées."
+    <AcademicDashboard title={"Bonjour, " + student.name} description="Vous avez 3 cours prévus aujourd’hui et 2 nouvelles notes publiées."
       action={<Button variant="secondary" onClick={() => { setSubmitted(false); setOpen(true); }}><FileText size={18} aria-hidden="true" />Demander un document</Button>}
       metrics={[
         { label: "Cours aujourd’hui", value: "3 séances", note: "4h30 au total", icon: Clock3 },

@@ -15,6 +15,6 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./tests/setup.ts"],
-    include: ["packages/**/*.test.{ts,tsx}", "apps/admin-web/src/**/*.test.tsx"],
+    include: ["packages/**/*.test.{ts,tsx}", "apps/*/src/**/*.test.tsx"],
   },
 });

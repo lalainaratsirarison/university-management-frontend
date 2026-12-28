@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { PageHeader, Panel, Select, useTheme } from "@university/ui";
 
 function Preferences() {
@@ -19,6 +18,5 @@ export function PortalPreferences({ name }: { name: string }) {
   return <div className="ui-dashboard">
     <PageHeader title="Profil et préférences" description={name} />
     <Preferences />
-    <Link to="/login">Ouvrir l’écran de connexion</Link>
   </div>;
 }

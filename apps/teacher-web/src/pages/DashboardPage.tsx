@@ -4,13 +4,16 @@ import { Link } from "react-router-dom";
 import { Alert, Badge, Button, Dialog, Input, ItemList, Panel, Progress, Textarea } from "@university/ui";
 import { AcademicDashboard } from "../../../shared/AcademicDashboard";
 
+import { teacherName } from "@university/mocks/teachers/teacherModels";
 import { exams } from "../mocks/exams";
+import { useTeacher } from "../useTeacher";
 
 export function DashboardPage() {
+  const teacher = useTeacher();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   return <>
-    <AcademicDashboard title="Bonjour, Prof. Marc Laurent" description="Vous avez 3 séances aujourd’hui et 24 copies en attente de notation."
+    <AcademicDashboard title={"Bonjour, " + teacherName(teacher)} description="Vous avez 3 séances aujourd’hui et 24 copies en attente de notation."
       action={<Button variant="secondary" onClick={() => { setSubmitted(false); setOpen(true); }}><Plus size={18} aria-hidden="true" />Nouvelle annonce</Button>}
       metrics={[
         { label: "Cours aujourd’hui", value: "3 séances", note: "4h30 au total", icon: Clock3 },

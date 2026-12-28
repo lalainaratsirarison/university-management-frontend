@@ -1,5 +1,7 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@university/ui";
+import { studentSession } from "@university/mocks/session/portalSessions";
+import { PortalSessionProvider, RequirePortalSession } from "../../shared/session/PortalSession";
 import { StudentLayout } from "./layouts/StudentLayout";
 import { studentNavigation } from "./layouts/studentNavigation";
 import { DashboardPage } from "./pages/DashboardPage";
@@ -15,19 +17,24 @@ import { RequestsPage } from "./pages/RequestsPage";
 export default function App() {
   return (
     <ThemeProvider>
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route element={<StudentLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path={studentNavigation.courses.to} element={<CoursesPage />} />
-          <Route path={studentNavigation.schedule.to} element={<SchedulePage />} />
-          <Route path={studentNavigation.grades.to} element={<GradesPage />} />
-          <Route path={studentNavigation.exams.to} element={<ExamsPage />} />
-          <Route path={studentNavigation.requests.to} element={<RequestsPage />} />
-          <Route path="/profil" element={<ProfilePage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <PortalSessionProvider demo={studentSession}>
+        <Routes>
+          <Route path="/connexion" element={<LoginPage />} />
+          <Route path="/login" element={<Navigate to="/connexion" replace />} />
+          <Route element={<RequirePortalSession />}>
+            <Route element={<StudentLayout />}>
+              <Route index element={<DashboardPage />} />
+              <Route path={studentNavigation.courses.to} element={<CoursesPage />} />
+              <Route path={studentNavigation.schedule.to} element={<SchedulePage />} />
+              <Route path={studentNavigation.grades.to} element={<GradesPage />} />
+              <Route path={studentNavigation.exams.to} element={<ExamsPage />} />
+              <Route path={studentNavigation.requests.to} element={<RequestsPage />} />
+              <Route path="/profil" element={<ProfilePage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </PortalSessionProvider>
     </ThemeProvider>
   );
 }
