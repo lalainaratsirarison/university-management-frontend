@@ -1,9 +1,8 @@
 import { EmptyState, Panel } from "@university/ui";
-import { useAdmin } from "../../layouts/AdminLayout";
+import type { Account } from "@university/mocks/accounts/models";
 import type { Evaluation } from "@university/mocks/evaluations/evaluationModels";
 
-export function EvaluationHistory({ item }: { item: Evaluation }) {
-  const { accounts } = useAdmin();
+export function EvaluationHistory({ item, accounts }: { item: Evaluation; accounts: readonly Account[] }) {
   const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" });
   return <Panel title="Journal de l’évaluation">
     {item.history.length ? <ol className="admin-structure-list">{item.history.map((entry) => {

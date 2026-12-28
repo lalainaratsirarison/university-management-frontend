@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Alert, Button, Dialog, Input, Toggle } from "@university/ui";
 import type { NamedUnit } from "@university/mocks/academic-structure/structureModels";
 
-export const field = (data: FormData, name: string) => String(data.get(name) ?? "");
+export { field } from "../../../../shared/formField";
 
 export function StructureEditor({ title, unit, allowArchive = true, children, onClose, onSave }: {
   title: string;

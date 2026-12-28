@@ -1,27 +1,37 @@
 import { useState } from "react";
 import { Alert, Button, Dialog, Input } from "@university/ui";
-import { field } from "../academic-structure/StructureEditor";
-import { useAdmin } from "../../layouts/AdminLayout";
+import { field } from "../formField";
 import { evaluationTransitions, type Evaluation, type EvaluationStatus } from "@university/mocks/evaluations/evaluationModels";
 import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
+
+export interface GradeAccess {
+  actorId: string;
+  canEdit: boolean;
+  canCancel: boolean;
+  canValidate: boolean;
+  canPublish: boolean;
+  canCorrect: boolean;
+}
+export type GradeOperations = Pick<typeof mockEvaluations, "transition" | "saveGrades" | "correct">;
 
 const actions: Record<EvaluationStatus, string> = {
   draft: "Brouillon", entry: "Ouvrir la saisie", review: "Soumettre à vérification", validated: "Valider les notes",
   published: "Publier les notes", locked: "Verrouiller les notes", cancelled: "Annuler l’évaluation",
 };
 
-export function EvaluationWorkflow({ item, unsaved, onChange }: {
-  item: Evaluation; unsaved?: boolean; onChange: (item: Evaluation, message: string) => void;
+export function EvaluationWorkflow({ item, access, operations = mockEvaluations, unsaved, onChange }: {
+  item: Evaluation; access: GradeAccess; operations?: Pick<GradeOperations, "transition">; unsaved?: boolean; onChange: (item: Evaluation, message: string) => void;
 }) {
-  const { profile, canEditEvaluations, canValidateGrades, canPublishGrades } = useAdmin();
+  const { actorId, canEdit, canCancel, canValidate, canPublish } = access;
   const [selected, setSelected] = useState<EvaluationStatus>();
   const [error, setError] = useState("");
   const allowed: readonly EvaluationStatus[] = evaluationTransitions[item.status];
   const options = allowed.filter((next) => {
-    if (next === "entry") return item.status === "draft" ? canEditEvaluations : canValidateGrades;
-    if (next === "review" || next === "cancelled") return canEditEvaluations;
-    if (next === "validated") return canValidateGrades;
-    return canPublishGrades;
+    if (next === "entry") return item.status === "draft" ? canEdit : canValidate;
+    if (next === "review") return canEdit;
+    if (next === "cancelled") return canCancel;
+    if (next === "validated") return canValidate;
+    return canPublish;
   });
   const label = (status: EvaluationStatus) => status === "entry" && item.status !== "draft" ? "Renvoyer en saisie" : actions[status];
   const reasonRequired = selected === "cancelled" || (selected === "entry" && item.status !== "draft");
@@ -32,7 +42,7 @@ export function EvaluationWorkflow({ item, unsaved, onChange }: {
       <form className="ui-form" onSubmit={(event) => {
         event.preventDefault();
         try {
-          onChange(mockEvaluations.transition(item.id, item.revision, selected, profile.id, field(new FormData(event.currentTarget), "reason")),
+          onChange(operations.transition(item.id, item.revision, selected, actorId, field(new FormData(event.currentTarget), "reason")),
             selected === "published" ? "Notes publiées." : selected === "locked" ? "Notes verrouillées." : "État de l’évaluation mis à jour.");
           setSelected(undefined);
         } catch (failure) { setError((failure as Error).message); }

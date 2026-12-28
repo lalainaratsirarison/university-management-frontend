@@ -1,10 +1,11 @@
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select } from "@university/ui";
-import { academicDate, enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { Alert, Badge, Breadcrumb, Button, Input, PageHeader, Panel, Select } from "@university/ui";
+import { enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { mockSchedule, schedulePlan } from "@university/mocks/scheduling/mockSchedule";
-import { addDays, dayOfWeek, isDay, monday, planStatuses, weekdays } from "@university/mocks/scheduling/scheduleModels";
+import { isDay, monday, planStatuses } from "@university/mocks/scheduling/scheduleModels";
 import { ScheduleLinks, ScheduleYearSelect, useScheduleYear } from "../features/scheduling/ScheduleNavigation";
 import { useAdmin } from "../layouts/AdminLayout";
+import { WeekAgenda } from "../../../shared/scheduling/WeekAgenda";
 
 export function SchedulePage() {
   const scope = useScheduleYear();
@@ -24,11 +25,9 @@ export function SchedulePage() {
   const requestedDate = params.get("date") ?? "";
   const date = isDay(requestedDate) ? requestedDate : year.start;
   const first = monday(date);
-  const days = Array.from({ length: 7 }, (_, index) => addDays(first, index));
-  const week = entries.filter((entry) => days.includes(entry.date) && (!room || entry.roomId === room)
+  const visible = entries.filter((entry) => (!room || entry.roomId === room)
     && (!teacher || entry.teacherId === teacher) && (!course || entry.offerId === course)
-    && (!cohort || entry.targets.some(({ cohortId }) => cohortId === cohort)))
-    .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+    && (!cohort || entry.targets.some(({ cohortId }) => cohortId === cohort)));
   const query = "?annee=" + encodeURIComponent(year.id);
   const editable = canEditSchedule && !selectedVersion && plan.status === "draft" && enrollmentYears().includes(year.id);
   const filter = (key: string, value: string) => {
@@ -70,28 +69,12 @@ export function SchedulePage() {
         next.delete("classe"); next.delete("enseignement"); setParams(next, { replace: true });
       }}>Afficher tous les enseignements et classes</Button>}
     </Panel>
-    <div className="ui-panel-header">
-      <h2>Semaine du {academicDate(first)} au {academicDate(days[6])}</h2>
-      <div className="ui-inline">
-        <Button size="sm" variant="outline" onClick={() => filter("date", addDays(first, -7))}>Semaine précédente</Button>
-        <Button size="sm" variant="outline" onClick={() => filter("date", addDays(first, 7))}>Semaine suivante</Button>
-      </div>
-    </div>
-    {week.length ? <div className="admin-schedule-days">{days.map((day) => {
-      const rows = week.filter((entry) => entry.date === day);
-      return <Panel key={day} title={weekdays[dayOfWeek(day)] + " " + day.slice(-2)}>
-        {rows.length ? rows.map((entry) => <article className="admin-schedule-entry" key={entry.id}>
-          <small>{entry.start}–{entry.end} · {entry.roomLabel}</small>
-          <strong>{canReadOffers ? <Link to={"/enseignements/" + entry.offerId}>{entry.subject}</Link> : entry.subject}</strong>
-          <p>{entry.activity} · {entry.teacherName}</p>
-          <small>{entry.targets.map(({ label }) => label).join(", ")}</small>
-          {entry.status !== "scheduled" && <Badge variant={entry.status === "cancelled" ? "danger" : "warning"}>
-            {entry.status === "cancelled" ? "Annulée" : "Reportée"}
-          </Badge>}
-          {editable && entry.status !== "cancelled" && <Link to={"/emploi-du-temps/occurrences/" + entry.id + query}>Modifier la séance</Link>}
-          {canReadAttendance && published.has(entry.id) && <Link to={"/presences/seances/" + entry.id}>Feuille d’appel</Link>}
-        </article>) : <p className="ui-muted">Aucune séance</p>}
-      </Panel>;
-    })}</div> : <EmptyState title="Aucune séance pour cette semaine" description="Choisissez une autre semaine ou ajustez les filtres." />}
+    <WeekAgenda first={first} entries={visible} onWeekChange={(date) => filter("date", date)}
+      emptyHint="Choisissez une autre semaine ou ajustez les filtres."
+      subjectLink={canReadOffers ? (entry) => "/enseignements/" + entry.offerId : undefined}
+      actions={(entry) => <>
+        {editable && entry.status !== "cancelled" && <Link to={"/emploi-du-temps/occurrences/" + entry.id + query}>Modifier la séance</Link>}
+        {canReadAttendance && published.has(entry.id) && <Link to={"/presences/seances/" + entry.id}>Feuille d’appel</Link>}
+      </>} />
   </div>;
 }

@@ -1,13 +1,21 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, Input, PageHeader, Panel, type Column } from "@university/ui";
-import { field } from "../academic-structure/StructureEditor";
+import type { Account } from "@university/mocks/accounts/models";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { AttendanceMarkFields } from "./AttendanceMarkFields";
-import { AttendanceLinks } from "./AttendanceNavigation";
 import { durationMinutes, formatMark, justified, sheetStatuses, type AttendanceActor, type AttendanceMark, type AttendanceRow, type PublishedOccurrence } from "@university/mocks/attendance/attendanceModels";
 import { mockAttendance, occurrenceRoster, publishedOccurrences } from "@university/mocks/attendance/mockAttendance";
-import { useAdmin } from "../../layouts/AdminLayout";
+import { field } from "../formField";
+
+export interface AttendanceAccess {
+  actor: AttendanceActor;
+  canRecord: boolean;
+  canCancel: boolean;
+  canValidate: boolean;
+  canCorrect: boolean;
+}
+export type AttendanceOperations = Pick<typeof mockAttendance, "open" | "saveMarks" | "transition" | "correct">;
 
 interface ExamAttendanceView {
   paperId: string;
@@ -19,9 +27,16 @@ interface ExamAttendanceView {
   open: (actor: AttendanceActor) => ReturnType<typeof mockAttendance.list>;
 }
 
-export function AttendanceSheetView({ id, exam }: { id: string; exam?: ExamAttendanceView }) {
-  const { profile, canEditAttendance, canValidateAttendance, canCorrectAttendance, canReadStudents, accounts } = useAdmin();
-  const actor = { id: profile.id, roles: profile.roles };
+export function AttendanceSheetView({ id, access, accounts, exam, operations = mockAttendance, studentLink, navigation }: {
+  id: string;
+  access: AttendanceAccess;
+  accounts: readonly Account[];
+  exam?: ExamAttendanceView;
+  operations?: AttendanceOperations;
+  studentLink?: (id: string) => string;
+  navigation?: ReactNode;
+}) {
+  const { actor, canRecord, canCancel, canValidate, canCorrect } = access;
   const [data, setData] = useState(mockAttendance.list);
   const source = exam?.source ?? publishedOccurrences().find(({ occurrence }) => occurrence.id === id);
   const sheet = data.sheets.find(({ occurrence, examPaperId }) => occurrence.id === id && examPaperId === exam?.paperId);
@@ -38,8 +53,8 @@ export function AttendanceSheetView({ id, exam }: { id: string; exam?: ExamAtten
   const rescheduled = sheet && maintained && (source.occurrence.date !== occurrence.date || source.occurrence.start !== occurrence.start
     || source.occurrence.end !== occurrence.end || source.occurrence.roomId !== occurrence.roomId);
   const live = status === "open" || status === "inProgress";
-  const editable = live && maintained && canEditAttendance;
-  const correctable = (status === "closed" || status === "validated") && canCorrectAttendance && (!exam || exam.correctable);
+  const editable = live && maintained && canRecord;
+  const correctable = (status === "closed" || status === "validated") && canCorrect && (!exam || exam.correctable);
   const minutes = durationMinutes(occurrence.start, occurrence.end);
   const marks = draft ?? sheet?.rows ?? [];
   const rows: AttendanceRow[] = sheet?.rows ?? (exam?.candidates ?? (source ? occurrenceRoster(source) : []))
@@ -62,7 +77,7 @@ export function AttendanceSheetView({ id, exam }: { id: string; exam?: ExamAtten
   }
   const columns: Column<AttendanceRow>[] = [
     { id: "student", label: "Étudiant", render: (row) => <div className="ui-item-copy">
-      <strong>{canReadStudents ? <Link to={"/etudiants/" + row.studentId}>{row.name}</Link> : row.name}</strong><small>{row.studentId}</small>
+      <strong>{studentLink ? <Link to={studentLink(row.studentId)}>{row.name}</Link> : row.name}</strong><small>{row.studentId}</small>
     </div> },
     { id: "presence", label: "Présence", render: (row) => {
       const mark = byId.get(row.studentId) ?? row;
@@ -90,14 +105,14 @@ export function AttendanceSheetView({ id, exam }: { id: string; exam?: ExamAtten
       context={<Badge variant={status === "validated" ? "success" : "default"}>{sheetStatuses[status]}</Badge>}
       action={<div className="ui-inline">
         {exam && <Button variant="outline" onClick={() => window.print()}>Imprimer la liste</Button>}
-        {status === "planned" && maintained && canEditAttendance &&
-          <Button disabled={!rows.length} onClick={() => run(() => exam ? exam.open(actor) : mockAttendance.open(id, actor), "Appel ouvert.")}>Ouvrir l’appel</Button>}
-        {live && maintained && canEditAttendance && <Button disabled={Boolean(draft)} onClick={() => openAction("close")}>Clôturer l’appel</Button>}
-        {status === "closed" && maintained && canValidateAttendance && <Button onClick={() => openAction("validate")}>Valider l’appel</Button>}
-        {!exam && sheet && status !== "validated" && status !== "cancelled" && canEditAttendance &&
+        {status === "planned" && maintained && canRecord &&
+          <Button disabled={!rows.length} onClick={() => run(() => exam ? exam.open(actor) : operations.open(id, actor), "Appel ouvert.")}>Ouvrir l’appel</Button>}
+        {live && maintained && canRecord && <Button disabled={Boolean(draft)} onClick={() => openAction("close")}>Clôturer l’appel</Button>}
+        {status === "closed" && maintained && canValidate && <Button onClick={() => openAction("validate")}>Valider l’appel</Button>}
+        {!exam && sheet && status !== "validated" && status !== "cancelled" && canCancel &&
           <Button variant="outline" onClick={() => openAction("cancel")}>Annuler l’appel</Button>}
       </div>} />
-    {!exam && <AttendanceLinks />}
+    {!exam && navigation}
     {!exam && sheet && !maintained && <Alert tone="info">La dernière version du planning ne maintient plus cette séance.</Alert>}
     {exam && !sheet && !exam.editable && <Alert tone="info">L’appel pourra être ouvert au démarrage de la session.</Alert>}
     {rescheduled && <Alert tone="info">Le planning a changé après l’ouverture de l’appel. La feuille conserve la date et le créneau enregistrés à l’ouverture.</Alert>}
@@ -107,7 +122,7 @@ export function AttendanceSheetView({ id, exam }: { id: string; exam?: ExamAtten
       {editable && <div className="ui-inline">
         <Button variant="outline" onClick={() => setDraft(marks.map((mark) => mark.status === "pending"
           ? { ...mark, status: "present", minutes: 0 } : mark))}>Marquer présents les non renseignés</Button>
-        <Button disabled={!draft} onClick={() => run(() => mockAttendance.saveMarks(id, marks, actor), "Feuille d’appel enregistrée.")}>Enregistrer les présences</Button>
+        <Button disabled={!draft} onClick={() => run(() => operations.saveMarks(id, marks, actor), "Feuille d’appel enregistrée.")}>Enregistrer les présences</Button>
       </div>}
       {rows.length ? <DataTable caption="Étudiants de la feuille d’appel" rows={rows} columns={columns} rowKey={({ studentId }) => studentId} />
         : <EmptyState title="Aucun étudiant affecté" description="Vérifiez les inscriptions de la classe, de la vague ou du groupe." />}
@@ -136,7 +151,7 @@ export function AttendanceSheetView({ id, exam }: { id: string; exam?: ExamAtten
       <form className="ui-form" onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        if (run(() => mockAttendance.transition(id, action, actor, field(form, "reason")),
+        if (run(() => operations.transition(id, action, actor, field(form, "reason")),
           action === "close" ? "Appel clôturé." : action === "validate" ? "Appel validé." : "Appel annulé.")) setAction(undefined);
       }}>
         {action === "cancel" ? <Input label="Motif de l’annulation" name="reason" required maxLength={200} /> :
@@ -151,7 +166,7 @@ export function AttendanceSheetView({ id, exam }: { id: string; exam?: ExamAtten
       <form className="ui-form" onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        if (run(() => mockAttendance.correct(id, correction, field(form, "reason"), actor), "Correction enregistrée.", true)) setCorrection(undefined);
+        if (run(() => operations.correct(id, correction, field(form, "reason"), actor), "Correction enregistrée.", true)) setCorrection(undefined);
       }}>
         <AttendanceMarkFields mark={correction} name={correction.name} duration={minutes} onChange={(mark) => setCorrection({ ...correction, ...mark })} />
         <Input label="Motif de la correction" name="reason" required maxLength={200} />

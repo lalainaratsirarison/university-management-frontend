@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, EmptyState, PageHeader, Panel } from "@university/ui";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
-import { EvaluationHistory } from "../../features/evaluations/EvaluationHistory";
-import { EvaluationWorkflow } from "../../features/evaluations/EvaluationWorkflow";
+import { EvaluationHistory } from "../../../../shared/evaluations/EvaluationHistory";
+import { EvaluationWorkflow } from "../../../../shared/evaluations/EvaluationWorkflow";
+import { useGradeView } from "../../features/evaluations/useGradeView";
 import { evaluationStatuses, isReleased } from "@university/mocks/evaluations/evaluationModels";
 import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 import { useAdmin } from "../../layouts/AdminLayout";
@@ -16,6 +17,7 @@ export function EvaluationDetailPage() {
 function EvaluationDetail({ id }: { id: string }) {
   const { state } = useLocation();
   const { canEditEvaluations, canReadOffers } = useAdmin();
+  const { access, accounts } = useGradeView();
   const [item, setItem] = useState(() => mockEvaluations.list().find((entry) => entry.id === id));
   const [message, setMessage] = useState(typeof state?.message === "string" ? state.message : "");
   if (!item) return <EmptyState title="Évaluation introuvable" action={<Link to="/evaluations">Voir les évaluations</Link>} />;
@@ -38,8 +40,8 @@ function EvaluationDetail({ id }: { id: string }) {
         <div><dt>Équipe</dt><dd>{item.teachers.join(", ") || "—"}</dd></div>
       </dl>
       {item.description && <p>{item.description}</p>}
-      <EvaluationWorkflow item={item} onChange={(next, text) => { setItem(next); setMessage(text); }} />
+      <EvaluationWorkflow item={item} access={access} onChange={(next, text) => { setItem(next); setMessage(text); }} />
     </Panel>
-    <EvaluationHistory item={item} />
+    <EvaluationHistory item={item} accounts={accounts} />
   </div>;
 }
