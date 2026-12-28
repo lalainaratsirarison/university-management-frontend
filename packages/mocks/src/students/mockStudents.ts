@@ -1,4 +1,5 @@
 import { academicErrors, identityErrors, normalizeIdentity, type NewStudent, type StudentIdentity } from "./studentInputs";
+import { studentAccountId } from "../accounts/fixtures";
 import { mockAudit } from "../audit/mockAudit";
 import { mockAcademicYears } from "../academic-years/mockAcademicYears";
 import { mockAcademicStructure, programsForEnrollment } from "../academic-structure/mockAcademicStructure";
@@ -51,7 +52,7 @@ const records: readonly Student[] = fixtures.map(([id, name, faculty, level, sta
   };
   const emailName = name.normalize("NFD").replace(/\p{Diacritic}/gu, "").replaceAll(" ", ".").toLowerCase();
   return {
-    id, name, email: emailName + "@etu.example.test", phone: index % 3 === 0 ? null : "+261 00 00 000 " + String(index).padStart(2, "0"),
+    id, accountId: id === "ETU-2602121" ? studentAccountId : undefined, name, email: emailName + "@etu.example.test", phone: index % 3 === 0 ? null : "+261 00 00 000 " + String(index).padStart(2, "0"),
     birthDate: (2006 - level) + "-05-" + String(index + 10).padStart(2, "0"),
     city: index % 2 ? "Antsirabe" : "Antananarivo", status, scholarship, grades,
     enrollments: [enrollment, ...Array.from({ length: level - 1 }, (_, offset): Enrollment => {

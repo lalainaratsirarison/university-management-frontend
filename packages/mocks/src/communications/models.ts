@@ -3,7 +3,7 @@ export const announcementPriorities = { low: "Faible", normal: "Normale", high: 
 export const announcementStatuses = { draft: "Brouillon", review: "À relire", scheduled: "Programmée", published: "Publiée", expired: "Expirée", archived: "Archivée" } as const;
 export type AnnouncementStatus = keyof typeof announcementStatuses;
 export type Recipient = `account:${string}` | `teacher:${string}` | `student:${string}`;
-export const demoStudentRecipient: Recipient = "student:ETU-2401842";
+export const demoStudentRecipient: Recipient = "student:ETU-2602121";
 export const demoTeacherRecipient: Recipient = "teacher:ENS-0001";
 
 export const audienceKinds = { everyone: "Tout le campus", staff: "Personnel", students: "Tous les étudiants", teachers: "Tous les enseignants",

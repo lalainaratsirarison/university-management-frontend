@@ -1,4 +1,4 @@
-import { initialAccounts } from "./fixtures";
+import { initialAccounts, studentAccountId } from "./fixtures";
 import { accountName, type Account, type AccountDetails, type NewAccount } from "./models";
 import { mockAudit } from "../audit/mockAudit";
 import { mockRoles } from "../roles/mockRoles";
@@ -7,7 +7,10 @@ const storageKey = "inedit.admin.demo.accounts.v1";
 
 function readAccounts(): Account[] {
   const saved = localStorage.getItem(storageKey);
-  return saved ? JSON.parse(saved) as Account[] : [...initialAccounts];
+  if (!saved) return [...initialAccounts];
+  const accounts = JSON.parse(saved) as Account[];
+  const student = initialAccounts.find(({ id }) => id === studentAccountId)!;
+  return accounts.some(({ id, email }) => id === student.id || email === student.email) ? accounts : [...accounts, student];
 }
 
 function writeAccounts(accounts: Account[]) {

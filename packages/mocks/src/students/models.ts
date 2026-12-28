@@ -60,6 +60,7 @@ export interface Attendance {
 
 export interface Student {
   id: string;
+  accountId?: string;
   name: string;
   email: string;
   phone: string | null;

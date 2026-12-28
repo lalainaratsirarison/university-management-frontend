@@ -2,6 +2,8 @@ import { departments, type Account } from "./models";
 
 export const adminId = "ADM-001";
 export const directorId = "ADM-002";
+export const studentAccountId = "ETU-000";
+export const teacherAccountId = "ADM-008";
 
 function sample(
   id: string,
@@ -37,5 +39,8 @@ export const initialAccounts: readonly Account[] = [
   sample("ADM-007", "Miora", "Rabe", "miora.rabe@example.test", "SCOLARITE", departments[5], {
     status: "EN_ATTENTE", twoFactor: false, lastLogin: null,
   }),
-  sample("ADM-008", "Marc", "Laurent", "marc.laurent@example.test", "ENSEIGNANT", departments[1]),
+  sample(teacherAccountId, "Marc", "Laurent", "marc.laurent@example.test", "ENSEIGNANT", departments[1]),
+  sample(studentAccountId, "Mialy", "Rajaona", "mialy.rajaona@etu.example.test", "ETUDIANT", departments[1], {
+    twoFactor: false, lastLogin: null,
+  }),
 ];
