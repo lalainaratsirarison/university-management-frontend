@@ -1,2 +1,8 @@
 @import "../../../../packages/ui/src/styles/index.css";
 @import "../../../shared/styles/records.css";
+
+/* Sans largeur minimale, les cellules coupent les mots sur un téléphone ; le tableau défile alors horizontalement. */
+.student-cell { min-width: 9rem; }
+
+/* Le champ de fichier natif garde sinon sa largeur intrinsèque et déborde de la fenêtre à 375 px. */
+.ui-file, .ui-file input { min-width: 0; max-width: 100%; }
