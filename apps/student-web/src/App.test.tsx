@@ -1,9 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, configure, fireEvent, render, screen } from "@testing-library/react";
+import { act, configure, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, expect, it, vi } from "vitest";
 import { adminId, studentAccountId } from "@university/mocks/accounts/fixtures";
 import { mockAccounts } from "@university/mocks/accounts/mockAccounts";
+import type { Evaluation } from "@university/mocks/evaluations/evaluationModels";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 import { mockSessions, sessionsStorageKey } from "@university/mocks/session/mockSessions";
 import { studentSession } from "@university/mocks/session/portalSessions";
 import App from "./App";
@@ -69,4 +71,52 @@ it("ferme le portail quand le compte est suspendu", async () => {
   await mockAccounts.update(studentAccountId, { ...account, status: "SUSPENDU" }, adminId);
   storageChanged("inedit.admin.demo.accounts.v1");
   expect(await screen.findByRole("heading", { name: "Connexion à votre espace" })).toBeInTheDocument();
+});
+
+const evaluationsKey = "inedit.admin.demo.evaluations.v1";
+
+function gradeSheet() {
+  const item = mockEvaluations.create({ title: "Partiel d’algorithmique", description: "", offerId: "COURS-0001", activityId: "",
+    targetKey: "", type: "DEVOIR", date: "2026-10-05", maxScore: 30, passingScore: 15, coefficient: 2 }, adminId);
+  const open = mockEvaluations.transition(item.id, item.revision, "entry", adminId);
+  return mockEvaluations.saveGrades(open.id, open.revision, open.rows.map(({ studentId }) => ({
+    studentId, status: "scored" as const, rawScore: studentId === "ETU-2602121" ? 27 : 12, comment: "" })), adminId);
+}
+
+function publish(sheet: Evaluation) {
+  return (["review", "validated", "published"] as const)
+    .reduce((item, next) => mockEvaluations.transition(item.id, item.revision, next, adminId), sheet);
+}
+
+it("n’affiche la note qu’après publication, dans la page déjà ouverte", async () => {
+  const sheet = gradeSheet();
+  renderApp("/notes");
+  await signIn();
+  expect(await screen.findByText("Aucune note publiée")).toBeInTheDocument();
+  publish(sheet);
+  storageChanged(evaluationsKey);
+  const table = within(await screen.findByRole("table", { name: "Notes publiées" }));
+  expect(table.getByText("Partiel d’algorithmique")).toBeInTheDocument();
+  expect(table.getByText("27 / 30")).toBeInTheDocument();
+  expect(table.getByText("18 / 20")).toBeInTheDocument();
+  expect(table.queryByText("12 / 30")).not.toBeInTheDocument();
+});
+
+it("retire les notes après la réinitialisation de la démonstration", async () => {
+  publish(gradeSheet());
+  renderApp("/notes");
+  await signIn();
+  await screen.findByRole("table", { name: "Notes publiées" });
+  mockEvaluations.reset();
+  storageChanged(evaluationsKey);
+  expect(await screen.findByText("Aucune note publiée")).toBeInTheDocument();
+});
+
+it("affiche sur l’accueil les notes publiées, sans moyenne figée", async () => {
+  publish(gradeSheet());
+  renderApp("/");
+  await signIn();
+  expect(await screen.findByText("Partiel d’algorithmique")).toBeInTheDocument();
+  expect(screen.getByText("27 / 30")).toBeInTheDocument();
+  expect(screen.queryByText("Moyenne générale")).not.toBeInTheDocument();
 });
