@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge, Button, DataTable, EmptyState, Panel, type Column } from "@university/ui";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { noticePolicies, noticeStatuses, type ExamNotice, type ExamPaper, type ExamSession } from "./examModels";
-import { mockExams } from "./mockExams";
+import { noticePolicies, noticeStatuses, type ExamNotice, type ExamPaper, type ExamSession } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
 
 export function PaperNotices({ paper, session, actorId, canEdit, canPublish, onChange }: {
   paper: ExamPaper; session: ExamSession; actorId: string; canEdit: boolean; canPublish: boolean; onChange: (paper: ExamPaper) => void;

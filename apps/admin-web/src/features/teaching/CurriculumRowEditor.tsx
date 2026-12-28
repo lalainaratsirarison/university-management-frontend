@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Button, Dialog, Input, Select, Toggle } from "@university/ui";
-import { mockAcademicStructure } from "../academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../academic-structure/StructureEditor";
-import type { Curriculum, CurriculumRow, CurriculumRowInput, TeachingUnit } from "./curriculumModels";
-import { semesters } from "./mockCurricula";
-import { mockSubjects } from "./subjectCatalog";
+import type { Curriculum, CurriculumRow, CurriculumRowInput, TeachingUnit } from "@university/mocks/teaching/curriculumModels";
+import { semesters } from "@university/mocks/teaching/mockCurricula";
+import { mockSubjects } from "@university/mocks/teaching/subjectCatalog";
 
 export function CurriculumRowEditor({ curriculum, units, row, onSave, onClose }: {
   curriculum: Curriculum; units: TeachingUnit[]; row?: CurriculumRow;

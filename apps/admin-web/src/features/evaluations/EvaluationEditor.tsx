@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select, Textarea } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { activityTypes, scopeKey } from "../teaching/offerModels";
+import { activityTypes, scopeKey } from "@university/mocks/teaching/offerModels";
 import { useAdmin } from "../../layouts/AdminLayout";
-import type { Evaluation, EvaluationInput } from "./evaluationModels";
-import { evaluationOffers, evaluationTypes, mockEvaluations } from "./mockEvaluations";
+import type { Evaluation, EvaluationInput } from "@university/mocks/evaluations/evaluationModels";
+import { evaluationOffers, evaluationTypes, mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 
 export function EvaluationEditor({ item, preselected = "" }: { item?: Evaluation; preselected?: string }) {
   const { profile, canReadOffers, canReadReferences } = useAdmin();

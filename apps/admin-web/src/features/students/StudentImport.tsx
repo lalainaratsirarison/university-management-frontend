@@ -4,10 +4,10 @@ import { Download, FileUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, Card, DataTable, EmptyState, FileInput, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { mockStudents, studentsKey } from "./mockStudents";
-import type { Student } from "./models";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
+import type { Student } from "@university/mocks/students/models";
 import { csvColumns, detectMapping, mappingIsValid, parseStudentCsv, previewStudents, requiredColumns, studentCsvTemplate,
-  type CsvFile, type CsvMapping, type PreviewRow } from "./studentCsv";
+  type CsvFile, type CsvMapping, type PreviewRow } from "@university/mocks/students/studentCsv";
 
 type ReportRow = PreviewRow & { student?: Student };
 const fieldKeys = Object.keys(csvColumns) as (keyof CsvMapping)[];

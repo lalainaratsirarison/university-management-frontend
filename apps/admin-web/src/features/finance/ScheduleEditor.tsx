@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Button, Input, Select } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../academic-structure/StructureEditor";
-import { mockAcademicYears } from "../academic-years/mockAcademicYears";
-import { addDays } from "../scheduling/scheduleModels";
-import { chargeNet, formatMoney, parseMoney, type Charge, type PaymentSchedule } from "./financeModels";
-import { mockFinance } from "./mockFinance";
+import { mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { addDays } from "@university/mocks/scheduling/scheduleModels";
+import { chargeNet, formatMoney, parseMoney, type Charge, type PaymentSchedule } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 
 export function ScheduleEditor({ charge, schedule, actorId, onClose, onSave }: {
   charge: Charge; schedule?: PaymentSchedule; actorId: string; onClose: () => void; onSave: (schedule: PaymentSchedule) => void;

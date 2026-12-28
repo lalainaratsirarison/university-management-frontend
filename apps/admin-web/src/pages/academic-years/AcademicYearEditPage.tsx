@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Breadcrumb, EmptyState, PageHeader, Panel } from "@university/ui";
 import { AcademicYearForm } from "../../features/academic-years/AcademicYearForm";
-import { mockAcademicYears } from "../../features/academic-years/mockAcademicYears";
+import { mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function AcademicYearEditPage() {

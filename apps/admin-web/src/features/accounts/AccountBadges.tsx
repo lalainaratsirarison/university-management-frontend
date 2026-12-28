@@ -1,7 +1,7 @@
 import { Badge } from "@university/ui";
 import { RoleBadge } from "../roles/RoleBadge";
-import { useRoles } from "../roles/useRoles";
-import { accountStatuses, type Account, type AccountStatus } from "./models";
+import { useRoles } from "@university/mocks/roles/useRoles";
+import { accountStatuses, type Account, type AccountStatus } from "@university/mocks/accounts/models";
 
 export function StatusBadge({ status }: { status: AccountStatus }) {
   const { label, tone } = accountStatuses[status];

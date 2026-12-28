@@ -1,6 +1,6 @@
 import { Input, Select } from "@university/ui";
 import { field, StructureEditor } from "../academic-structure/StructureEditor";
-import { roomTypes, type Room } from "./scheduleModels";
+import { roomTypes, type Room } from "@university/mocks/scheduling/scheduleModels";
 
 export function RoomEditor({ room, onSave, onClose }: {
   room?: Room; onSave: (next: Room) => void; onClose: () => void;

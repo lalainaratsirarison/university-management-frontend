@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Badge, Card, Progress } from "@university/ui";
-import { cohortStatuses, type Cohort } from "./structureModels";
+import { cohortStatuses, type Cohort } from "@university/mocks/academic-structure/structureModels";
 
 export function UnitStatus({ archived }: { archived: boolean }) {
   return <Badge variant={archived ? "default" : "success"}>{archived ? "Archivé" : "Actif"}</Badge>;

@@ -3,10 +3,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import { FileCheck2, FileText, Send } from "lucide-react";
 import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
-import { mockResults, publishedReports } from "../../features/results/mockResults";
+import { mockResults, publishedReports } from "@university/mocks/results/mockResults";
 import { ResultsNavigation } from "../../features/results/ResultsNavigation";
-import { reportStatuses, type ReportCard } from "../../features/results/resultModels";
-import { normalizeSearch } from "../../features/roles/models";
+import { reportStatuses, type ReportCard } from "@university/mocks/results/resultModels";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ReportsPage() {

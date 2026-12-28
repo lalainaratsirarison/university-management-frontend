@@ -3,8 +3,8 @@ import { Alert, Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, 
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { DocumentNavigation } from "../../features/documents/DocumentNavigation";
-import { documentCategories, documentFormats, type DocumentFormat, type DocumentType } from "../../features/documents/documentModels";
-import { mockDocuments } from "../../features/documents/mockDocuments";
+import { documentCategories, documentFormats, type DocumentFormat, type DocumentType } from "@university/mocks/documents/documentModels";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 type Action = "new" | { kind: "edit" | "toggle"; type: DocumentType };

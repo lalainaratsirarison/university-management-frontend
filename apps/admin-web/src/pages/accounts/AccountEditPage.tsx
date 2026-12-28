@@ -5,9 +5,9 @@ import { Card, Panel } from "@university/ui";
 import { AccountForm } from "../../features/accounts/AccountForm";
 import { AccountHeading, AccountRecord } from "../../features/accounts/AccountRecord";
 import { RoleBadges, StatusBadge } from "../../features/accounts/AccountBadges";
-import { mockAccounts } from "../../features/accounts/mockAccounts";
-import type { Account, AccountDetails } from "../../features/accounts/models";
-import { useRefreshAccounts } from "../../features/accounts/useAccounts";
+import { mockAccounts } from "@university/mocks/accounts/mockAccounts";
+import type { Account, AccountDetails } from "@university/mocks/accounts/models";
+import { useRefreshAccounts } from "@university/mocks/accounts/useAccounts";
 
 function AccountEdit({ account, actorId }: { account: Account; actorId: string }) {
   const navigate = useNavigate();

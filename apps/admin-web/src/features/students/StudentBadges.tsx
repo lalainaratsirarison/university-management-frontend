@@ -1,5 +1,5 @@
 import { Badge } from "@university/ui";
-import { enrollmentStatuses, studentStatuses, type EnrollmentStatus, type StudentStatus } from "./models";
+import { enrollmentStatuses, studentStatuses, type EnrollmentStatus, type StudentStatus } from "@university/mocks/students/models";
 
 export function StudentStatusBadge({ status }: { status: StudentStatus }) {
   const { label, tone } = studentStatuses[status];

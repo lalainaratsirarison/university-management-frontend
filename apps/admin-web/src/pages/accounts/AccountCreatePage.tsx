@@ -3,10 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { Dialog, Select, Toggle } from "@university/ui";
 import { AccountDirectory } from "../../features/accounts/AccountDirectory";
 import { AccountForm } from "../../features/accounts/AccountForm";
-import { mockAccounts } from "../../features/accounts/mockAccounts";
-import type { AccountDetails, NewAccount } from "../../features/accounts/models";
+import { mockAccounts } from "@university/mocks/accounts/mockAccounts";
+import type { AccountDetails, NewAccount } from "@university/mocks/accounts/models";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { useRefreshAccounts } from "../../features/accounts/useAccounts";
+import { useRefreshAccounts } from "@university/mocks/accounts/useAccounts";
 
 const emptyAccount: AccountDetails = {
   firstName: "", lastName: "", email: "", phone: "", department: "", status: "EN_ATTENTE", twoFactor: true,

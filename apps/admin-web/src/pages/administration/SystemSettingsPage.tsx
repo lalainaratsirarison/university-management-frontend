@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
-import { mockSettings, settingsKey } from "../../features/settings/mockSettings";
+import { mockSettings, settingsKey } from "@university/mocks/settings/mockSettings";
 import { SystemSettingsForm } from "../../features/settings/SystemSettingsForm";
 
 export function SystemSettingsPage() {

@@ -3,9 +3,9 @@ import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, CalendarDays, Eye, EyeOff, GraduationCap, ShieldCheck } from "lucide-react";
 import { Alert, Badge, Button, Card, Input } from "@university/ui";
-import { useAccounts } from "../features/accounts/useAccounts";
+import { useAccounts } from "@university/mocks/accounts/useAccounts";
 import { useAdminSession } from "../features/session/AdminSessionProvider";
-import { demoPassword, demoProfiles } from "../features/session/mockSession";
+import { demoPassword, demoProfiles } from "@university/mocks/session/mockSession";
 
 function LoginForm() {
   const { signIn } = useAdminSession();

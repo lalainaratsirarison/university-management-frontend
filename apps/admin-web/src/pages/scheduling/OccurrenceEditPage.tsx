@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate, enrollmentYears } from "../../features/academic-years/mockAcademicYears";
-import { mockSchedule, schedulePlan } from "../../features/scheduling/mockSchedule";
+import { academicDate, enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockSchedule, schedulePlan } from "@university/mocks/scheduling/mockSchedule";
 import { useScheduleYear } from "../../features/scheduling/ScheduleNavigation";
 import { useAdmin } from "../../layouts/AdminLayout";
 

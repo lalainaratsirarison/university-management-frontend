@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Alert, Button, Dialog, Input } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { evaluationTransitions, type Evaluation, type EvaluationStatus } from "./evaluationModels";
-import { mockEvaluations } from "./mockEvaluations";
+import { evaluationTransitions, type Evaluation, type EvaluationStatus } from "@university/mocks/evaluations/evaluationModels";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 
 const actions: Record<EvaluationStatus, string> = {
   draft: "Brouillon", entry: "Ouvrir la saisie", review: "Soumettre à vérification", validated: "Valider les notes",

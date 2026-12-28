@@ -1,12 +1,12 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { BookOpenCheck, ClipboardList, Lock } from "lucide-react";
 import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
-import { academicDate } from "../academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { ConfigurationMetric } from "../administration/ConfigurationMetric";
-import { normalizeSearch } from "../roles/models";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { evaluationStatuses, isReleased, type Evaluation } from "./evaluationModels";
-import { mockEvaluations } from "./mockEvaluations";
+import { evaluationStatuses, isReleased, type Evaluation } from "@university/mocks/evaluations/evaluationModels";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 
 export function EvaluationDirectory({ mode }: { mode: "evaluations" | "grades" | "results" }) {
   const { canEditEvaluations } = useAdmin();

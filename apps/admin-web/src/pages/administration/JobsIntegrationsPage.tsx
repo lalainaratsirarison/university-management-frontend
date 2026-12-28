@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
 import { JobsAndIntegrations } from "../../features/operations/JobsAndIntegrations";
-import { mockOperations, operationsKey } from "../../features/operations/mockOperations";
+import { mockOperations, operationsKey } from "@university/mocks/operations/mockOperations";
 
 export function JobsIntegrationsPage() {
   const operations = useQuery({ queryKey: operationsKey, queryFn: mockOperations.read });

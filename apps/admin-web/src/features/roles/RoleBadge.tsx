@@ -1,5 +1,5 @@
 import { Badge, type BadgeProps } from "@university/ui";
-import { administratorCode, type PortalRole } from "./models";
+import { administratorCode, type PortalRole } from "@university/mocks/roles/models";
 
 const roleTones: Record<string, BadgeProps["variant"]> = {
   DIRECTEUR: "info",

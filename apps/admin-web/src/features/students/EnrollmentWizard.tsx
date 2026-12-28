@@ -4,11 +4,11 @@ import { ArrowLeft, ArrowRight, Check, GraduationCap, Users } from "lucide-react
 import { Link } from "react-router-dom";
 import { Alert, Avatar, Badge, Button, Card, PageHeader, Panel, Progress, Select } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { facultyForProgram, mockAcademicStructure, programsForEnrollment } from "../academic-structure/mockAcademicStructure";
-import type { Program } from "../academic-structure/structureModels";
-import { availableSeats, enrollmentBlock, enrollmentYears, type EnrollmentDraft } from "./annualEnrollment";
-import type { Student } from "./models";
-import { mockStudents, studentsKey } from "./mockStudents";
+import { facultyForProgram, mockAcademicStructure, programsForEnrollment } from "@university/mocks/academic-structure/mockAcademicStructure";
+import type { Program } from "@university/mocks/academic-structure/structureModels";
+import { availableSeats, enrollmentBlock, enrollmentYears, type EnrollmentDraft } from "@university/mocks/students/annualEnrollment";
+import type { Student } from "@university/mocks/students/models";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
 
 const steps = ["Année universitaire", "Formation", "Niveau", "Classe, vague et groupe", "Validation"];
 

@@ -1,5 +1,5 @@
 import { Select } from "@university/ui";
-import type { SemesterRule } from "./resultModels";
+import type { SemesterRule } from "@university/mocks/results/resultModels";
 
 export function ResultRuleFields({ rule, onChange }: { rule: SemesterRule; onChange: (rule: SemesterRule) => void }) {
   return <>

@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { Breadcrumb, PageHeader, Panel, Select, Textarea } from "@university/ui";
-import { mockAcademicStructure } from "../academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../academic-structure/StructureEditor";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { CatalogForm } from "./CatalogForm";
-import { mockSubjects, subjectTypes, type Subject } from "./subjectCatalog";
+import { mockSubjects, subjectTypes, type Subject } from "@university/mocks/teaching/subjectCatalog";
 
 export function SubjectEditor({ subject, initialProgram = "" }: { subject?: Subject; initialProgram?: string }) {
   const navigate = useNavigate();

@@ -3,9 +3,9 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, FileInput, Input, PageHeader, Panel, Select, Textarea } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { DocumentLinkFields } from "../../features/documents/DocumentLinkFields";
-import { documentFormats } from "../../features/documents/documentModels";
-import { documentEntityAccess } from "../../features/documents/documentPermissions";
-import { mockDocuments, type LinkInput } from "../../features/documents/mockDocuments";
+import { documentFormats } from "@university/mocks/documents/documentModels";
+import { documentEntityAccess } from "@university/mocks/documents/documentPermissions";
+import { mockDocuments, type LinkInput } from "@university/mocks/documents/mockDocuments";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function DocumentDepositPage() {

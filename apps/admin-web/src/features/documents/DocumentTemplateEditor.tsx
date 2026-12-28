@@ -1,8 +1,8 @@
 import { Input, Select, Textarea } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../academic-structure/StructureEditor";
-import { mockDocuments } from "./mockDocuments";
-import { generatedKinds, templateFields, type DocumentTemplate, type GeneratedKind } from "./templateModels";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
+import { generatedKinds, templateFields, type DocumentTemplate, type GeneratedKind } from "@university/mocks/documents/templateModels";
 
 export function DocumentTemplateEditor({ current, base, actorId, onClose, onSave }: {
   current?: DocumentTemplate; base?: DocumentTemplate; actorId: string; onClose: () => void; onSave: () => void;

@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { Alert, Breadcrumb, Button, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
-import { facultyForProgram, mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { facultyForProgram, mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { ProgramEditor } from "../../features/academic-structure/ProgramEditor";
 import { UnitStatus } from "../../features/academic-structure/StructureDisplay";
-import type { Program } from "../../features/academic-structure/structureModels";
-import { normalizeSearch } from "../../features/roles/models";
+import type { Program } from "@university/mocks/academic-structure/structureModels";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ProgramsPage() {

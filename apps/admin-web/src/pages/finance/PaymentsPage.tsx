@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { formatMoney } from "../../features/finance/financeModels";
-import { paymentMethods, paymentStatuses, type Payment } from "../../features/finance/ledgerModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { normalizeSearch } from "../../features/roles/models";
+import { formatMoney } from "@university/mocks/finance/financeModels";
+import { paymentMethods, paymentStatuses, type Payment } from "@university/mocks/finance/ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function PaymentsPage() {

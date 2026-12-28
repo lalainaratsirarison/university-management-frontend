@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, PageHeader, Panel, SearchInput, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { formatMoney } from "../../features/finance/financeModels";
-import { paymentStatuses, type Receipt } from "../../features/finance/ledgerModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { normalizeSearch } from "../../features/roles/models";
-import { studentDate } from "../../features/students/models";
+import { formatMoney } from "@university/mocks/finance/financeModels";
+import { paymentStatuses, type Receipt } from "@university/mocks/finance/ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { studentDate } from "@university/mocks/students/models";
 
 export function ReceiptsPage() {
   const [query, setQuery] = useState("");

@@ -3,8 +3,8 @@ import { ArrowRight, GraduationCap, ShieldCheck, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Avatar, Badge, Card, ItemList, PageHeader, Panel } from "@university/ui";
 import { dashboardIllustration } from "../dashboardIllustration";
-import { accountName } from "../features/accounts/models";
-import { roleLabel } from "../features/roles/models";
+import { accountName } from "@university/mocks/accounts/models";
+import { roleLabel } from "@university/mocks/roles/models";
 import { RoleBadges, StatusBadge } from "../features/accounts/AccountBadges";
 
 export function DashboardPage() {

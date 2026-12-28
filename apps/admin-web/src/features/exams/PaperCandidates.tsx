@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Alert, Badge, Button, DataTable, Input, Panel, SearchInput, Select, type Column } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { normalizeSearch } from "../roles/models";
-import { mockStudents } from "../students/mockStudents";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockStudents } from "@university/mocks/students/mockStudents";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { activeCandidates, type ExamCandidate, type ExamPaper } from "./examModels";
-import { mockExams } from "./mockExams";
+import { activeCandidates, type ExamCandidate, type ExamPaper } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
 
 export function PaperCandidates({ paper, actorId, editable, onChange }: {
   paper: ExamPaper; actorId: string; editable: boolean; onChange: (paper: ExamPaper) => void;

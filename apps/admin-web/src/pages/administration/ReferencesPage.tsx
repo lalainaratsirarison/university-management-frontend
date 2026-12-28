@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
-import { mockReferences, referencesKey } from "../../features/references/mockReferences";
+import { mockReferences, referencesKey } from "@university/mocks/references/mockReferences";
 import { ReferenceDirectory } from "../../features/references/ReferenceDirectory";
 
 export function ReferencesPage() {

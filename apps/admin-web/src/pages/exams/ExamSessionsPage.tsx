@@ -4,9 +4,9 @@ import { Breadcrumb, Button, PageHeader, Panel, SearchInput, Select } from "@uni
 import { ExamNavigation } from "../../features/exams/ExamNavigation";
 import { SessionTable } from "../../features/exams/ExamTables";
 import { SessionEditor } from "../../features/exams/SessionEditor";
-import { mockExams } from "../../features/exams/mockExams";
-import { sessionStatuses } from "../../features/exams/examModels";
-import { normalizeSearch } from "../../features/roles/models";
+import { mockExams } from "@university/mocks/exams/mockExams";
+import { sessionStatuses } from "@university/mocks/exams/examModels";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ExamSessionsPage() {

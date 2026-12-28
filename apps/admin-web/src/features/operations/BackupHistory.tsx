@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download, History } from "lucide-react";
 import { Badge, Button, Card, DataTable, EmptyState, SearchInput, type Column } from "@university/ui";
-import { backupTypes, downloadManifest, formatStorage, operationDate, type Backup, type BackupType } from "./models";
+import { backupTypes, downloadManifest, formatStorage, operationDate, type Backup, type BackupType } from "@university/mocks/operations/models";
 
 export function BackupHistory({ backups, onVerify }: { backups: readonly Backup[]; onVerify?: (backup: Backup) => void }) {
   const [filter, setFilter] = useState<BackupType | "">("");

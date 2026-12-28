@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Breadcrumb, Button, Card, EmptyState, PageHeader, SearchInput, Select } from "@university/ui";
 import { StructureCard } from "../../features/academic-structure/StructureDisplay";
-import { normalizeSearch } from "../../features/roles/models";
-import { mockSchedule } from "../../features/scheduling/mockSchedule";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockSchedule } from "@university/mocks/scheduling/mockSchedule";
 import { RoomEditor } from "../../features/scheduling/RoomEditor";
-import { roomTypes } from "../../features/scheduling/scheduleModels";
+import { roomTypes } from "@university/mocks/scheduling/scheduleModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function RoomsPage() {

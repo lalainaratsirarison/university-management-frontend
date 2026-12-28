@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
-import { featureFlagsKey, mockFeatureFlags } from "../../features/feature-flags/mockFeatureFlags";
+import { featureFlagsKey, mockFeatureFlags } from "@university/mocks/feature-flags/mockFeatureFlags";
 import { FeatureFlagDirectory } from "../../features/feature-flags/FeatureFlagDirectory";
 
 export function FeatureFlagsPage() {

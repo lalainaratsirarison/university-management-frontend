@@ -1,7 +1,7 @@
 import { Badge, Panel } from "@university/ui";
-import { studentDate } from "../students/models";
+import { studentDate } from "@university/mocks/students/models";
 import { SemesterBreakdown, SemesterSummary } from "./ResultTables";
-import { reportStatuses, type ReportCard } from "./resultModels";
+import { reportStatuses, type ReportCard } from "@university/mocks/results/resultModels";
 
 export function ReportPreview({ report, compact = false }: { report: ReportCard; compact?: boolean }) {
   const { scope, result } = report;

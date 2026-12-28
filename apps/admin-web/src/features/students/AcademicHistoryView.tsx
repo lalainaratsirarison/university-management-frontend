@@ -2,9 +2,9 @@ import { useState } from "react";
 import { ArrowRight, CalendarDays, GraduationCap, Printer, Users } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Avatar, Badge, Breadcrumb, Button, Card, Dialog, EmptyState, PageHeader, Panel, Select } from "@university/ui";
-import { academicEvents, cumulativeAverage, type AcademicEvent } from "./buildAcademicHistory";
-import { activeAcademicYear } from "../academic-years/mockAcademicYears";
-import { enrolledLevel, studentDate, studentNumber, type Student } from "./models";
+import { academicEvents, cumulativeAverage, type AcademicEvent } from "@university/mocks/students/buildAcademicHistory";
+import { activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
+import { enrolledLevel, studentDate, studentNumber, type Student } from "@university/mocks/students/models";
 import { EnrollmentStatusBadge } from "./StudentBadges";
 
 function EventDetails({ event }: { event: AcademicEvent }) {

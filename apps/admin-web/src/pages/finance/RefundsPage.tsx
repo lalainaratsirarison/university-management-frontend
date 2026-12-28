@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { formatMoney } from "../../features/finance/financeModels";
-import { refundStatuses, type Refund } from "../../features/finance/ledgerModels";
-import { mockFinance } from "../../features/finance/mockFinance";
+import { formatMoney } from "@university/mocks/finance/financeModels";
+import { refundStatuses, type Refund } from "@university/mocks/finance/ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 
 export function RefundsPage() {
   const [status, setStatus] = useState("");

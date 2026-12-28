@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Alert, Button, Input, Select } from "@university/ui";
-import { enrollmentYears } from "../academic-years/mockAcademicYears";
-import { programsForEnrollment, type CohortInput } from "./mockAcademicStructure";
-import { cohortStatuses, type AcademicStructure, type Cohort, type CohortStatus } from "./structureModels";
+import { enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { programsForEnrollment, type CohortInput } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { cohortStatuses, type AcademicStructure, type Cohort, type CohortStatus } from "@university/mocks/academic-structure/structureModels";
 import { field } from "./StructureEditor";
 
 export function CohortForm({ structure, cohort, onSave, onCancel }: {

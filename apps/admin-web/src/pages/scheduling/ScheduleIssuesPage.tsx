@@ -1,7 +1,7 @@
 import { Alert, Breadcrumb, PageHeader, Panel } from "@university/ui";
 import { IssueList } from "../../features/scheduling/IssueList";
-import { mockSchedule, schedulePlan } from "../../features/scheduling/mockSchedule";
-import { scheduleIssues } from "../../features/scheduling/scheduleConflicts";
+import { mockSchedule, schedulePlan } from "@university/mocks/scheduling/mockSchedule";
+import { scheduleIssues } from "@university/mocks/scheduling/scheduleConflicts";
 import { ScheduleLinks, ScheduleYearSelect, useScheduleYear } from "../../features/scheduling/ScheduleNavigation";
 
 export function ScheduleIssuesPage() {

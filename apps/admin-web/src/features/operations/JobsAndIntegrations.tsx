@@ -3,9 +3,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Activity, AlertTriangle, CreditCard, History, Mail, MessageSquare, Network, Play, RefreshCw, Wifi } from "lucide-react";
 import { Alert, Badge, Button, Card, DataTable, Dialog, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { normalizeSearch } from "../roles/models";
-import { integrations, jobs, operationDate, type IntegrationId, type JobId, type JobRun, type OperationsState } from "./models";
-import { mockOperations, operationsKey } from "./mockOperations";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { integrations, jobs, operationDate, type IntegrationId, type JobId, type JobRun, type OperationsState } from "@university/mocks/operations/models";
+import { mockOperations, operationsKey } from "@university/mocks/operations/mockOperations";
 
 type Job = typeof jobs[number];
 const connectorIcons = { payment: CreditCard, sms: MessageSquare, mail: Mail, ent: Network };

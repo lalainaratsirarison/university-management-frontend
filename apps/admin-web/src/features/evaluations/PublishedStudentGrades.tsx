@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { DataTable, Panel, type Column } from "@university/ui";
-import { academicDate } from "../academic-years/mockAcademicYears";
-import { scoreFormat, scoreLabel } from "./evaluationModels";
-import { releasedGrades } from "./mockEvaluations";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { scoreFormat, scoreLabel } from "@university/mocks/evaluations/evaluationModels";
+import { releasedGrades } from "@university/mocks/evaluations/mockEvaluations";
 
 type Row = ReturnType<typeof releasedGrades>[number];
 

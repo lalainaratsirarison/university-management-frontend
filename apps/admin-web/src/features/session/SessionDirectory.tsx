@@ -3,13 +3,13 @@ import { useMutation } from "@tanstack/react-query";
 import { Ban, Laptop, Power, ShieldAlert, Smartphone } from "lucide-react";
 import { Alert, Avatar, Badge, Button, Card, DataTable, Dialog, EmptyState, Metric, PageHeader, SearchInput, Select, Skeleton, type BadgeProps, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { accountName } from "../accounts/models";
-import { useRefreshAudit } from "../audit/useAudit";
-import { normalizeSearch } from "../roles/models";
+import { accountName } from "@university/mocks/accounts/models";
+import { useRefreshAudit } from "@university/mocks/audit/useAudit";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdminSession } from "./AdminSessionProvider";
-import { mockSessions } from "./mockSessions";
-import { isOpenSession, sessionLabels, sessionStatus, type SessionStatus, type UserSession } from "./sessionModels";
-import { useRefreshSessions, useSessions } from "./useSessions";
+import { mockSessions } from "@university/mocks/session/mockSessions";
+import { isOpenSession, sessionLabels, sessionStatus, type SessionStatus, type UserSession } from "@university/mocks/session/sessionModels";
+import { useRefreshSessions, useSessions } from "@university/mocks/session/useSessions";
 
 const tones: Record<SessionStatus, BadgeProps["variant"]> = {
   active: "success", idle: "default", flagged: "danger", expired: "default", revoked: "danger", closed: "default",

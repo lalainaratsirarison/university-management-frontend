@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import { Plus, ShieldAlert, ShieldCheck, UserCog, Users } from "lucide-react";
 import { Alert, Avatar, Button, Card, DataTable, EmptyState, Metric, PageHeader, SearchInput, Select, Skeleton, type Column } from "@university/ui";
 import { RoleBadges, StatusBadge } from "./AccountBadges";
-import { accountName, accountStatuses, type Account } from "./models";
-import { useAccounts } from "./useAccounts";
-import { useRoles } from "../roles/useRoles";
+import { accountName, accountStatuses, type Account } from "@university/mocks/accounts/models";
+import { useAccounts } from "@university/mocks/accounts/useAccounts";
+import { useRoles } from "@university/mocks/roles/useRoles";
 
 const dateTime = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Indian/Antananarivo" });
 

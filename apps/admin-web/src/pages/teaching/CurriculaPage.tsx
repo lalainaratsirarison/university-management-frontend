@@ -1,9 +1,9 @@
 import { useSearchParams, Link } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, Select, type Column } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
-import { mockAcademicYears } from "../../features/academic-years/mockAcademicYears";
-import { curriculumStatuses, curriculumTotals, type Curriculum } from "../../features/teaching/curriculumModels";
-import { mockCurricula } from "../../features/teaching/mockCurricula";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { curriculumStatuses, curriculumTotals, type Curriculum } from "@university/mocks/teaching/curriculumModels";
+import { mockCurricula } from "@university/mocks/teaching/mockCurricula";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function CurriculaPage() {

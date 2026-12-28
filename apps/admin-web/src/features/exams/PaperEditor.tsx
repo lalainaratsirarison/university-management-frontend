@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Input, Select, Textarea } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { scopeKey } from "../teaching/offerModels";
+import { scopeKey } from "@university/mocks/teaching/offerModels";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { examOffers, linkedEvaluations, mockExams } from "./mockExams";
-import type { ExamPaper, ExamPeriod } from "./examModels";
+import { examOffers, linkedEvaluations, mockExams } from "@university/mocks/exams/mockExams";
+import type { ExamPaper, ExamPeriod } from "@university/mocks/exams/examModels";
 
 export function PaperEditor({ examId, period, yearId, actorId, paper, onChange, onClose }: {
   examId: string; period: ExamPeriod; yearId: string; actorId: string; paper?: ExamPaper;

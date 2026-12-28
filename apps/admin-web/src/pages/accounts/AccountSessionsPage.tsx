@@ -1,5 +1,5 @@
 import { Breadcrumb } from "@university/ui";
-import { accountName } from "../../features/accounts/models";
+import { accountName } from "@university/mocks/accounts/models";
 import { AccountRecord } from "../../features/accounts/AccountRecord";
 import { SessionDirectory } from "../../features/session/SessionDirectory";
 import { useAdmin } from "../../layouts/AdminLayout";

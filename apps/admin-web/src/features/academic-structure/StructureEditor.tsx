@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Alert, Button, Dialog, Input, Toggle } from "@university/ui";
-import type { NamedUnit } from "./structureModels";
+import type { NamedUnit } from "@university/mocks/academic-structure/structureModels";
 
 export const field = (data: FormData, name: string) => String(data.get(name) ?? "");
 

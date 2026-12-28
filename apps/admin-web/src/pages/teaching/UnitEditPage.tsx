@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { EmptyState } from "@university/ui";
-import { mockCurricula } from "../../features/teaching/mockCurricula";
+import { mockCurricula } from "@university/mocks/teaching/mockCurricula";
 import { UnitEditor } from "../../features/teaching/UnitEditor";
 
 export function UnitEditPage() {

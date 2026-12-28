@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Breadcrumb, EmptyState, PageHeader, Panel } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { mockSchedule } from "../../features/scheduling/mockSchedule";
-import { mockTeachers } from "../../features/teachers/mockTeachers";
-import { teacherName, weekdays } from "../../features/teachers/teacherModels";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockSchedule } from "@university/mocks/scheduling/mockSchedule";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { teacherName, weekdays } from "@university/mocks/teachers/teacherModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function AvailabilityPage() {

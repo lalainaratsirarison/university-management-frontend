@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Button, DataTable, Input, Panel, Select, type Column } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { mockSchedule } from "../scheduling/mockSchedule";
-import { mockTeachers } from "../teachers/mockTeachers";
-import { teacherName } from "../teachers/teacherModels";
+import { mockSchedule } from "@university/mocks/scheduling/mockSchedule";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { teacherName } from "@university/mocks/teachers/teacherModels";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { activeCandidates, type ExamPaper, type ExamRoom } from "./examModels";
-import { mockExams } from "./mockExams";
+import { activeCandidates, type ExamPaper, type ExamRoom } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
 
 export function PaperRooms({ paper, actorId, editable, onChange }: {
   paper: ExamPaper; actorId: string; editable: boolean; onChange: (paper: ExamPaper) => void;

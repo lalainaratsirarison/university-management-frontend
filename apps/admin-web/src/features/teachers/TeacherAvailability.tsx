@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Alert, Button, Dialog, EmptyState, Input, Panel, Select } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { mockTeachers } from "./mockTeachers";
-import { weekdays, type Availability, type Teacher } from "./teacherModels";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { weekdays, type Availability, type Teacher } from "@university/mocks/teachers/teacherModels";
 
 export function TeacherAvailability({ teacher, actorId, canEdit, onChange }: {
   teacher: Teacher;

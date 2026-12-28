@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, Input, PageHeader, Panel, type Column } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { academicDate } from "../academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { AttendanceMarkFields } from "./AttendanceMarkFields";
 import { AttendanceLinks } from "./AttendanceNavigation";
-import { durationMinutes, formatMark, justified, sheetStatuses, type AttendanceActor, type AttendanceMark, type AttendanceRow, type PublishedOccurrence } from "./attendanceModels";
-import { mockAttendance, occurrenceRoster, publishedOccurrences } from "./mockAttendance";
+import { durationMinutes, formatMark, justified, sheetStatuses, type AttendanceActor, type AttendanceMark, type AttendanceRow, type PublishedOccurrence } from "@university/mocks/attendance/attendanceModels";
+import { mockAttendance, occurrenceRoster, publishedOccurrences } from "@university/mocks/attendance/mockAttendance";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 interface ExamAttendanceView {

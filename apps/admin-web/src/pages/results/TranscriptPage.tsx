@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Breadcrumb, Button, EmptyState, PageHeader } from "@university/ui";
 import { GenerateDocumentLink } from "../../features/documents/GenerateDocumentLink";
-import { publishedReports } from "../../features/results/mockResults";
+import { publishedReports } from "@university/mocks/results/mockResults";
 import { ReportPreview } from "../../features/results/ReportPreview";
 
 export function TranscriptPage() {

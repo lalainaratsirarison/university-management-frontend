@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select } from "@university/ui";
 import { DocumentNavigation } from "../../features/documents/DocumentNavigation";
-import { allowedSources, documentSources } from "../../features/documents/documentSources";
-import { mockDocuments } from "../../features/documents/mockDocuments";
-import { generatedKinds, type GeneratedKind } from "../../features/documents/templateModels";
+import { allowedSources, documentSources } from "@university/mocks/documents/documentSources";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
+import { generatedKinds, type GeneratedKind } from "@university/mocks/documents/templateModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function DocumentGenerationPage() {

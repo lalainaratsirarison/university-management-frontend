@@ -4,10 +4,10 @@ import { Alert, Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, 
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { chargeBalance, formatMoney, parseMoney } from "../../features/finance/financeModels";
-import { discountKinds, discountStatuses, type Discount } from "../../features/finance/financeOperations";
-import { mockAdjustments } from "../../features/finance/mockAdjustments";
-import { mockFinance } from "../../features/finance/mockFinance";
+import { chargeBalance, formatMoney, parseMoney } from "@university/mocks/finance/financeModels";
+import { discountKinds, discountStatuses, type Discount } from "@university/mocks/finance/financeOperations";
+import { mockAdjustments } from "@university/mocks/finance/mockAdjustments";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 type Action = "request" | { decision: "approved" | "rejected"; item: Discount };

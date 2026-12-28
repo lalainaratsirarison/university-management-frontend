@@ -1,9 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { EmptyState } from "@university/ui";
 import { AttendanceSheetView } from "../../features/attendance/AttendanceSheetView";
-import { examAttendanceSource, openExamRoll } from "../../features/exams/examAttendance";
-import { activeCandidates } from "../../features/exams/examModels";
-import { mockExams } from "../../features/exams/mockExams";
+import { examAttendanceSource, openExamRoll } from "@university/mocks/exams/examAttendance";
+import { activeCandidates } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ExamRollPage() {

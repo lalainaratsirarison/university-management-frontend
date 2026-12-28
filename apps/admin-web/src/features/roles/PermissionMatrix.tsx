@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Toggle } from "@university/ui";
-import type { PermissionCode } from "./permissions";
-import { administratorCode, type PermissionChange, type PortalRole } from "./models";
+import type { PermissionCode } from "@university/mocks/roles/permissions";
+import { administratorCode, type PermissionChange, type PortalRole } from "@university/mocks/roles/models";
 import { RoleBadge } from "./RoleBadge";
 
 export interface VisiblePermissionGroup {

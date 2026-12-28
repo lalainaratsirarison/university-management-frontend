@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert, Button, Dialog, Input, Select } from "@university/ui";
-import { chargeBalance, financeDay, formatMoney, type FinanceData } from "./financeModels";
-import { mockAdjustments } from "./mockAdjustments";
+import { chargeBalance, financeDay, formatMoney, type FinanceData } from "@university/mocks/finance/financeModels";
+import { mockAdjustments } from "@university/mocks/finance/mockAdjustments";
 
 export function PenaltyPreview({ data, initialCharge, actorId, canApply, onClose, onSave }: {
   data: FinanceData; initialCharge: string; actorId: string; canApply: boolean; onClose: () => void; onSave: () => void;

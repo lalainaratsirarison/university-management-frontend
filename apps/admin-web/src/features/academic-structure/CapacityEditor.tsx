@@ -1,6 +1,6 @@
 import { Input } from "@university/ui";
-import type { CapacityInput } from "./mockAcademicStructure";
-import type { Group, Wave } from "./structureModels";
+import type { CapacityInput } from "@university/mocks/academic-structure/mockAcademicStructure";
+import type { Group, Wave } from "@university/mocks/academic-structure/structureModels";
 import { field, StructureEditor } from "./StructureEditor";
 
 export function CapacityEditor({ title, unit, onClose, onSave }: {

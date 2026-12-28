@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Alert, Badge, Button, Input, Select, Toggle } from "@university/ui";
-import { mockAcademicStructure, programsForEnrollment } from "../academic-structure/mockAcademicStructure";
-import { enrollmentYears } from "./annualEnrollment";
-import type { Student } from "./models";
-import type { NewStudent, StudentIdentity } from "./studentInputs";
+import { mockAcademicStructure, programsForEnrollment } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { enrollmentYears } from "@university/mocks/students/annualEnrollment";
+import type { Student } from "@university/mocks/students/models";
+import type { NewStudent, StudentIdentity } from "@university/mocks/students/studentInputs";
 
 type Submission = StudentIdentity & Pick<NewStudent, "faculty" | "year" | "level"> & { suspended: boolean };
 

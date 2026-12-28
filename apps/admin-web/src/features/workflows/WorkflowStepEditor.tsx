@@ -1,7 +1,7 @@
 import { Save } from "lucide-react";
 import { Alert, Badge, Button, Card, Input, Textarea, Toggle } from "@university/ui";
-import type { PortalRole } from "../roles/models";
-import { stepKinds, type StepFields, type WorkflowStep } from "./mockWorkflows";
+import type { PortalRole } from "@university/mocks/roles/models";
+import { stepKinds, type StepFields, type WorkflowStep } from "@university/mocks/workflows/mockWorkflows";
 
 export function WorkflowStepEditor({ step, draft, steps, roles, canEdit, pending, error, onDraftChange, onCancel, onSave, onDuplicate }: {
   step: WorkflowStep;

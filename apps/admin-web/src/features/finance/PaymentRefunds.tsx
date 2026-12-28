@@ -3,9 +3,9 @@ import { Badge, Button, DataTable, Input, Panel, Select, Textarea, type Column }
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { field } from "../academic-structure/StructureEditor";
-import { formatMoney, parseMoney, type FinanceData } from "./financeModels";
-import { paymentMethods, postedPayment, refundStatuses, type Payment, type PaymentMethod, type Refund } from "./ledgerModels";
-import { mockPayments } from "./mockPayments";
+import { formatMoney, parseMoney, type FinanceData } from "@university/mocks/finance/financeModels";
+import { paymentMethods, postedPayment, refundStatuses, type Payment, type PaymentMethod, type Refund } from "@university/mocks/finance/ledgerModels";
+import { mockPayments } from "@university/mocks/finance/mockPayments";
 
 type Action = { kind: "request" } | { kind: "approved" | "processed" | "rejected"; refund: Refund };
 

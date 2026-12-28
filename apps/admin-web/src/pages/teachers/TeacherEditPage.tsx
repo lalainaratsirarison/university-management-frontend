@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { EmptyState } from "@university/ui";
-import { mockTeachers } from "../../features/teachers/mockTeachers";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
 import { TeacherFormView } from "../../features/teachers/TeacherFormView";
 
 export function TeacherEditPage() {

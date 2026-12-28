@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Tabs } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { ExamFormDialog } from "../../features/exams/ExamFormDialog";
 import { PaperCandidates } from "../../features/exams/PaperCandidates";
@@ -11,12 +11,12 @@ import { PaperEditor } from "../../features/exams/PaperEditor";
 import { PaperIncidents } from "../../features/exams/PaperIncidents";
 import { PaperNotices } from "../../features/exams/PaperNotices";
 import { PaperRooms } from "../../features/exams/PaperRooms";
-import { examIssues } from "../../features/exams/examConflicts";
-import { examAttendance } from "../../features/exams/examAttendance";
-import { paperStatuses, type ExamPaper } from "../../features/exams/examModels";
-import { mockExams } from "../../features/exams/mockExams";
-import { mockEvaluations } from "../../features/evaluations/mockEvaluations";
-import { studentDate } from "../../features/students/models";
+import { examIssues } from "@university/mocks/exams/examConflicts";
+import { examAttendance } from "@university/mocks/exams/examAttendance";
+import { paperStatuses, type ExamPaper } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
+import { studentDate } from "@university/mocks/students/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 const actions = { draft: "Rouvrir la planification", ready: "Valider l’épreuve", published: "Publier l’épreuve", cancelled: "Annuler l’épreuve" } as const;

@@ -1,8 +1,8 @@
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select } from "@university/ui";
-import { academicDate, enrollmentYears } from "../features/academic-years/mockAcademicYears";
-import { mockSchedule, schedulePlan } from "../features/scheduling/mockSchedule";
-import { addDays, dayOfWeek, isDay, monday, planStatuses, weekdays } from "../features/scheduling/scheduleModels";
+import { academicDate, enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockSchedule, schedulePlan } from "@university/mocks/scheduling/mockSchedule";
+import { addDays, dayOfWeek, isDay, monday, planStatuses, weekdays } from "@university/mocks/scheduling/scheduleModels";
 import { ScheduleLinks, ScheduleYearSelect, useScheduleYear } from "../features/scheduling/ScheduleNavigation";
 import { useAdmin } from "../layouts/AdminLayout";
 

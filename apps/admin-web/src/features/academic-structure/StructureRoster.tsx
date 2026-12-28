@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DataTable, EmptyState, type Column } from "@university/ui";
-import type { Student } from "../students/models";
+import type { Student } from "@university/mocks/students/models";
 
 const columns: Column<Student>[] = [
   { id: "name", label: "Étudiant", render: (student) => <Link to={"/etudiants/" + student.id}>{student.name}</Link> },

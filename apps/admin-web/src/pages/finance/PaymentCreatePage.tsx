@@ -3,12 +3,12 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, Input, PageHeader, Panel, Select, Textarea } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { AllocationFields, readAllocations, type AllocationDraft } from "../../features/finance/AllocationFields";
-import { chargeBalance, currencies, financeDay, formatMoney, parseMoney, type Currency } from "../../features/finance/financeModels";
-import { openCashSession } from "../../features/finance/financeOperations";
-import { invoiceAmounts, paymentMethods, requiresReference, type PaymentMethod } from "../../features/finance/ledgerModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { mockPayments } from "../../features/finance/mockPayments";
-import { mockStudents } from "../../features/students/mockStudents";
+import { chargeBalance, currencies, financeDay, formatMoney, parseMoney, type Currency } from "@university/mocks/finance/financeModels";
+import { openCashSession } from "@university/mocks/finance/financeOperations";
+import { invoiceAmounts, paymentMethods, requiresReference, type PaymentMethod } from "@university/mocks/finance/ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { mockPayments } from "@university/mocks/finance/mockPayments";
+import { mockStudents } from "@university/mocks/students/mockStudents";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function PaymentCreatePage() {

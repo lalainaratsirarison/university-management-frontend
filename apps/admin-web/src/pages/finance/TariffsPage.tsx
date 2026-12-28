@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
 import { TariffEditor } from "../../features/finance/TariffEditor";
-import { financeStatuses, formatMoney, frequencies, type Tariff } from "../../features/finance/financeModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { normalizeSearch } from "../../features/roles/models";
+import { financeStatuses, formatMoney, frequencies, type Tariff } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 type Action = { kind: "new"; tariff?: Tariff } | { kind: "edit" | "revise" | "active" | "archived"; tariff: Tariff };

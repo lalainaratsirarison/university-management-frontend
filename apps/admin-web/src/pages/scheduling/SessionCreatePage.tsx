@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select } from "@university/ui";
-import { academicDate, enrollmentYears } from "../../features/academic-years/mockAcademicYears";
-import { mockSchedule, scheduledOffers, schedulePlan } from "../../features/scheduling/mockSchedule";
+import { academicDate, enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockSchedule, scheduledOffers, schedulePlan } from "@university/mocks/scheduling/mockSchedule";
 import { IssueList } from "../../features/scheduling/IssueList";
-import { addDays, dayOfWeek, recurrences, weekdays, type SessionInput } from "../../features/scheduling/scheduleModels";
+import { addDays, dayOfWeek, recurrences, weekdays, type SessionInput } from "@university/mocks/scheduling/scheduleModels";
 import { ScheduleYearSelect, useScheduleYear } from "../../features/scheduling/ScheduleNavigation";
-import { activityTypes, scopeKey } from "../../features/teaching/offerModels";
+import { activityTypes, scopeKey } from "@university/mocks/teaching/offerModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function SessionCreatePage() {

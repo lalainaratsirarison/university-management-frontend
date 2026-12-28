@@ -1,6 +1,6 @@
 import { Input, Select } from "@university/ui";
-import { mockAcademicStructure } from "./mockAcademicStructure";
-import type { AcademicStructure, Program } from "./structureModels";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import type { AcademicStructure, Program } from "@university/mocks/academic-structure/structureModels";
 import { field, StructureEditor } from "./StructureEditor";
 
 export function ProgramEditor({ structure, program, actorId, onClose, onSave }: {

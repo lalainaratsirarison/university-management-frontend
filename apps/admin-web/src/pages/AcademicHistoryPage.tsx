@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
 import { AcademicHistory } from "../features/students/AcademicHistoryView";
-import { mockStudents, studentsKey } from "../features/students/mockStudents";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
 
 export function AcademicHistoryPage() {
   const students = useQuery({ queryKey: studentsKey, queryFn: mockStudents.list });

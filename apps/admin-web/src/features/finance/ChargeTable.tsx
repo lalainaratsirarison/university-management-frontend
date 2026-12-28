@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Badge, DataTable, type Column } from "@university/ui";
-import { academicDate } from "../academic-years/mockAcademicYears";
-import { chargeBalance, chargeNet, currentSchedule, dueBalance, financeDay, formatMoney, type Charge, type FinanceData } from "./financeModels";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { chargeBalance, chargeNet, currentSchedule, dueBalance, financeDay, formatMoney, type Charge, type FinanceData } from "@university/mocks/finance/financeModels";
 
 export function ChargeTable({ rows, data, date = financeDay() }: { rows: Charge[]; data: FinanceData; date?: string }) {
   const columns: Column<Charge>[] = [

@@ -1,27 +1,27 @@
 import { Link } from "react-router-dom";
-import { mockAcademicYears } from "../features/academic-years/mockAcademicYears";
-import { mockAcademicStructure } from "../features/academic-structure/mockAcademicStructure";
-import { mockAudit } from "../features/audit/mockAudit";
-import { useRefreshAudit } from "../features/audit/useAudit";
+import { mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { mockAudit } from "@university/mocks/audit/mockAudit";
+import { useRefreshAudit } from "@university/mocks/audit/useAudit";
 import { useAdminSession } from "../features/session/AdminSessionProvider";
-import { mockSessions } from "../features/session/mockSessions";
-import { useRefreshSessions } from "../features/session/useSessions";
+import { mockSessions } from "@university/mocks/session/mockSessions";
+import { useRefreshSessions } from "@university/mocks/session/useSessions";
 import { useAdmin } from "../layouts/AdminLayout";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, Dialog, PageHeader, Panel, Select, useTheme } from "@university/ui";
-import { accountName } from "../features/accounts/models";
-import { mockAccounts } from "../features/accounts/mockAccounts";
-import { mockRoles } from "../features/roles/mockRoles";
-import { mockSettings, settingsKey } from "../features/settings/mockSettings";
-import { mockFeatureFlags, featureFlagsKey } from "../features/feature-flags/mockFeatureFlags";
-import { mockWorkflows, workflowsKey } from "../features/workflows/mockWorkflows";
-import { mockRetention, retentionKey } from "../features/retention/mockRetention";
-import { mockOperations, operationsKey } from "../features/operations/mockOperations";
-import { mockNumbering, numberingKey } from "../features/numbering/mockNumbering";
-import { mockReferences, referencesKey } from "../features/references/mockReferences";
-import { useRefreshRoles } from "../features/roles/useRoles";
-import { useRefreshAccounts } from "../features/accounts/useAccounts";
+import { accountName } from "@university/mocks/accounts/models";
+import { mockAccounts } from "@university/mocks/accounts/mockAccounts";
+import { mockRoles } from "@university/mocks/roles/mockRoles";
+import { mockSettings, settingsKey } from "@university/mocks/settings/mockSettings";
+import { mockFeatureFlags, featureFlagsKey } from "@university/mocks/feature-flags/mockFeatureFlags";
+import { mockWorkflows, workflowsKey } from "@university/mocks/workflows/mockWorkflows";
+import { mockRetention, retentionKey } from "@university/mocks/retention/mockRetention";
+import { mockOperations, operationsKey } from "@university/mocks/operations/mockOperations";
+import { mockNumbering, numberingKey } from "@university/mocks/numbering/mockNumbering";
+import { mockReferences, referencesKey } from "@university/mocks/references/mockReferences";
+import { useRefreshRoles } from "@university/mocks/roles/useRoles";
+import { useRefreshAccounts } from "@university/mocks/accounts/useAccounts";
 
 export function ProfilePage() {
   const { profile, onSignOut } = useAdmin();
@@ -49,15 +49,15 @@ export function ProfilePage() {
       mockAcademicYears.reset();
       mockAcademicStructure.reset();
       const [{ mockTeachers }, { mockSubjects }, { mockCurricula }, { mockOffers }, { mockSchedule }, { mockAttendance }, { mockEvaluations }, { mockResults }, { mockExams }, { mockFinance }, { mockDocuments }] = await Promise.all([
-        import("../features/teachers/mockTeachers"), import("../features/teaching/subjectCatalog"), import("../features/teaching/mockCurricula"),
-        import("../features/teaching/mockOffers"),
-        import("../features/scheduling/mockSchedule"),
-        import("../features/attendance/mockAttendance"),
-        import("../features/evaluations/mockEvaluations"),
-        import("../features/results/mockResults"),
-        import("../features/exams/mockExams"),
-        import("../features/finance/mockFinance"),
-        import("../features/documents/mockDocuments"),
+        import("@university/mocks/teachers/mockTeachers"), import("@university/mocks/teaching/subjectCatalog"), import("@university/mocks/teaching/mockCurricula"),
+        import("@university/mocks/teaching/mockOffers"),
+        import("@university/mocks/scheduling/mockSchedule"),
+        import("@university/mocks/attendance/mockAttendance"),
+        import("@university/mocks/evaluations/mockEvaluations"),
+        import("@university/mocks/results/mockResults"),
+        import("@university/mocks/exams/mockExams"),
+        import("@university/mocks/finance/mockFinance"),
+        import("@university/mocks/documents/mockDocuments"),
       ]);
       mockTeachers.reset();
       mockSubjects.reset();
@@ -71,7 +71,7 @@ export function ProfilePage() {
       mockFinance.reset();
       await mockDocuments.reset();
       mockAudit.reset();
-      const { mockStudents, studentsKey } = await import("../features/students/mockStudents");
+      const { mockStudents, studentsKey } = await import("@university/mocks/students/mockStudents");
       mockStudents.reset();
       await queryClient.invalidateQueries({ queryKey: studentsKey });
     },

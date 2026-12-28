@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Avatar, Breadcrumb, Card, EmptyState, PageHeader, Skeleton } from "@university/ui";
 import { RoleBadges, StatusBadge } from "./AccountBadges";
-import { accountName, type Account } from "./models";
-import { useAccounts } from "./useAccounts";
+import { accountName, type Account } from "@university/mocks/accounts/models";
+import { useAccounts } from "@university/mocks/accounts/useAccounts";
 
 export function AccountRecord({ children }: { children: (account: Account) => ReactNode }) {
   const { id } = useParams();

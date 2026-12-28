@@ -1,9 +1,9 @@
 import { Input, Select, Textarea } from "@university/ui";
-import { enrollmentYears } from "../academic-years/mockAcademicYears";
+import { enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { field } from "../academic-structure/StructureEditor";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { noticePolicies, type ExamSession, type NoticePolicy } from "./examModels";
-import { examSessionTypes, mockExams } from "./mockExams";
+import { noticePolicies, type ExamSession, type NoticePolicy } from "@university/mocks/exams/examModels";
+import { examSessionTypes, mockExams } from "@university/mocks/exams/mockExams";
 
 export function SessionEditor({ session, actorId, onChange, onClose }: {
   session?: ExamSession; actorId: string; onChange: (session: ExamSession) => void; onClose: () => void;

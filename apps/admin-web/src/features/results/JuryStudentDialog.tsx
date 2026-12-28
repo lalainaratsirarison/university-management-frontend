@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Alert, Button, Dialog, Select, Textarea } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { field } from "../academic-structure/StructureEditor";
-import { mockResults } from "./mockResults";
+import { mockResults } from "@university/mocks/results/mockResults";
 import { SemesterBreakdown } from "./ResultTables";
-import { decisions, type Decision, type Jury, type SemesterResult } from "./resultModels";
+import { decisions, type Decision, type Jury, type SemesterResult } from "@university/mocks/results/resultModels";
 
 export function JuryStudentDialog({ jury, row, onClose, onSave }: { jury: Jury; row: SemesterResult; onClose: () => void; onSave: (jury: Jury) => void }) {
   const { profile, canValidateGrades } = useAdmin();

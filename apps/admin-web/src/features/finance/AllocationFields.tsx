@@ -1,7 +1,7 @@
 import { Button, EmptyState, Input } from "@university/ui";
-import { academicDate } from "../academic-years/mockAcademicYears";
-import { chargeBalance, formatMoney, parseMoney, type Charge } from "./financeModels";
-import type { AllocationInput } from "./ledgerModels";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { chargeBalance, formatMoney, parseMoney, type Charge } from "@university/mocks/finance/financeModels";
+import type { AllocationInput } from "@university/mocks/finance/ledgerModels";
 
 export type AllocationDraft = Record<string, string>;
 export function readAllocations(draft: AllocationDraft): AllocationInput[] {

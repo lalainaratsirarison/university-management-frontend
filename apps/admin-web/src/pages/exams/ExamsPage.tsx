@@ -5,8 +5,8 @@ import { Breadcrumb, Input, PageHeader, Panel, Select } from "@university/ui";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
 import { ExamNavigation } from "../../features/exams/ExamNavigation";
 import { PapersTable } from "../../features/exams/ExamTables";
-import { paperStatuses } from "../../features/exams/examModels";
-import { mockExams } from "../../features/exams/mockExams";
+import { paperStatuses } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
 
 export function ExamsPage() {
   const { sessions, exams, papers } = mockExams.list();

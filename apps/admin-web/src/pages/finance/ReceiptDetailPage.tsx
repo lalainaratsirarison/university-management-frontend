@@ -1,11 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import { Badge, Breadcrumb, Button, DataTable, EmptyState, PageHeader, Panel } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { formatMoney } from "../../features/finance/financeModels";
-import { paymentMethods, paymentStatuses, postedPayment } from "../../features/finance/ledgerModels";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { formatMoney } from "@university/mocks/finance/financeModels";
+import { paymentMethods, paymentStatuses, postedPayment } from "@university/mocks/finance/ledgerModels";
 import { GenerateDocumentLink } from "../../features/documents/GenerateDocumentLink";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { studentDate } from "../../features/students/models";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { studentDate } from "@university/mocks/students/models";
 
 export function ReceiptDetailPage() {
   const { id } = useParams();

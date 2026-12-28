@@ -1,10 +1,10 @@
 import { Navigate, Outlet, useLocation, useOutletContext } from "react-router-dom";
 import { Alert, Button, Card, EmptyState, PortalLayout, Skeleton } from "@university/ui";
-import { accountName, type Account } from "../features/accounts/models";
-import { useAccounts } from "../features/accounts/useAccounts";
-import { permissionsFor, roleLabel, type PortalRole } from "../features/roles/models";
-import { useRoles } from "../features/roles/useRoles";
-import { demoProfiles } from "../features/session/mockSession";
+import { accountName, type Account } from "@university/mocks/accounts/models";
+import { useAccounts } from "@university/mocks/accounts/useAccounts";
+import { permissionsFor, roleLabel, type PortalRole } from "@university/mocks/roles/models";
+import { useRoles } from "@university/mocks/roles/useRoles";
+import { demoProfiles } from "@university/mocks/session/mockSession";
 import { useAdminSession } from "../features/session/AdminSessionProvider";
 import { buildAdminNavigation } from "./adminNavigation";
 

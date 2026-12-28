@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Alert, Badge, Button, Dialog, EmptyState, Input, Panel, Select } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { formatHours } from "../teachers/teacherModels";
-import { mockOffers } from "./mockOffers";
-import { activityTypes, totalHours, type OfferActivity, type TeachingOffer } from "./offerModels";
+import { formatHours } from "@university/mocks/teachers/teacherModels";
+import { mockOffers } from "@university/mocks/teaching/mockOffers";
+import { activityTypes, totalHours, type OfferActivity, type TeachingOffer } from "@university/mocks/teaching/offerModels";
 
 export function OfferActivities({ offer, actorId, editable, onChange }: {
   offer: TeachingOffer; actorId: string; editable: boolean; onChange: (entry: TeachingOffer) => void;

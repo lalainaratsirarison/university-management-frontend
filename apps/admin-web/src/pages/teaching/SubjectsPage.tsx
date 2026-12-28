@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
-import { normalizeSearch } from "../../features/roles/models";
-import { mockSubjects, subjectTypes, type Subject } from "../../features/teaching/subjectCatalog";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockSubjects, subjectTypes, type Subject } from "@university/mocks/teaching/subjectCatalog";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function SubjectsPage() {

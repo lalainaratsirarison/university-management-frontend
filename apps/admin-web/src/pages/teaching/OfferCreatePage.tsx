@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, PageHeader, Panel, Select, Textarea } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { mockOffers, offerCurricula, offerTargets } from "../../features/teaching/mockOffers";
-import type { OfferTarget } from "../../features/teaching/offerModels";
+import { mockOffers, offerCurricula, offerTargets } from "@university/mocks/teaching/mockOffers";
+import type { OfferTarget } from "@university/mocks/teaching/offerModels";
 import { OfferTargetPicker } from "../../features/teaching/OfferTargetPicker";
 import { useAdmin } from "../../layouts/AdminLayout";
 

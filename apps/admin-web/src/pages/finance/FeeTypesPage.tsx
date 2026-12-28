@@ -3,9 +3,9 @@ import { Alert, Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, 
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { feeCategories, type FeeType } from "../../features/finance/financeModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { normalizeSearch } from "../../features/roles/models";
+import { feeCategories, type FeeType } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function FeeTypesPage() {

@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Badge, Button, DataTable, Dialog, Panel, Select, Textarea, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { field } from "../academic-structure/StructureEditor";
-import { studentDate } from "../students/models";
+import { studentDate } from "@university/mocks/students/models";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { incidentDecisions, incidentTypes, severities, type ExamIncident, type IncidentInput } from "./examExecutionModels";
-import { activeCandidates, type ExamPaper } from "./examModels";
-import { mockExamExecution } from "./mockExamExecution";
+import { incidentDecisions, incidentTypes, severities, type ExamIncident, type IncidentInput } from "@university/mocks/exams/examExecutionModels";
+import { activeCandidates, type ExamPaper } from "@university/mocks/exams/examModels";
+import { mockExamExecution } from "@university/mocks/exams/mockExamExecution";
 
 export function PaperIncidents({ paper, active, onChange }: { paper: ExamPaper; active: boolean; onChange: (paper: ExamPaper) => void }) {
   const { profile, canEditExams, canPublishExams } = useAdmin();

@@ -3,10 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { chargeBalance, chargeNet, currentSchedule, dueBalance, financeDay, financeStatuses, formatMoney } from "../../features/finance/financeModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { paymentStatuses } from "../../features/finance/ledgerModels";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { chargeBalance, chargeNet, currentSchedule, dueBalance, financeDay, financeStatuses, formatMoney } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { paymentStatuses } from "@university/mocks/finance/ledgerModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ChargeDetailPage() {

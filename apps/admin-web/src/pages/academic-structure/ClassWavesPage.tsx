@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, PageHeader } from "@university/ui";
-import { enrollmentYears } from "../../features/academic-years/mockAcademicYears";
-import { assignmentOccupancy } from "../../features/academic-structure/assignmentCapacity";
+import { enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { assignmentOccupancy } from "@university/mocks/academic-structure/assignmentCapacity";
 import { CapacityEditor } from "../../features/academic-structure/CapacityEditor";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { CapacityMeter, StructureCard } from "../../features/academic-structure/StructureDisplay";
-import { canConfigureCohort, type Wave } from "../../features/academic-structure/structureModels";
-import { mockStudents } from "../../features/students/mockStudents";
+import { canConfigureCohort, type Wave } from "@university/mocks/academic-structure/structureModels";
+import { mockStudents } from "@university/mocks/students/mockStudents";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ClassWavesPage() {

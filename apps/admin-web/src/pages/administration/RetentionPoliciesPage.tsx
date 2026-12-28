@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
-import { mockRetention, retentionKey } from "../../features/retention/mockRetention";
+import { mockRetention, retentionKey } from "@university/mocks/retention/mockRetention";
 import { RetentionDirectory } from "../../features/retention/RetentionDirectory";
 
 export function RetentionPoliciesPage() {

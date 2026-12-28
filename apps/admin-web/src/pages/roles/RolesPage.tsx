@@ -3,7 +3,7 @@ import { Grid2X2, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge, Breadcrumb, Button, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { RoleBadge } from "../../features/roles/RoleBadge";
-import { normalizeSearch, type PortalRole } from "../../features/roles/models";
+import { normalizeSearch, type PortalRole } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function RolesPage() {

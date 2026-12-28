@@ -2,8 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Alert, Card, Dialog, EmptyState, Skeleton } from "@university/ui";
 import { StudentDossierForm } from "../features/students/StudentDossierForm";
-import { mockStudents, studentsKey } from "../features/students/mockStudents";
-import type { StudentIdentity } from "../features/students/studentInputs";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
+import type { StudentIdentity } from "@university/mocks/students/studentInputs";
 import { useAdmin } from "../layouts/AdminLayout";
 import { StudentDetailPage } from "./StudentDetailPage";
 

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Card, Skeleton } from "@university/ui";
-import { mockStudents, studentsKey } from "../features/students/mockStudents";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
 import { StudentImport } from "../features/students/StudentImport";
 
 export function StudentImportPage() {

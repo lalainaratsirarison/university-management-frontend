@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Alert, Button, Input, Select } from "@university/ui";
-import type { Account } from "../accounts/models";
-import { mockAcademicStructure } from "../academic-structure/mockAcademicStructure";
+import type { Account } from "@university/mocks/accounts/models";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../academic-structure/StructureEditor";
-import { teacherAccounts } from "./mockTeachers";
-import { teacherStatuses, teacherTypes, type Teacher, type TeacherInput } from "./teacherModels";
+import { teacherAccounts } from "@university/mocks/teachers/mockTeachers";
+import { teacherStatuses, teacherTypes, type Teacher, type TeacherInput } from "@university/mocks/teachers/teacherModels";
 
 export function TeacherForm({ teacher, teachers, accounts, canLinkAccount, onSave, onCancel }: {
   teacher?: Teacher;

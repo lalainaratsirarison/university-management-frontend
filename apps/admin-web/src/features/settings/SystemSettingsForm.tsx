@@ -4,7 +4,7 @@ import { Check, Landmark, SlidersHorizontal } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Alert, Button, Input, PageHeader, Panel, Select, Toggle } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { mockSettings, notificationSettings, settingsKey, timeZones, type SystemSettings } from "./mockSettings";
+import { mockSettings, notificationSettings, settingsKey, timeZones, type SystemSettings } from "@university/mocks/settings/mockSettings";
 import { SettingsOverview } from "./SettingsOverview";
 
 export function SystemSettingsForm({ initial }: { initial: SystemSettings }) {

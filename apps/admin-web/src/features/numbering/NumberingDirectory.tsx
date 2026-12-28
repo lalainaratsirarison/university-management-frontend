@@ -4,8 +4,8 @@ import { Hash, Plus, RefreshCw, Zap } from "lucide-react";
 import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, PageHeader, SearchInput, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { ConfigurationMetric } from "../administration/ConfigurationMetric";
-import { normalizeSearch } from "../roles/models";
-import { currentCounter, mockNumbering, nextNumber, nextReset, numberingKey, resetPolicies, type NumberSequence, type ResetPolicy, type SequenceFields } from "./mockNumbering";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { currentCounter, mockNumbering, nextNumber, nextReset, numberingKey, resetPolicies, type NumberSequence, type ResetPolicy, type SequenceFields } from "@university/mocks/numbering/mockNumbering";
 import { SequenceForm } from "./SequenceForm";
 
 type SequenceAction = { type: "create" } | { type: "edit" | "reset" | "simulate"; sequence: NumberSequence };

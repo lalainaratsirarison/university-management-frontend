@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { GraduationCap, Plus, Users } from "lucide-react";
 import { Breadcrumb, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
-import { activeAcademicYear, mockAcademicYears } from "../../features/academic-years/mockAcademicYears";
-import { assignmentOccupancy } from "../../features/academic-structure/assignmentCapacity";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { activeAcademicYear, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { assignmentOccupancy } from "@university/mocks/academic-structure/assignmentCapacity";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { CapacityMeter, ClassStatus } from "../../features/academic-structure/StructureDisplay";
-import { cohortStatuses, type Cohort } from "../../features/academic-structure/structureModels";
+import { cohortStatuses, type Cohort } from "@university/mocks/academic-structure/structureModels";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
-import { normalizeSearch } from "../../features/roles/models";
-import { mockStudents } from "../../features/students/mockStudents";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockStudents } from "@university/mocks/students/mockStudents";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ClassesPage() {

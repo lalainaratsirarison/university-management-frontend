@@ -6,9 +6,9 @@ import { Pencil, ShieldPlus } from "lucide-react";
 import { Alert, Badge, Button, Dialog, Panel, Select } from "@university/ui";
 import { AccountHeading, AccountRecord } from "../../features/accounts/AccountRecord";
 import { RoleBadges } from "../../features/accounts/AccountBadges";
-import { accountName, type Account } from "../../features/accounts/models";
-import { mockAccounts } from "../../features/accounts/mockAccounts";
-import { useRefreshAccounts } from "../../features/accounts/useAccounts";
+import { accountName, type Account } from "@university/mocks/accounts/models";
+import { mockAccounts } from "@university/mocks/accounts/mockAccounts";
+import { useRefreshAccounts } from "@university/mocks/accounts/useAccounts";
 
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Indian/Antananarivo" });
 const dateTime = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Indian/Antananarivo" });

@@ -2,15 +2,15 @@ import { useState } from "react";
 import { Alert, Badge, Button, DataTable, EmptyState, Input, Panel, SearchInput, Select, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { field } from "../academic-structure/StructureEditor";
-import { formatMark } from "../attendance/attendanceModels";
-import { normalizeSearch } from "../roles/models";
-import { mockTeachers } from "../teachers/mockTeachers";
-import { teacherName } from "../teachers/teacherModels";
+import { formatMark } from "@university/mocks/attendance/attendanceModels";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { teacherName } from "@university/mocks/teachers/teacherModels";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { examAttendance } from "./examAttendance";
-import { copyStatuses, type ExamCopy } from "./examExecutionModels";
-import type { ExamPaper } from "./examModels";
-import { executionEvaluations, mockExamExecution } from "./mockExamExecution";
+import { examAttendance } from "@university/mocks/exams/examAttendance";
+import { copyStatuses, type ExamCopy } from "@university/mocks/exams/examExecutionModels";
+import type { ExamPaper } from "@university/mocks/exams/examModels";
+import { executionEvaluations, mockExamExecution } from "@university/mocks/exams/mockExamExecution";
 
 export function PaperCopies({ paper, active, onChange }: { paper: ExamPaper; active: boolean; onChange: (paper: ExamPaper) => void }) {
   const { profile, canEditExams, canEditEvaluations } = useAdmin();

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { enrollmentYears, mockAcademicYears } from "../../features/academic-years/mockAcademicYears";
-import { assignableCohorts, assignmentSubjects, mockTeachers } from "../../features/teachers/mockTeachers";
-import { teacherName, teachingRoles, type TeacherAssignmentInput } from "../../features/teachers/teacherModels";
-import { publishedCurriculum } from "../../features/teaching/mockCurricula";
+import { enrollmentYears, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { assignableCohorts, assignmentSubjects, mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { teacherName, teachingRoles, type TeacherAssignmentInput } from "@university/mocks/teachers/teacherModels";
+import { publishedCurriculum } from "@university/mocks/teaching/mockCurricula";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function TeacherAssignmentCreatePage() {

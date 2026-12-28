@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Alert, Button, DataTable, Dialog, Input, Select, type Column } from "@university/ui";
-import { financeDay, formatMoney } from "./financeModels";
-import { mockFinance } from "./mockFinance";
-import type { ChargeSelection } from "./financeEligibility";
+import { financeDay, formatMoney } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import type { ChargeSelection } from "@university/mocks/finance/financeEligibility";
 
 export function ChargeGeneration({ initialTariff, studentId, actorId, onClose, onSave }: {
   initialTariff: string; studentId?: string; actorId: string; onClose: () => void; onSave: (count: number) => void;

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAdmin } from "../../layouts/AdminLayout";
-import type { GeneratedKind } from "./templateModels";
+import type { GeneratedKind } from "@university/mocks/documents/templateModels";
 
 export function GenerateDocumentLink({ kind, sourceId }: { kind: GeneratedKind; sourceId: string }) {
   const { canGenerateDocuments } = useAdmin();

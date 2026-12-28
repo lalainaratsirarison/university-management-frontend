@@ -3,10 +3,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Avatar, Button, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { ConfigurationMetric } from "../administration/ConfigurationMetric";
-import { normalizeSearch } from "../roles/models";
-import { activeAcademicYear } from "../academic-years/mockAcademicYears";
-import { facultyForProgram, mockAcademicStructure } from "../academic-structure/mockAcademicStructure";
-import { currentAcademicYear, enrolledLevel, enrollmentStatuses, studentStatuses, type Enrollment, type Student } from "./models";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
+import { facultyForProgram, mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { currentAcademicYear, enrolledLevel, enrollmentStatuses, studentStatuses, type Enrollment, type Student } from "@university/mocks/students/models";
 import { EnrollmentStatusBadge, StudentStatusBadge } from "./StudentBadges";
 
 type StudentRow = { student: Student; enrollment: Enrollment };

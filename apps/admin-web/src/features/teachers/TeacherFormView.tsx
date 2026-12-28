@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { Breadcrumb, PageHeader, Panel } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { mockTeachers } from "./mockTeachers";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
 import { TeacherForm } from "./TeacherForm";
-import { teacherName, type Teacher } from "./teacherModels";
+import { teacherName, type Teacher } from "@university/mocks/teachers/teacherModels";
 
 export function TeacherFormView({ teacher }: { teacher?: Teacher }) {
   const navigate = useNavigate();

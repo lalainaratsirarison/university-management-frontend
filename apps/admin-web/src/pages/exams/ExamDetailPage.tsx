@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { Breadcrumb, Button, EmptyState, PageHeader, Panel } from "@university/ui";
 import { PapersTable, sessionDates } from "../../features/exams/ExamTables";
 import { PaperEditor } from "../../features/exams/PaperEditor";
-import { mockExams } from "../../features/exams/mockExams";
+import { mockExams } from "@university/mocks/exams/mockExams";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ExamDetailPage() {

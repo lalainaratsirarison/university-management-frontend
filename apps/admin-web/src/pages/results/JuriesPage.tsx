@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, type Column } from "@university/ui";
-import { mockResults } from "../../features/results/mockResults";
+import { mockResults } from "@university/mocks/results/mockResults";
 import { ResultsNavigation } from "../../features/results/ResultsNavigation";
-import { juryStatuses, type Jury } from "../../features/results/resultModels";
-import { studentDate } from "../../features/students/models";
+import { juryStatuses, type Jury } from "@university/mocks/results/resultModels";
+import { studentDate } from "@university/mocks/students/models";
 
 export function JuriesPage() {
   const rows = mockResults.list().juries;

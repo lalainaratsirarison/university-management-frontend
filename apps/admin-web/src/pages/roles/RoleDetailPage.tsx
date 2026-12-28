@@ -2,12 +2,12 @@ import { useMutation } from "@tanstack/react-query";
 import { Grid2X2 } from "lucide-react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Card, EmptyState, PageHeader, Panel } from "@university/ui";
-import { administratorCode, type PortalRole } from "../../features/roles/models";
-import { mockRoles } from "../../features/roles/mockRoles";
-import { permissionGroups } from "../../features/roles/permissions";
+import { administratorCode, type PortalRole } from "@university/mocks/roles/models";
+import { mockRoles } from "@university/mocks/roles/mockRoles";
+import { permissionGroups } from "@university/mocks/roles/permissions";
 import { RoleBadge } from "../../features/roles/RoleBadge";
 import { RoleForm } from "../../features/roles/RoleForm";
-import { useRefreshRoles } from "../../features/roles/useRoles";
+import { useRefreshRoles } from "@university/mocks/roles/useRoles";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 function RoleDetails({ role }: { role: PortalRole }) {

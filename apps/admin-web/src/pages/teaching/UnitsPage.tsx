@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Breadcrumb, Card, EmptyState, PageHeader, SearchInput, Select } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { StructureCard } from "../../features/academic-structure/StructureDisplay";
-import { normalizeSearch } from "../../features/roles/models";
-import { mockCurricula } from "../../features/teaching/mockCurricula";
-import { mockSubjects } from "../../features/teaching/subjectCatalog";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockCurricula } from "@university/mocks/teaching/mockCurricula";
+import { mockSubjects } from "@university/mocks/teaching/subjectCatalog";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function UnitsPage() {

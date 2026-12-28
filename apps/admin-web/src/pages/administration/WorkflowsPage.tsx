@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
-import { mockWorkflows, workflowsKey } from "../../features/workflows/mockWorkflows";
+import { mockWorkflows, workflowsKey } from "@university/mocks/workflows/mockWorkflows";
 import { WorkflowDirectory } from "../../features/workflows/WorkflowDirectory";
 
 export function WorkflowsPage() {

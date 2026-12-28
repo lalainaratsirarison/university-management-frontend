@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, Dialog, EmptyState, PageHeader, Panel } from "@university/ui";
 import { GenerateDocumentLink } from "../../features/documents/GenerateDocumentLink";
-import { mockResults, publishedReports } from "../../features/results/mockResults";
+import { mockResults, publishedReports } from "@university/mocks/results/mockResults";
 import { ReportPreview } from "../../features/results/ReportPreview";
-import { reportStatuses, type ReportCard } from "../../features/results/resultModels";
+import { reportStatuses, type ReportCard } from "@university/mocks/results/resultModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ReportDetailPage() {

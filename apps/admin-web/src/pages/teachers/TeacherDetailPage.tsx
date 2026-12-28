@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { BookOpen, CalendarClock, Clock } from "lucide-react";
 import { Alert, Avatar, Badge, Breadcrumb, Card, EmptyState, PageHeader, Panel } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
-import { activeAcademicYear } from "../../features/academic-years/mockAcademicYears";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
-import { mockTeachers } from "../../features/teachers/mockTeachers";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
 import { TeacherAvailability } from "../../features/teachers/TeacherAvailability";
-import { formatHours, teacherName, teacherStatuses, teacherTypes } from "../../features/teachers/teacherModels";
+import { formatHours, teacherName, teacherStatuses, teacherTypes } from "@university/mocks/teachers/teacherModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function TeacherDetailPage() {

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Badge, Button, DataTable, EmptyState, Panel, type Column } from "@university/ui";
-import { curriculumTotals, type CurriculumRow } from "./curriculumModels";
+import { curriculumTotals, type CurriculumRow } from "@university/mocks/teaching/curriculumModels";
 
 export function CurriculumContent({ rows, canReadTeachers, createOfferFor, onEdit, onRemove }: {
   rows: CurriculumRow[];

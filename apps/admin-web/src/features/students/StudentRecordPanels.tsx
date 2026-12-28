@@ -1,7 +1,7 @@
 import { CalendarDays, FileText, Mail, MapPin, Phone, UserRound } from "lucide-react";
 import { Badge, Button, DataTable, EmptyState, Panel, type Column } from "@university/ui";
-import { mockAcademicStructure } from "../academic-structure/mockAcademicStructure";
-import { attendanceRate, enrolledLevel, studentDate, studentNumber, type Enrollment, type Student, type StudentDocument, type StudentGrade } from "./models";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { attendanceRate, enrolledLevel, studentDate, studentNumber, type Enrollment, type Student, type StudentDocument, type StudentGrade } from "@university/mocks/students/models";
 import { EnrollmentStatusBadge } from "./StudentBadges";
 
 const gradeColumns: Column<StudentGrade>[] = [

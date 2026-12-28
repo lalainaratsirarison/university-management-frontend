@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Alert, Badge, Breadcrumb, Button, DataTable, EmptyState, Input, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { field, StructureEditor } from "../../features/academic-structure/StructureEditor";
-import { mockSchedule } from "../../features/scheduling/mockSchedule";
-import { weekdays, type Slot } from "../../features/scheduling/scheduleModels";
+import { mockSchedule } from "@university/mocks/scheduling/mockSchedule";
+import { weekdays, type Slot } from "@university/mocks/scheduling/scheduleModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function SlotsPage() {

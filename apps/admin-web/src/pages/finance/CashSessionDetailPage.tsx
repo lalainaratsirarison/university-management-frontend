@@ -3,11 +3,11 @@ import { Link, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, EmptyState, Input, PageHeader, Panel, Textarea, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { formatMoney, parseMoney } from "../../features/finance/financeModels";
-import { cashTotals } from "../../features/finance/financeOperations";
-import { paymentStatuses } from "../../features/finance/ledgerModels";
-import { mockCash } from "../../features/finance/mockCash";
-import { mockFinance } from "../../features/finance/mockFinance";
+import { formatMoney, parseMoney } from "@university/mocks/finance/financeModels";
+import { cashTotals } from "@university/mocks/finance/financeOperations";
+import { paymentStatuses } from "@university/mocks/finance/ledgerModels";
+import { mockCash } from "@university/mocks/finance/mockCash";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function CashSessionDetailPage() {

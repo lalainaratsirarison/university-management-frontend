@@ -1,12 +1,12 @@
 import { useSearchParams, Link } from "react-router-dom";
 import { BookOpen, GraduationCap, Plus, UserRound } from "lucide-react";
 import { Avatar, Badge, Breadcrumb, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
-import { activeAcademicYear } from "../../features/academic-years/mockAcademicYears";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
-import { normalizeSearch } from "../../features/roles/models";
-import { mockTeachers } from "../../features/teachers/mockTeachers";
-import { formatHours, teacherName, teacherStatuses, teacherTypes, type Teacher } from "../../features/teachers/teacherModels";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { formatHours, teacherName, teacherStatuses, teacherTypes, type Teacher } from "@university/mocks/teachers/teacherModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function TeachersPage() {

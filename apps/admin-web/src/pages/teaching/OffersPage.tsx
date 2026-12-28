@@ -1,8 +1,8 @@
 import { useSearchParams, Link } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
-import { normalizeSearch } from "../../features/roles/models";
-import { mockOffers } from "../../features/teaching/mockOffers";
-import { offerStatuses, type TeachingOffer } from "../../features/teaching/offerModels";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockOffers } from "@university/mocks/teaching/mockOffers";
+import { offerStatuses, type TeachingOffer } from "@university/mocks/teaching/offerModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function OffersPage() {

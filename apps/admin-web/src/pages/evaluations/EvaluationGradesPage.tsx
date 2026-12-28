@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, Input, PageHeader, Panel, SearchInput, type Column } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { EvaluationHistory } from "../../features/evaluations/EvaluationHistory";
 import { EvaluationWorkflow } from "../../features/evaluations/EvaluationWorkflow";
 import { GradeFields } from "../../features/evaluations/GradeFields";
 import { GradeImportDialog } from "../../features/evaluations/GradeImportDialog";
-import { evaluationStatuses, isReleased, scoreFormat, scoreLabel, type Evaluation, type GradeInput, type GradeRow } from "../../features/evaluations/evaluationModels";
-import { mockEvaluations } from "../../features/evaluations/mockEvaluations";
-import { normalizeSearch } from "../../features/roles/models";
+import { evaluationStatuses, isReleased, scoreFormat, scoreLabel, type Evaluation, type GradeInput, type GradeRow } from "@university/mocks/evaluations/evaluationModels";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function EvaluationGradesPage() {

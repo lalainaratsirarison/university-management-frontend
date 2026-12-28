@@ -1,7 +1,7 @@
 import type { FormEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Button, Input, Select, Toggle } from "@university/ui";
-import { accountStatuses, departments, isAccountStatus, type AccountDetails } from "./models";
+import { accountStatuses, departments, isAccountStatus, type AccountDetails } from "@university/mocks/accounts/models";
 
 export function AccountForm({ defaults, pending, error, submitLabel, cancelTo, lockStatus, extra, onSubmit }: {
   defaults: AccountDetails;

@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { Breadcrumb, PageHeader, Panel } from "@university/ui";
-import { mockRoles } from "../../features/roles/mockRoles";
+import { mockRoles } from "@university/mocks/roles/mockRoles";
 import { RoleForm } from "../../features/roles/RoleForm";
-import { useRefreshRoles } from "../../features/roles/useRoles";
+import { useRefreshRoles } from "@university/mocks/roles/useRoles";
 
-import type { NewRole } from "../../features/roles/models";
+import type { NewRole } from "@university/mocks/roles/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function RoleCreatePage() {

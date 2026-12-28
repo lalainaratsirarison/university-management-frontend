@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Input, Select } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../academic-structure/StructureEditor";
-import { mockAcademicStructure, programsForEnrollment } from "../academic-structure/mockAcademicStructure";
-import { enrollmentYears, mockAcademicYears } from "../academic-years/mockAcademicYears";
-import { currencies, frequencies, parseMoney, type Currency, type Tariff } from "./financeModels";
-import { mockFinance } from "./mockFinance";
+import { mockAcademicStructure, programsForEnrollment } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { enrollmentYears, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { currencies, frequencies, parseMoney, type Currency, type Tariff } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 
 export function TariffEditor({ current, source, actorId, onClose, onSave }: {
   current?: Tariff; source?: Tariff; actorId: string; onClose: () => void; onSave: () => void;

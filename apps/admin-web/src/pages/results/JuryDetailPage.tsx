@@ -5,10 +5,10 @@ import { Alert, Badge, Breadcrumb, Button, EmptyState, PageHeader, Panel } from 
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
 import { JuryActions } from "../../features/results/JuryActions";
 import { JuryStudentDialog } from "../../features/results/JuryStudentDialog";
-import { mockResults } from "../../features/results/mockResults";
+import { mockResults } from "@university/mocks/results/mockResults";
 import { SemesterTable } from "../../features/results/ResultTables";
-import { juryStatuses, type Jury, type SemesterResult } from "../../features/results/resultModels";
-import { studentDate } from "../../features/students/models";
+import { juryStatuses, type Jury, type SemesterResult } from "@university/mocks/results/resultModels";
+import { studentDate } from "@university/mocks/students/models";
 
 export function JuryDetailPage() {
   const { id } = useParams();

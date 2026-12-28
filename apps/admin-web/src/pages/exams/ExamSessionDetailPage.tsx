@@ -5,8 +5,8 @@ import { field } from "../../features/academic-structure/StructureEditor";
 import { ExamFormDialog } from "../../features/exams/ExamFormDialog";
 import { sessionDates } from "../../features/exams/ExamTables";
 import { SessionEditor } from "../../features/exams/SessionEditor";
-import { noticePolicies, sessionStatuses, sessionTransitions, type ExamSessionStatus } from "../../features/exams/examModels";
-import { mockExams } from "../../features/exams/mockExams";
+import { noticePolicies, sessionStatuses, sessionTransitions, type ExamSessionStatus } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 const labels: Record<ExamSessionStatus, string> = {

@@ -3,13 +3,13 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, EmptyState, Input, PageHeader, Panel, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { AllocationFields, readAllocations, type AllocationDraft } from "../../features/finance/AllocationFields";
 import { PaymentRefunds } from "../../features/finance/PaymentRefunds";
-import { chargeBalance, formatMoney } from "../../features/finance/financeModels";
-import { paymentCredit, paymentMethods, paymentStatuses, postedPayment, type Allocation } from "../../features/finance/ledgerModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { mockPayments } from "../../features/finance/mockPayments";
+import { chargeBalance, formatMoney } from "@university/mocks/finance/financeModels";
+import { paymentCredit, paymentMethods, paymentStatuses, postedPayment, type Allocation } from "@university/mocks/finance/ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { mockPayments } from "@university/mocks/finance/mockPayments";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 const actions = { validate: "Valider le paiement", rejected: "Rejeter le paiement", cancelled: "Annuler le paiement",

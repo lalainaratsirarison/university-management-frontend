@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, EmptyState, Select } from "@university/ui";
-import { scopeKey, type OfferTarget } from "./offerModels";
-import { scopesOverlap } from "./mockOffers";
+import { scopeKey, type OfferTarget } from "@university/mocks/teaching/offerModels";
+import { scopesOverlap } from "@university/mocks/teaching/mockOffers";
 
 export function OfferTargetPicker({ available, selected, onChange }: {
   available: OfferTarget[];

@@ -2,8 +2,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Dialog } from "@university/ui";
 import { StudentDossierForm } from "../features/students/StudentDossierForm";
-import { mockStudents, studentsKey } from "../features/students/mockStudents";
-import type { NewStudent } from "../features/students/studentInputs";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
+import type { NewStudent } from "@university/mocks/students/studentInputs";
 import { useAdmin } from "../layouts/AdminLayout";
 import { StudentsPage } from "./StudentsPage";
 

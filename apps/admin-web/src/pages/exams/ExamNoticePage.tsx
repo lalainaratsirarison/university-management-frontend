@@ -1,9 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { Badge, Breadcrumb, Button, EmptyState, PageHeader, Panel } from "@university/ui";
 import { GenerateDocumentLink } from "../../features/documents/GenerateDocumentLink";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { noticeStatuses } from "../../features/exams/examModels";
-import { mockExams } from "../../features/exams/mockExams";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { noticeStatuses } from "@university/mocks/exams/examModels";
+import { mockExams } from "@university/mocks/exams/mockExams";
 
 export function ExamNoticePage() {
   const { id, noticeId } = useParams();

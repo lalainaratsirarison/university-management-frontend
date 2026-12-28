@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Panel } from "@university/ui";
 import { ChargeTable } from "./ChargeTable";
-import { mockFinance } from "./mockFinance";
-import { formatMoney, type Currency } from "./financeModels";
-import { paymentCredit } from "./ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { formatMoney, type Currency } from "@university/mocks/finance/financeModels";
+import { paymentCredit } from "@university/mocks/finance/ledgerModels";
 
 export function StudentFinancePanel({ studentId }: { studentId: string }) {
   const data = mockFinance.list();

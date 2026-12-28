@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, type Column } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { mockSchedule, schedulePlan } from "../../features/scheduling/mockSchedule";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockSchedule, schedulePlan } from "@university/mocks/scheduling/mockSchedule";
 import { ScheduleLinks, ScheduleYearSelect, useScheduleYear } from "../../features/scheduling/ScheduleNavigation";
-import type { Occurrence } from "../../features/scheduling/scheduleModels";
+import type { Occurrence } from "@university/mocks/scheduling/scheduleModels";
 
 const columns: Column<Occurrence>[] = [
   { id: "subject", label: "Séance", render: (entry) => <div className="ui-item-copy"><strong>{entry.subject}</strong><small>{entry.activity}</small></div> },

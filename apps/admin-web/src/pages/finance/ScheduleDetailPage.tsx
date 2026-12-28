@@ -3,10 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, EmptyState, Input, PageHeader, Panel, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { ScheduleEditor } from "../../features/finance/ScheduleEditor";
-import { financeDay, formatMoney, type Installment } from "../../features/finance/financeModels";
-import { mockFinance } from "../../features/finance/mockFinance";
+import { financeDay, formatMoney, type Installment } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ScheduleDetailPage() {

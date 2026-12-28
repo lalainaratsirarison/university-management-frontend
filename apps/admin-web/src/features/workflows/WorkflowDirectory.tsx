@@ -3,8 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, CheckCircle2, Clock, FileText, ListChecks, Plus, ShieldCheck } from "lucide-react";
 import { Alert, Badge, Button, Card, Dialog, EmptyState, Input, PageHeader, Select } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { roleLabel } from "../roles/models";
-import { mockWorkflows, stepKinds, workflowsKey, type StepFields, type Workflow, type WorkflowStep } from "./mockWorkflows";
+import { roleLabel } from "@university/mocks/roles/models";
+import { mockWorkflows, stepKinds, workflowsKey, type StepFields, type Workflow, type WorkflowStep } from "@university/mocks/workflows/mockWorkflows";
 import { WorkflowStepEditor } from "./WorkflowStepEditor";
 
 export function WorkflowDirectory({ workflows }: { workflows: readonly Workflow[] }) {

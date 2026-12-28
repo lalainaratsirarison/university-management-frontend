@@ -3,7 +3,7 @@ import { Panel } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { DocumentTable } from "./DocumentTable";
 import { GenerateDocumentLink } from "./GenerateDocumentLink";
-import { mockDocuments } from "./mockDocuments";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
 
 export function StudentDocumentsRegister({ studentId, enrollmentYear }: { studentId: string; enrollmentYear?: string }) {
   const { canReadDocuments, canReadConfidentialDocuments, canDepositDocuments } = useAdmin();

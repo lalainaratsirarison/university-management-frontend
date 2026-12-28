@@ -1,5 +1,5 @@
 import { Input, Select } from "@university/ui";
-import { attendanceStatuses, type AttendanceMark, type AttendanceStatus } from "./attendanceModels";
+import { attendanceStatuses, type AttendanceMark, type AttendanceStatus } from "@university/mocks/attendance/attendanceModels";
 
 export function AttendanceMarkFields({ mark, name, duration, allowPending, onChange }: {
   mark: AttendanceMark; name: string; duration: number; allowPending?: boolean;

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Breadcrumb, DataTable, Input, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { type Charge, currentSchedule, dueBalance, financeDay, formatMoney } from "../../features/finance/financeModels";
-import { mockFinance } from "../../features/finance/mockFinance";
+import { type Charge, currentSchedule, dueBalance, financeDay, formatMoney } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 
 export function OverdueChargesPage() {
   const data = mockFinance.list();

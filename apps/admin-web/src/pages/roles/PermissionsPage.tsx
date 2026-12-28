@@ -4,11 +4,11 @@ import { CheckCircle2, Plus } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, Card, EmptyState, PageHeader, SearchInput, Select } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { mockRoles } from "../../features/roles/mockRoles";
-import { normalizeSearch, type PermissionChange } from "../../features/roles/models";
-import { permissionGroups } from "../../features/roles/permissions";
+import { mockRoles } from "@university/mocks/roles/mockRoles";
+import { normalizeSearch, type PermissionChange } from "@university/mocks/roles/models";
+import { permissionGroups } from "@university/mocks/roles/permissions";
 import { PermissionMatrix } from "../../features/roles/PermissionMatrix";
-import { useRefreshRoles } from "../../features/roles/useRoles";
+import { useRefreshRoles } from "@university/mocks/roles/useRoles";
 
 export function PermissionsPage() {
   const { profile, roles, canManageRoles } = useAdmin();

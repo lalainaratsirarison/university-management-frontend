@@ -6,8 +6,8 @@ import { field } from "../../features/academic-structure/StructureEditor";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
 import { CurriculumContent } from "../../features/teaching/CurriculumContent";
 import { CurriculumRowEditor } from "../../features/teaching/CurriculumRowEditor";
-import { curriculumActions, curriculumStatuses, curriculumTotals, type CurriculumRow } from "../../features/teaching/curriculumModels";
-import { mockCurricula } from "../../features/teaching/mockCurricula";
+import { curriculumActions, curriculumStatuses, curriculumTotals, type CurriculumRow } from "@university/mocks/teaching/curriculumModels";
+import { mockCurricula } from "@university/mocks/teaching/mockCurricula";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function CurriculumDetailPage() {

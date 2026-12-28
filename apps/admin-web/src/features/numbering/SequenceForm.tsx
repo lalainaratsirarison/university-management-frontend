@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Alert, Button, Input, Select, Toggle } from "@university/ui";
-import { defaultMask, formatNumber, resetPolicies, type NumberSequence, type ResetPolicy, type SequenceFields } from "./mockNumbering";
+import { defaultMask, formatNumber, resetPolicies, type NumberSequence, type ResetPolicy, type SequenceFields } from "@university/mocks/numbering/mockNumbering";
 
 const emptySequence: SequenceFields = { label: "", prefix: "", mask: defaultMask, resetPolicy: "yearly", active: true };
 

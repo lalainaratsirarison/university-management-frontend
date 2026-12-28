@@ -4,11 +4,11 @@ import { Alert, Badge, Breadcrumb, Button, DataTable, EmptyState, Input, PageHea
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { GenerateDocumentLink } from "../../features/documents/GenerateDocumentLink";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { formatMoney } from "../../features/finance/financeModels";
-import { invoiceAmounts, invoiceStatuses, type InvoiceLine } from "../../features/finance/ledgerModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { mockInvoices } from "../../features/finance/mockInvoices";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { formatMoney } from "@university/mocks/finance/financeModels";
+import { invoiceAmounts, invoiceStatuses, type InvoiceLine } from "@university/mocks/finance/ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { mockInvoices } from "@university/mocks/finance/mockInvoices";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function InvoiceDetailPage() {

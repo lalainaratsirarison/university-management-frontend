@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Alert, Button, Input, Select, Textarea, Toggle } from "@university/ui";
-import { retentionActions, retentionUnits, type RetentionAction, type RetentionFields, type RetentionRule, type RetentionUnit } from "./mockRetention";
+import { retentionActions, retentionUnits, type RetentionAction, type RetentionFields, type RetentionRule, type RetentionUnit } from "@university/mocks/retention/mockRetention";
 
 export function RetentionForm({ rule, pending, error, onClose, onSave }: {
   rule?: RetentionRule;

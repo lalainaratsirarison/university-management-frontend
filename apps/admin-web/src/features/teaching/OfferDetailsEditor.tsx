@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Alert, Button, Dialog, Textarea } from "@university/ui";
-import { mockAcademicStructure } from "../academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../academic-structure/StructureEditor";
-import { mockOffers, offerTargets } from "./mockOffers";
+import { mockOffers, offerTargets } from "@university/mocks/teaching/mockOffers";
 import { OfferTargetPicker } from "./OfferTargetPicker";
-import type { TeachingOffer } from "./offerModels";
+import type { TeachingOffer } from "@university/mocks/teaching/offerModels";
 
 export function OfferDetailsEditor({ offer, actorId, onSave, onClose }: {
   offer: TeachingOffer; actorId: string; onSave: (entry: TeachingOffer) => void; onClose: () => void;

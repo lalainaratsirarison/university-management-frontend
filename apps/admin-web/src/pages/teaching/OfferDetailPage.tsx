@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, Dialog, EmptyState, PageHeader, Panel } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { mockOffers } from "../../features/teaching/mockOffers";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockOffers } from "@university/mocks/teaching/mockOffers";
 import { OfferActivities } from "../../features/teaching/OfferActivities";
 import { OfferDetailsEditor } from "../../features/teaching/OfferDetailsEditor";
-import { offerActions, offerStatuses, offerTransitions, scopeKey, totalHours, type OfferStatus } from "../../features/teaching/offerModels";
+import { offerActions, offerStatuses, offerTransitions, scopeKey, totalHours, type OfferStatus } from "@university/mocks/teaching/offerModels";
 import { OfferStaffing } from "../../features/teaching/OfferStaffing";
-import { formatHours } from "../../features/teachers/teacherModels";
+import { formatHours } from "@university/mocks/teachers/teacherModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function OfferDetailPage() {

@@ -1,8 +1,8 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, EmptyState, PageHeader, Panel } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
-import { mockCurricula } from "../../features/teaching/mockCurricula";
-import { mockSubjects, subjectTypes } from "../../features/teaching/subjectCatalog";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { mockCurricula } from "@university/mocks/teaching/mockCurricula";
+import { mockSubjects, subjectTypes } from "@university/mocks/teaching/subjectCatalog";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function SubjectDetailPage() {

@@ -1,7 +1,7 @@
 import { Select } from "@university/ui";
-import { relatedEntities } from "./documentEntities";
-import { entityTypes, linkRoles, type EntityType } from "./documentModels";
-import type { LinkInput } from "./mockDocuments";
+import { relatedEntities } from "@university/mocks/documents/documentEntities";
+import { entityTypes, linkRoles, type EntityType } from "@university/mocks/documents/documentModels";
+import type { LinkInput } from "@university/mocks/documents/mockDocuments";
 
 export function DocumentLinkFields({ value, onChange, allowed }: {
   value: LinkInput; onChange: (value: LinkInput) => void; allowed: EntityType[];

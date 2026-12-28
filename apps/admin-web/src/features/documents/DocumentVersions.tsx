@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Alert, Badge, Button, DataTable, Dialog, Panel, type Column } from "@university/ui";
-import { studentDate } from "../students/models";
-import { documentFormats, documentStatuses, type DocumentAccess, type DocumentRecord, type DocumentVersion } from "./documentModels";
-import { mockDocuments } from "./mockDocuments";
+import { studentDate } from "@university/mocks/students/models";
+import { documentFormats, documentStatuses, type DocumentAccess, type DocumentRecord, type DocumentVersion } from "@university/mocks/documents/documentModels";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
 
 export function DocumentVersions({ record, access, actorId }: { record: DocumentRecord; access: DocumentAccess; actorId: string }) {
   const [preview, setPreview] = useState<{ url: string; version: DocumentVersion }>();

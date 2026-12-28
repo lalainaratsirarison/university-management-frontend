@@ -1,7 +1,7 @@
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Button, Input, Textarea, Toggle } from "@university/ui";
-import type { NewRole, PortalRole } from "./models";
+import type { NewRole, PortalRole } from "@university/mocks/roles/models";
 
 export function RoleForm({ role, pending, error, onSubmit }: {
   role?: PortalRole;

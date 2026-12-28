@@ -2,17 +2,17 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, EmptyState, PageHeader, Panel, Textarea } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { DocumentLinkFields } from "../../features/documents/DocumentLinkFields";
 import { DocumentStatusBadge } from "../../features/documents/DocumentTable";
 import { DocumentVersionDialog } from "../../features/documents/DocumentVersionDialog";
 import { DocumentVersions } from "../../features/documents/DocumentVersions";
-import { documentCategories, documentStatus, entityTypes, linkRoles } from "../../features/documents/documentModels";
-import { documentEntityAccess } from "../../features/documents/documentPermissions";
-import { allowedSources } from "../../features/documents/documentSources";
-import { mockDocuments, type LinkInput } from "../../features/documents/mockDocuments";
-import { studentDate } from "../../features/students/models";
+import { documentCategories, documentStatus, entityTypes, linkRoles } from "@university/mocks/documents/documentModels";
+import { documentEntityAccess } from "@university/mocks/documents/documentPermissions";
+import { allowedSources } from "@university/mocks/documents/documentSources";
+import { mockDocuments, type LinkInput } from "@university/mocks/documents/mockDocuments";
+import { studentDate } from "@university/mocks/students/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 const actionNames = { validated: "Valider le document", rejected: "Rejeter le document", publish: "Publier le document",

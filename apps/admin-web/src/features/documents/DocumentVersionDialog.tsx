@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Alert, Button, Dialog, FileInput, Input, Textarea } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { documentFormats, type DocumentAccess, type DocumentRecord } from "./documentModels";
-import { mockDocuments } from "./mockDocuments";
+import { documentFormats, type DocumentAccess, type DocumentRecord } from "@university/mocks/documents/documentModels";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
 
 export function DocumentVersionDialog({ record, actorId, access, onSave, onClose }: {
   record: DocumentRecord; actorId: string; access: DocumentAccess; onSave: () => void; onClose: () => void;

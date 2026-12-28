@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Breadcrumb, Button, DataTable, Dialog, EmptyState, Input, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
-import { activeAcademicYear, mockAcademicYears } from "../academic-years/mockAcademicYears";
+import { activeAcademicYear, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { field } from "../academic-structure/StructureEditor";
-import { normalizeSearch } from "../roles/models";
-import { mockStudents } from "../students/mockStudents";
-import { attendanceRate, type Attendance } from "../students/models";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockStudents } from "@university/mocks/students/mockStudents";
+import { attendanceRate, type Attendance } from "@university/mocks/students/models";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { AttendanceLinks } from "./AttendanceNavigation";
-import { attendanceMetrics, mockAttendance } from "./mockAttendance";
+import { attendanceMetrics, mockAttendance } from "@university/mocks/attendance/mockAttendance";
 
 interface Row { studentId: string; name: string; program: string; stats: Attendance }
 

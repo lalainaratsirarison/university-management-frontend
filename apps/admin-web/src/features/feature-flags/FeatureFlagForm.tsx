@@ -1,5 +1,5 @@
 import { Alert, Button, Input, Select, Textarea, Toggle } from "@university/ui";
-import { audiences, environments, type FeatureFlag, type FlagAudience, type FlagEnvironment, type FlagFields } from "./mockFeatureFlags";
+import { audiences, environments, type FeatureFlag, type FlagAudience, type FlagEnvironment, type FlagFields } from "@university/mocks/feature-flags/mockFeatureFlags";
 
 export function FeatureFlagForm({ flag, pending, error, onClose, onSubmit }: {
   flag?: FeatureFlag;

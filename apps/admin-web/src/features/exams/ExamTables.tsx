@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Badge, DataTable, type Column } from "@university/ui";
-import { academicDate } from "../academic-years/mockAcademicYears";
-import { activeCandidates, paperStatuses, sessionStatuses, type ExamPaper, type ExamSession } from "./examModels";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { activeCandidates, paperStatuses, sessionStatuses, type ExamPaper, type ExamSession } from "@university/mocks/exams/examModels";
 
 export function sessionDates(start: string, end: string) {
   return academicDate(start) + " – " + academicDate(end);

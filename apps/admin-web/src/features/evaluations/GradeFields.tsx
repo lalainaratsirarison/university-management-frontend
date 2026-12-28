@@ -1,5 +1,5 @@
 import { Input, Select } from "@university/ui";
-import { resultStatuses, scoreFormat, type GradeInput, type ResultStatus } from "./evaluationModels";
+import { resultStatuses, scoreFormat, type GradeInput, type ResultStatus } from "@university/mocks/evaluations/evaluationModels";
 
 export function GradeFields({ row, name, maximum, allowPending, onChange }: {
   row: GradeInput; name: string; maximum: number; allowPending?: boolean; onChange: (next: GradeInput) => void;

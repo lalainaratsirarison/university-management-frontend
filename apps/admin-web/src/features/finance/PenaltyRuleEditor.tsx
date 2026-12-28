@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Input, Select } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../academic-structure/StructureEditor";
-import { currencies, financeDay, parseMoney, type Currency } from "./financeModels";
-import { penaltyKinds, type PenaltyRule } from "./financeOperations";
-import { mockAdjustments } from "./mockAdjustments";
+import { currencies, financeDay, parseMoney, type Currency } from "@university/mocks/finance/financeModels";
+import { penaltyKinds, type PenaltyRule } from "@university/mocks/finance/financeOperations";
+import { mockAdjustments } from "@university/mocks/finance/mockAdjustments";
 
 export function PenaltyRuleEditor({ rule, actorId, onClose, onSave }: { rule?: PenaltyRule; actorId: string; onClose: () => void; onSave: () => void }) {
   const [kind, setKind] = useState<PenaltyRule["kind"]>(rule?.kind ?? "fixed");

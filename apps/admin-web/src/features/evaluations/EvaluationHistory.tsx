@@ -1,6 +1,6 @@
 import { EmptyState, Panel } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import type { Evaluation } from "./evaluationModels";
+import type { Evaluation } from "@university/mocks/evaluations/evaluationModels";
 
 export function EvaluationHistory({ item }: { item: Evaluation }) {
   const { accounts } = useAdmin();

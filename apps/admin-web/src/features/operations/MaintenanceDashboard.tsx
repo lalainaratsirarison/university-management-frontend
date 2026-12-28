@@ -4,8 +4,8 @@ import { Cloud, HardDrive, Plus, RefreshCw, Trash2, UserMinus } from "lucide-rea
 import { Alert, Badge, Button, Card, Dialog, PageHeader, Panel, Progress, Select, Textarea, Toggle } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { BackupHistory } from "./BackupHistory";
-import { backupTypes, capacity, cleanupLabels, formatStorage, operationDate, usedStorage, type Backup, type BackupType, type CleanupKind, type OperationsState } from "./models";
-import { mockOperations, operationsKey } from "./mockOperations";
+import { backupTypes, capacity, cleanupLabels, formatStorage, operationDate, usedStorage, type Backup, type BackupType, type CleanupKind, type OperationsState } from "@university/mocks/operations/models";
+import { mockOperations, operationsKey } from "@university/mocks/operations/mockOperations";
 
 type MaintenanceAction = { kind: "backup" } | { kind: "restore"; backup: Backup }
   | { kind: "mode"; enabled: boolean } | { kind: "clean"; target: CleanupKind };

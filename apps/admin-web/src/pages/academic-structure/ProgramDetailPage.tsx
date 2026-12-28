@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, PageHeader, Panel } from "@university/ui";
-import { facultyForProgram, mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { facultyForProgram, mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { ProgramEditor } from "../../features/academic-structure/ProgramEditor";
 import { UnitStatus } from "../../features/academic-structure/StructureDisplay";
 import { useAdmin } from "../../layouts/AdminLayout";

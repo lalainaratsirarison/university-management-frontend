@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { EmptyState, Panel } from "@university/ui";
-import { mockTeachers } from "./mockTeachers";
-import { formatHours, teacherName } from "./teacherModels";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { formatHours, teacherName } from "@university/mocks/teachers/teacherModels";
 
 export function ClassTeacherAssignments({ cohortId, waveId }: { cohortId: string; waveId?: string }) {
   const { teachers, assignments } = mockTeachers.list();

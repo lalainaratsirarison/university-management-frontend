@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, Dialog, EmptyState, PageHeader, Panel } from "@university/ui";
-import { enrollmentYears } from "../../features/academic-years/mockAcademicYears";
-import { mockSchedule, schedulePlan } from "../../features/scheduling/mockSchedule";
-import { planStatuses, type PlanStatus } from "../../features/scheduling/scheduleModels";
+import { enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockSchedule, schedulePlan } from "@university/mocks/scheduling/mockSchedule";
+import { planStatuses, type PlanStatus } from "@university/mocks/scheduling/scheduleModels";
 import { ScheduleLinks, ScheduleYearSelect, useScheduleYear } from "../../features/scheduling/ScheduleNavigation";
 import { useAdmin } from "../../layouts/AdminLayout";
 

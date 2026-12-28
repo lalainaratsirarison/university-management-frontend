@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Alert, Button, Input, Textarea } from "@university/ui";
-import type { AcademicYear, DateRange } from "./mockAcademicYears";
+import type { AcademicYear, DateRange } from "@university/mocks/academic-years/mockAcademicYears";
 
 export function AcademicYearForm({ year, error, onSave }: {
   year?: AcademicYear;

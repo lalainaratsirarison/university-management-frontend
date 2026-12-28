@@ -1,5 +1,5 @@
 import { Alert, Button, Input, Textarea } from "@university/ui";
-import type { ReferenceEntry, ReferenceFields } from "./mockReferences";
+import type { ReferenceEntry, ReferenceFields } from "@university/mocks/references/mockReferences";
 
 export function ReferenceForm({ entry, nextOrder, pending, error, onCancel, onSubmit }: {
   entry?: ReferenceEntry;

@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { Select } from "@university/ui";
-import { activeAcademicYear, mockAcademicYears } from "../academic-years/mockAcademicYears";
+import { activeAcademicYear, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 
 export function useScheduleYear() {
   const [params, setParams] = useSearchParams();

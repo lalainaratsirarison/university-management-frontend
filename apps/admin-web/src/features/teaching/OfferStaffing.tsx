@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Button, Dialog, EmptyState, Input, Panel, Select } from "@university/ui";
 import { field } from "../academic-structure/StructureEditor";
-import { mockTeachers } from "../teachers/mockTeachers";
-import { formatHours, teacherName } from "../teachers/teacherModels";
-import { mockOffers } from "./mockOffers";
-import { offerTeacherRoles, totalHours, type OfferTeacher, type TeachingOffer } from "./offerModels";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { formatHours, teacherName } from "@university/mocks/teachers/teacherModels";
+import { mockOffers } from "@university/mocks/teaching/mockOffers";
+import { offerTeacherRoles, totalHours, type OfferTeacher, type TeachingOffer } from "@university/mocks/teaching/offerModels";
 
 export function OfferStaffing({ offer, actorId, editable, canReadTeachers, onChange }: {
   offer: TeachingOffer; actorId: string; editable: boolean; canReadTeachers: boolean; onChange: (entry: TeachingOffer) => void;

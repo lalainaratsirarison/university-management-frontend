@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { EmptyState } from "@university/ui";
 import { EvaluationEditor } from "../../features/evaluations/EvaluationEditor";
-import { mockEvaluations } from "../../features/evaluations/mockEvaluations";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 
 export function EvaluationEditPage() {
   const { id } = useParams();

@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Breadcrumb, EmptyState, PageHeader, Panel, SearchInput, Select } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { mockAcademicStructure } from "../academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../academic-structure/StructureEditor";
-import { normalizeSearch } from "../roles/models";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { CatalogForm } from "./CatalogForm";
-import type { TeachingUnit } from "./curriculumModels";
-import { mockCurricula } from "./mockCurricula";
-import { mockSubjects } from "./subjectCatalog";
+import type { TeachingUnit } from "@university/mocks/teaching/curriculumModels";
+import { mockCurricula } from "@university/mocks/teaching/mockCurricula";
+import { mockSubjects } from "@university/mocks/teaching/subjectCatalog";
 
 export function UnitEditor({ unit }: { unit?: TeachingUnit }) {
   const { profile } = useAdmin();

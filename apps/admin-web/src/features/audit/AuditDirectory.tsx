@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Download, Eye } from "lucide-react";
 import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, PageHeader, SearchInput, Select, Skeleton, type BadgeProps, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { accountName } from "../accounts/models";
-import { normalizeSearch } from "../roles/models";
-import { downloadAudit } from "./exportAudit";
-import { auditActions, type AuditEvent, type AuditOutcome } from "./models";
-import { useAudit } from "./useAudit";
+import { accountName } from "@university/mocks/accounts/models";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { downloadAudit } from "@university/mocks/audit/exportAudit";
+import { auditActions, type AuditEvent, type AuditOutcome } from "@university/mocks/audit/models";
+import { useAudit } from "@university/mocks/audit/useAudit";
 
 const outcomes: Record<AuditOutcome, { label: string; tone: BadgeProps["variant"] }> = {
   success: { label: "Succès", tone: "success" },

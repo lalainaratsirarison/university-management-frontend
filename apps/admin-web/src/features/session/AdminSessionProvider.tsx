@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { useRefreshAccounts } from "../accounts/useAccounts";
-import { useRefreshAudit } from "../audit/useAudit";
-import { auditStorageKey } from "../audit/mockAudit";
-import { mockSession } from "./mockSession";
-import { sessionsStorageKey } from "./mockSessions";
-import type { AdminSessionIdentity } from "./sessionModels";
-import { useRefreshSessions } from "./useSessions";
+import { useRefreshAccounts } from "@university/mocks/accounts/useAccounts";
+import { useRefreshAudit } from "@university/mocks/audit/useAudit";
+import { auditStorageKey } from "@university/mocks/audit/mockAudit";
+import { mockSession } from "@university/mocks/session/mockSession";
+import { sessionsStorageKey } from "@university/mocks/session/mockSessions";
+import type { AdminSessionIdentity } from "@university/mocks/session/sessionModels";
+import { useRefreshSessions } from "@university/mocks/session/useSessions";
 
 interface AdminSession {
   session: AdminSessionIdentity | null;

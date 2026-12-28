@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Badge, DataTable, Panel, type Column } from "@university/ui";
-import { scoreFormat } from "../evaluations/evaluationModels";
-import { decisions, type SemesterResult, type SubjectResult, type UnitResult } from "./resultModels";
+import { scoreFormat } from "@university/mocks/evaluations/evaluationModels";
+import { decisions, type SemesterResult, type SubjectResult, type UnitResult } from "@university/mocks/results/resultModels";
 
 export function semesterScore(score: number | null) {
   return score === null ? "—" : scoreFormat.format(score) + " / 20";

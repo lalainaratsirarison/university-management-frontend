@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
 import { EnrollmentWizard } from "../features/students/EnrollmentWizard";
-import { mockStudents, studentsKey } from "../features/students/mockStudents";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
 
 export function AnnualEnrollmentPage() {
   const [params] = useSearchParams();

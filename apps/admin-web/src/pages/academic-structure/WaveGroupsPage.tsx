@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, PageHeader, Panel } from "@university/ui";
-import { enrollmentYears } from "../../features/academic-years/mockAcademicYears";
-import { assignmentOccupancy, cohortRoster } from "../../features/academic-structure/assignmentCapacity";
+import { enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { assignmentOccupancy, cohortRoster } from "@university/mocks/academic-structure/assignmentCapacity";
 import { CapacityEditor } from "../../features/academic-structure/CapacityEditor";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { CapacityMeter, StructureCard } from "../../features/academic-structure/StructureDisplay";
 import { StructureRoster } from "../../features/academic-structure/StructureRoster";
-import { canConfigureCohort, type Group } from "../../features/academic-structure/structureModels";
-import { mockStudents } from "../../features/students/mockStudents";
+import { canConfigureCohort, type Group } from "@university/mocks/academic-structure/structureModels";
+import { mockStudents } from "@university/mocks/students/mockStudents";
 import { ClassTeacherAssignments } from "../../features/teachers/ClassTeacherAssignments";
 import { useAdmin } from "../../layouts/AdminLayout";
 

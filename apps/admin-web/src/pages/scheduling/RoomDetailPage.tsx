@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, Dialog, EmptyState, Input, PageHeader, Panel } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
-import { mockSchedule } from "../../features/scheduling/mockSchedule";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockSchedule } from "@university/mocks/scheduling/mockSchedule";
 import { RoomEditor } from "../../features/scheduling/RoomEditor";
-import { roomTypes, type RoomClosure } from "../../features/scheduling/scheduleModels";
+import { roomTypes, type RoomClosure } from "@university/mocks/scheduling/scheduleModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function RoomDetailPage() {

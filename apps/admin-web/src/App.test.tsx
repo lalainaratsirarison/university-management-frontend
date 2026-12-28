@@ -4,15 +4,15 @@ import { act, configure, fireEvent, render, screen, within } from "@testing-libr
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
-import { documentFiles } from "./features/documents/documentFiles";
-import { mockDocuments } from "./features/documents/mockDocuments";
-import { mockEvaluations } from "./features/evaluations/mockEvaluations";
-import { mockExams } from "./features/exams/mockExams";
-import { mockFinance } from "./features/finance/mockFinance";
-import { mockAdjustments } from "./features/finance/mockAdjustments";
-import { mockPayments } from "./features/finance/mockPayments";
-import { mockResults, publishedReports } from "./features/results/mockResults";
-import { mockSchedule } from "./features/scheduling/mockSchedule";
+import { documentFiles } from "@university/mocks/documents/documentFiles";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
+import { mockExams } from "@university/mocks/exams/mockExams";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { mockAdjustments } from "@university/mocks/finance/mockAdjustments";
+import { mockPayments } from "@university/mocks/finance/mockPayments";
+import { mockResults, publishedReports } from "@university/mocks/results/mockResults";
+import { mockSchedule } from "@university/mocks/scheduling/mockSchedule";
 
 configure({ asyncUtilTimeout: 5000 });
 

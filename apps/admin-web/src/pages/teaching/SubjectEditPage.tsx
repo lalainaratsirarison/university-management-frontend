@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { EmptyState } from "@university/ui";
 import { SubjectEditor } from "../../features/teaching/SubjectEditor";
-import { mockSubjects } from "../../features/teaching/subjectCatalog";
+import { mockSubjects } from "@university/mocks/teaching/subjectCatalog";
 
 export function SubjectEditPage() {
   const { id } = useParams();

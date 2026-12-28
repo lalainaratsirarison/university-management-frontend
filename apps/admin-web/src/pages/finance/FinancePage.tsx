@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 import { CalendarClock, ClipboardList, Wallet } from "lucide-react";
 import { Breadcrumb, DataTable, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
-import { mockAcademicYears } from "../../features/academic-years/mockAcademicYears";
+import { mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { chargeBalance, chargeNet, currentSchedule, dueBalance, financeDay, formatMoney, type Currency } from "../../features/finance/financeModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { paymentCredit } from "../../features/finance/ledgerModels";
+import { chargeBalance, chargeNet, currentSchedule, dueBalance, financeDay, formatMoney, type Currency } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { paymentCredit } from "@university/mocks/finance/ledgerModels";
 
 type CurrencySummary = { currency: Currency; due: number; paid: number; balance: number; overdue: number; credit: number };
 

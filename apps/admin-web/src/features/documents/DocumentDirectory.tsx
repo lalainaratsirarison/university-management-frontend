@@ -4,11 +4,11 @@ import { Clock3, FileCheck2, Files } from "lucide-react";
 import { Breadcrumb, PageHeader, Panel, SearchInput, Select } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { ConfigurationMetric } from "../administration/ConfigurationMetric";
-import { normalizeSearch } from "../roles/models";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { DocumentNavigation } from "./DocumentNavigation";
 import { DocumentTable } from "./DocumentTable";
-import { documentCategories, documentStatus, documentStatuses } from "./documentModels";
-import { mockDocuments } from "./mockDocuments";
+import { documentCategories, documentStatus, documentStatuses } from "@university/mocks/documents/documentModels";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
 
 export function DocumentDirectory({ queue = false }: { queue?: boolean }) {
   const { canReadDocuments, canReadConfidentialDocuments, canDepositDocuments } = useAdmin();

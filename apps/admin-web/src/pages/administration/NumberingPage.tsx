@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Card, Skeleton } from "@university/ui";
-import { mockNumbering, numberingKey } from "../../features/numbering/mockNumbering";
+import { mockNumbering, numberingKey } from "@university/mocks/numbering/mockNumbering";
 import { NumberingDirectory } from "../../features/numbering/NumberingDirectory";
 
 export function NumberingPage() {

@@ -1,12 +1,12 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { CalendarCheck, ClipboardList, Clock } from "lucide-react";
 import { Badge, Breadcrumb, DataTable, EmptyState, Input, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
 import { AttendanceLinks } from "../../features/attendance/AttendanceNavigation";
-import { sheetStatuses, type PublishedOccurrence, type SheetStatus } from "../../features/attendance/attendanceModels";
-import { mockAttendance, publishedOccurrences } from "../../features/attendance/mockAttendance";
-import { normalizeSearch } from "../../features/roles/models";
+import { sheetStatuses, type PublishedOccurrence, type SheetStatus } from "@university/mocks/attendance/attendanceModels";
+import { mockAttendance, publishedOccurrences } from "@university/mocks/attendance/mockAttendance";
+import { normalizeSearch } from "@university/mocks/roles/models";
 
 export function AttendancePage() {
   const [params, setParams] = useSearchParams();

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, PageHeader, Panel, Select } from "@university/ui";
-import { calculateSemester, semesterScopes } from "../features/results/calculateSemester";
-import { mockResults } from "../features/results/mockResults";
+import { calculateSemester, semesterScopes } from "@university/mocks/results/calculateSemester";
+import { mockResults } from "@university/mocks/results/mockResults";
 import { ResultRuleFields } from "../features/results/ResultRuleFields";
 import { ResultsNavigation } from "../features/results/ResultsNavigation";
 import { SemesterTable } from "../features/results/ResultTables";
-import { defaultRule } from "../features/results/resultModels";
+import { defaultRule } from "@university/mocks/results/resultModels";
 import { useAdmin } from "../layouts/AdminLayout";
 
 export function ResultsPage() {

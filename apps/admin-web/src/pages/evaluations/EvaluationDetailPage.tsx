@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, EmptyState, PageHeader, Panel } from "@university/ui";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { EvaluationHistory } from "../../features/evaluations/EvaluationHistory";
 import { EvaluationWorkflow } from "../../features/evaluations/EvaluationWorkflow";
-import { evaluationStatuses, isReleased } from "../../features/evaluations/evaluationModels";
-import { mockEvaluations } from "../../features/evaluations/mockEvaluations";
+import { evaluationStatuses, isReleased } from "@university/mocks/evaluations/evaluationModels";
+import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function EvaluationDetailPage() {

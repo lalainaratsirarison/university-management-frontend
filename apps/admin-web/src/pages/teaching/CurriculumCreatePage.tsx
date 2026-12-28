@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, EmptyState, Input, PageHeader, Panel, Select, Textarea } from "@university/ui";
-import { enrollmentYears } from "../../features/academic-years/mockAcademicYears";
-import { mockAcademicStructure, programsForEnrollment } from "../../features/academic-structure/mockAcademicStructure";
+import { enrollmentYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockAcademicStructure, programsForEnrollment } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { mockCurricula } from "../../features/teaching/mockCurricula";
+import { mockCurricula } from "@university/mocks/teaching/mockCurricula";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function CurriculumCreatePage() {

@@ -4,9 +4,9 @@ import { Alert, Breadcrumb, Button, PageHeader, Panel, SearchInput, Select } fro
 import { ChargeGeneration } from "../../features/finance/ChargeGeneration";
 import { ChargeTable } from "../../features/finance/ChargeTable";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { normalizeSearch } from "../../features/roles/models";
-import { mockStudents } from "../../features/students/mockStudents";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { mockStudents } from "@university/mocks/students/mockStudents";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ChargesPage() {

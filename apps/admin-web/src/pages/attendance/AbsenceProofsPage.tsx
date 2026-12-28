@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, FileInput, PageHeader, Panel, Select, Textarea, type Column } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
-import { academicDate } from "../../features/academic-years/mockAcademicYears";
+import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { AttendanceLinks } from "../../features/attendance/AttendanceNavigation";
-import { proofStatuses, proofTypes, type AbsenceProof, type Attachment } from "../../features/attendance/attendanceModels";
-import { mockAttendance } from "../../features/attendance/mockAttendance";
-import { readProofFile } from "../../features/attendance/ProofAttachment";
+import { proofStatuses, proofTypes, type AbsenceProof, type Attachment } from "@university/mocks/attendance/attendanceModels";
+import { mockAttendance } from "@university/mocks/attendance/mockAttendance";
+import { readProofFile } from "@university/mocks/attendance/ProofAttachment";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function AbsenceProofsPage() {

@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Breadcrumb, Button, DataTable, Input, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { chargeBalance, currencies, currentSchedule, dueBalance, financeDay, formatMoney, type Currency } from "../../features/finance/financeModels";
-import { paymentMethods, postedPayment, type PaymentMethod } from "../../features/finance/ledgerModels";
-import { mockFinance } from "../../features/finance/mockFinance";
-import { downloadCsv } from "../../features/import/downloadCsv";
+import { chargeBalance, currencies, currentSchedule, dueBalance, financeDay, formatMoney, type Currency } from "@university/mocks/finance/financeModels";
+import { paymentMethods, postedPayment, type PaymentMethod } from "@university/mocks/finance/ledgerModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
+import { downloadCsv } from "@university/mocks/import/downloadCsv";
 
 interface Movement { id: string; paymentId: string; number: string; date: string; payer: string; currency: Currency; method: PaymentMethod; amount: number; cash: string }
 interface ProgramBalance { key: string; year: string; program: string; currency: Currency; balance: number; overdue: number; discounts: number }

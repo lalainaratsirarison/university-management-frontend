@@ -3,8 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, Database, History, Plus } from "lucide-react";
 import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, Metric, PageHeader, SearchInput, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { normalizeSearch } from "../roles/models";
-import { categories, mockReferences, referencesKey, type ReferenceCategory, type ReferenceEntry, type ReferenceFields } from "./mockReferences";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { categories, mockReferences, referencesKey, type ReferenceCategory, type ReferenceEntry, type ReferenceFields } from "@university/mocks/references/mockReferences";
 import { ReferenceForm } from "./ReferenceForm";
 
 type Action = { kind: "create" } | { kind: "edit" | "status"; entry: ReferenceEntry };

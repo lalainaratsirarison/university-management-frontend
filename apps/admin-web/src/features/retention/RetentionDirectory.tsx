@@ -4,8 +4,8 @@ import { CalendarClock, EyeOff, Plus, ShieldCheck } from "lucide-react";
 import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, PageHeader, SearchInput, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { ConfigurationMetric } from "../administration/ConfigurationMetric";
-import { normalizeSearch } from "../roles/models";
-import { formatRetention, mockRetention, retentionActions, retentionKey, type RetentionFields, type RetentionRule, type RetentionSimulation } from "./mockRetention";
+import { normalizeSearch } from "@university/mocks/roles/models";
+import { formatRetention, mockRetention, retentionActions, retentionKey, type RetentionFields, type RetentionRule, type RetentionSimulation } from "@university/mocks/retention/mockRetention";
 import { RetentionForm } from "./RetentionForm";
 
 const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeZone: "UTC" });

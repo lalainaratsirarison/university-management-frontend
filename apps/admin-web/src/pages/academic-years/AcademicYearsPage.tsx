@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Archive, CalendarDays, CalendarPlus, Plus } from "lucide-react";
 import { Badge, Breadcrumb, Card, EmptyState, Metric, PageHeader, Panel, Select } from "@university/ui";
-import { academicDate, mockAcademicYears, yearStatuses } from "../../features/academic-years/mockAcademicYears";
+import { academicDate, mockAcademicYears, yearStatuses } from "@university/mocks/academic-years/mockAcademicYears";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function AcademicYearsPage() {

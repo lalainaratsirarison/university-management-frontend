@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { Alert, Button, Dialog, Input } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { field } from "../academic-structure/StructureEditor";
-import { mockResults } from "./mockResults";
+import { mockResults } from "@university/mocks/results/mockResults";
 import { ResultRuleFields } from "./ResultRuleFields";
-import type { Jury } from "./resultModels";
+import type { Jury } from "@university/mocks/results/resultModels";
 
 const labels = {
   calculate: "Recalculer les résultats", validate: "Valider le jury", reopen: "Renvoyer en préparation",

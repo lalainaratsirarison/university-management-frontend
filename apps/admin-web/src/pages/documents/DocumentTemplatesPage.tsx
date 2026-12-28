@@ -4,8 +4,8 @@ import { Alert, Badge, Breadcrumb, Button, DataTable, PageHeader, Panel, Select,
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { DocumentNavigation } from "../../features/documents/DocumentNavigation";
 import { DocumentTemplateEditor } from "../../features/documents/DocumentTemplateEditor";
-import { mockDocuments } from "../../features/documents/mockDocuments";
-import { generatedKinds, type DocumentTemplate } from "../../features/documents/templateModels";
+import { mockDocuments } from "@university/mocks/documents/mockDocuments";
+import { generatedKinds, type DocumentTemplate } from "@university/mocks/documents/templateModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 type Action = "new" | { kind: "edit" | "revise" | "activate"; template: DocumentTemplate };

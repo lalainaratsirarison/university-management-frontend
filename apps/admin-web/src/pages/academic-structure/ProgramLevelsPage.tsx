@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, Dialog, EmptyState, Input, PageHeader, Toggle } from "@university/ui";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { StructureCard } from "../../features/academic-structure/StructureDisplay";
 import { field } from "../../features/academic-structure/StructureEditor";
-import type { Level } from "../../features/academic-structure/structureModels";
+import type { Level } from "@university/mocks/academic-structure/structureModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ProgramLevelsPage() {

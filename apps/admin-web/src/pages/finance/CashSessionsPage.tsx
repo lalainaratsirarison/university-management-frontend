@@ -4,10 +4,10 @@ import { Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, Select,
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
-import { currencies, formatMoney, parseMoney, type Currency } from "../../features/finance/financeModels";
-import { cashTotals, type CashSession } from "../../features/finance/financeOperations";
-import { mockCash } from "../../features/finance/mockCash";
-import { mockFinance } from "../../features/finance/mockFinance";
+import { currencies, formatMoney, parseMoney, type Currency } from "@university/mocks/finance/financeModels";
+import { cashTotals, type CashSession } from "@university/mocks/finance/financeOperations";
+import { mockCash } from "@university/mocks/finance/mockCash";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function CashSessionsPage() {

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Alert, Button, Card, EmptyState, Skeleton } from "@university/ui";
-import { mockStudents, studentsKey } from "../features/students/mockStudents";
+import { mockStudents, studentsKey } from "@university/mocks/students/mockStudents";
 import { StudentRecord } from "../features/students/StudentRecord";
 
 export function StudentDetailPage() {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, Dialog, EmptyState, PageHeader, Panel } from "@university/ui";
-import { academicDate, mockAcademicYears, transitions, yearStatuses } from "../../features/academic-years/mockAcademicYears";
+import { academicDate, mockAcademicYears, transitions, yearStatuses } from "@university/mocks/academic-years/mockAcademicYears";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function AcademicYearDetailPage() {

@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Breadcrumb, PageHeader, Panel } from "@university/ui";
 import { CohortForm } from "../../features/academic-structure/CohortForm";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function ClassCreatePage() {

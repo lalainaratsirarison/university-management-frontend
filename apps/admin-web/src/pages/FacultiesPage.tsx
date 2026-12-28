@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { Alert, Breadcrumb, Button, Card, EmptyState, PageHeader, SearchInput, Select } from "@university/ui";
-import { facultyForProgram, mockAcademicStructure } from "../features/academic-structure/mockAcademicStructure";
+import { facultyForProgram, mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { field, StructureEditor } from "../features/academic-structure/StructureEditor";
 import { StructureCard, UnitStatus } from "../features/academic-structure/StructureDisplay";
-import type { Department, NamedUnit } from "../features/academic-structure/structureModels";
-import { normalizeSearch } from "../features/roles/models";
+import type { Department, NamedUnit } from "@university/mocks/academic-structure/structureModels";
+import { normalizeSearch } from "@university/mocks/roles/models";
 import { useAdmin } from "../layouts/AdminLayout";
 
 type Editor = { kind: "faculties"; unit?: NamedUnit } | { kind: "departments"; unit?: Department; facultyId: string };

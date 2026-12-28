@@ -3,8 +3,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Badge, Breadcrumb, Button, DataTable, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
 import { ScheduleEditor } from "../../features/finance/ScheduleEditor";
-import { currentSchedule, financeStatuses, formatMoney, type PaymentSchedule } from "../../features/finance/financeModels";
-import { mockFinance } from "../../features/finance/mockFinance";
+import { currentSchedule, financeStatuses, formatMoney, type PaymentSchedule } from "@university/mocks/finance/financeModels";
+import { mockFinance } from "@university/mocks/finance/mockFinance";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function SchedulesPage() {

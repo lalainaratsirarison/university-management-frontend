@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert, Badge, Button, DataTable, Dialog, FileInput, type Column } from "@university/ui";
-import { gradeCsv, type GradeImportRow } from "./gradeCsv";
-import { scoreLabel, type Evaluation, type GradeInput } from "./evaluationModels";
+import { gradeCsv, type GradeImportRow } from "@university/mocks/evaluations/gradeCsv";
+import { scoreLabel, type Evaluation, type GradeInput } from "@university/mocks/evaluations/evaluationModels";
 
 export function GradeImportDialog({ item, onClose, onImport }: { item: Evaluation; onClose: () => void; onImport: (rows: GradeInput[], rejected: number) => void }) {
   const [file, setFile] = useState<File>();

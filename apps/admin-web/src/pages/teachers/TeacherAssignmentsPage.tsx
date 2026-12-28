@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, PageHeader, Panel, Select, type Column } from "@university/ui";
-import { academicDate, mockAcademicYears } from "../../features/academic-years/mockAcademicYears";
-import { mockAcademicStructure } from "../../features/academic-structure/mockAcademicStructure";
-import { mockTeachers } from "../../features/teachers/mockTeachers";
-import { formatHours, teacherName, teachingRoles, type TeacherAssignment } from "../../features/teachers/teacherModels";
+import { academicDate, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
+import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
+import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
+import { formatHours, teacherName, teachingRoles, type TeacherAssignment } from "@university/mocks/teachers/teacherModels";
 import { useAdmin } from "../../layouts/AdminLayout";
 
 export function TeacherAssignmentsPage() {

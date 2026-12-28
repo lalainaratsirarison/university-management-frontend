@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Badge, DataTable, type Column } from "@university/ui";
-import { studentDate } from "../students/models";
-import { documentCategories, documentStatus, documentStatuses, type DocumentRecord } from "./documentModels";
+import { studentDate } from "@university/mocks/students/models";
+import { documentCategories, documentStatus, documentStatuses, type DocumentRecord } from "@university/mocks/documents/documentModels";
 
 export function DocumentStatusBadge({ record }: { record: DocumentRecord }) {
   const status = documentStatus(record);

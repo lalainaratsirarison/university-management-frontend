@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { Badge, Button, DataTable, EmptyState, Input, Panel, Select, Textarea, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { field } from "../academic-structure/StructureEditor";
-import { justified } from "../attendance/attendanceModels";
-import { mockAttendance } from "../attendance/mockAttendance";
-import { resultStatuses, scoreFormat, type ResultStatus } from "../evaluations/evaluationModels";
+import { justified } from "@university/mocks/attendance/attendanceModels";
+import { mockAttendance } from "@university/mocks/attendance/mockAttendance";
+import { resultStatuses, scoreFormat, type ResultStatus } from "@university/mocks/evaluations/evaluationModels";
 import { ExamFormDialog } from "./ExamFormDialog";
-import { copyStatuses, type ExamCopy } from "./examExecutionModels";
-import type { ExamPaper } from "./examModels";
-import { mockExamExecution } from "./mockExamExecution";
+import { copyStatuses, type ExamCopy } from "@university/mocks/exams/examExecutionModels";
+import type { ExamPaper } from "@university/mocks/exams/examModels";
+import { mockExamExecution } from "@university/mocks/exams/mockExamExecution";
 
 const actions = { review: "Valider les corrections", reopen: "Rouvrir les corrections", transfer: "Transmettre à la feuille de notes" } as const;
 
