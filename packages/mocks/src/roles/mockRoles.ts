@@ -6,14 +6,16 @@ import { permissionCodes } from "./permissions";
 const legacyKey = "inedit.admin.demo.roles.v1";
 const priorKey = "inedit.admin.demo.roles.v2";
 const financeKey = "inedit.admin.demo.roles.v3";
-const storageKey = "inedit.admin.demo.roles.v4";
+const documentKey = "inedit.admin.demo.roles.v4";
+const storageKey = "inedit.admin.demo.roles.v5";
 
 function readRoles(): PortalRole[] {
   const saved = localStorage.getItem(storageKey);
-  const finance = saved ? null : localStorage.getItem(financeKey);
-  const prior = saved || finance ? null : localStorage.getItem(priorKey);
-  const legacy = saved || finance || prior ? null : localStorage.getItem(legacyKey);
-  const stored = saved ?? finance ?? prior ?? legacy;
+  const document = saved ? null : localStorage.getItem(documentKey);
+  const finance = saved || document ? null : localStorage.getItem(financeKey);
+  const prior = saved || document || finance ? null : localStorage.getItem(priorKey);
+  const legacy = saved || document || finance || prior ? null : localStorage.getItem(legacyKey);
+  const stored = saved ?? document ?? finance ?? prior ?? legacy;
   const roles: readonly PortalRole[] = stored ? JSON.parse(stored) as PortalRole[] : initialRoles;
   return roles.map((role) => {
     if (role.code === administratorCode) return { ...role, active: true, permissions: [...permissionCodes] };
@@ -21,6 +23,7 @@ function readRoles(): PortalRole[] {
     if (role.code === "DIRECTEUR" && legacy && rights.has("evaluation.read")) rights.add("exam.read");
     if (role.code === "DIRECTEUR" && (prior || legacy) && rights.has("student.read")) rights.add("finance.read");
     if (role.code === "DIRECTEUR" && (finance || prior || legacy) && rights.has("student.read")) rights.add("document.read");
+    if (role.code === "ENSEIGNANT" && !saved && rights.has("grade.update")) rights.add("attendance.record");
     return { ...role, permissions: [...rights] };
   });
 }

@@ -7,6 +7,7 @@ import { AttendanceMarkFields } from "./AttendanceMarkFields";
 import { durationMinutes, formatMark, justified, sheetStatuses, type AttendanceActor, type AttendanceMark, type AttendanceRow, type PublishedOccurrence } from "@university/mocks/attendance/attendanceModels";
 import { mockAttendance, occurrenceRoster, publishedOccurrences } from "@university/mocks/attendance/mockAttendance";
 import { field } from "../formField";
+import { useStorageChange } from "../useStorageChange";
 
 export interface AttendanceAccess {
   actor: AttendanceActor;
@@ -43,8 +44,15 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
   const [draft, setDraft] = useState<AttendanceMark[]>();
   const [correction, setCorrection] = useState<AttendanceRow>();
   const [action, setAction] = useState<"close" | "validate" | "cancel">();
+  const [stale, setStale] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  useStorageChange(() => {
+    const latest = mockAttendance.list();
+    const current = latest.sheets.find(({ occurrence, examPaperId }) => occurrence.id === id && examPaperId === exam?.paperId);
+    if (!draft) setData(latest);
+    else if (current?.revision !== sheet?.revision) setStale(true);
+  });
   const entry = sheet ?? source;
   if (!entry) return <EmptyState title="Séance introuvable" action={<Link to="/presences">Voir les présences</Link>} />;
   const { occurrence } = entry;
@@ -64,6 +72,9 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
   const recorded = marks.filter(({ status }) => status !== "pending").length;
   const formatter = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" });
 
+  function reload() {
+    setData(mockAttendance.list()); setDraft(undefined); setStale(false); setError(""); setMessage("");
+  }
   function update(mark: AttendanceMark) {
     setDraft(marks.map((item) => item.studentId === mark.studentId ? mark : item));
     setError("");
@@ -71,7 +82,7 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
   function run(operation: () => ReturnType<typeof mockAttendance.list>, notice: string, correction = false) {
     try {
       exam?.authorize(correction);
-      setData(operation()); setDraft(undefined); setError(""); setMessage(notice); return true;
+      setData(operation()); setDraft(undefined); setStale(false); setError(""); setMessage(notice); return true;
     }
     catch (failure) { setError((failure as Error).message); return false; }
   }
@@ -116,13 +127,15 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
     {!exam && sheet && !maintained && <Alert tone="info">La dernière version du planning ne maintient plus cette séance.</Alert>}
     {exam && !sheet && !exam.editable && <Alert tone="info">L’appel pourra être ouvert au démarrage de la session.</Alert>}
     {rescheduled && <Alert tone="info">Le planning a changé après l’ouverture de l’appel. La feuille conserve la date et le créneau enregistrés à l’ouverture.</Alert>}
+    {stale && <div className="ui-inline"><Alert tone="info">Cette feuille a été modifiée dans un autre portail.</Alert>
+      <Button variant="outline" onClick={reload}>Recharger la feuille</Button></div>}
     {message && <Alert tone="success">{message}</Alert>}
     {error && !action && !correction && <Alert tone="danger">{error}</Alert>}
     <Panel title="Étudiants attendus" action={<Badge>{recorded} / {rows.length} saisi(s)</Badge>}>
       {editable && <div className="ui-inline">
         <Button variant="outline" onClick={() => setDraft(marks.map((mark) => mark.status === "pending"
           ? { ...mark, status: "present", minutes: 0 } : mark))}>Marquer présents les non renseignés</Button>
-        <Button disabled={!draft} onClick={() => run(() => operations.saveMarks(id, marks, actor), "Feuille d’appel enregistrée.")}>Enregistrer les présences</Button>
+        <Button disabled={!draft} onClick={() => run(() => operations.saveMarks(id, marks, actor, sheet?.revision ?? 0), "Feuille d’appel enregistrée.")}>Enregistrer les présences</Button>
       </div>}
       {rows.length ? <DataTable caption="Étudiants de la feuille d’appel" rows={rows} columns={columns} rowKey={({ studentId }) => studentId} />
         : <EmptyState title="Aucun étudiant affecté" description="Vérifiez les inscriptions de la classe, de la vague ou du groupe." />}

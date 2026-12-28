@@ -11,6 +11,7 @@ import { evaluationStatuses, isReleased, scoreFormat, scoreLabel, type Evaluatio
 import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
 import { normalizeSearch } from "@university/mocks/roles/models";
 import { field } from "../formField";
+import { useStorageChange } from "../useStorageChange";
 
 export function GradeSheet({ id, access, accounts, operations = mockEvaluations, studentLink, detailLink }: {
   id: string;
@@ -26,20 +27,27 @@ export function GradeSheet({ id, access, accounts, operations = mockEvaluations,
   const [query, setQuery] = useState("");
   const [importing, setImporting] = useState(false);
   const [correcting, setCorrecting] = useState<GradeRow>();
+  const [stale, setStale] = useState(false);
   const [error, setError] = useState("");
   const [correctionError, setCorrectionError] = useState("");
   const [message, setMessage] = useState("");
+  const dirty = Object.keys(draft).length > 0;
+  const latest = () => mockEvaluations.list().find((entry) => entry.id === id);
+  useStorageChange(() => {
+    const current = latest();
+    if (!dirty) setItem(current);
+    else if (current?.revision !== item?.revision) setStale(true);
+  });
   if (!item) return <EmptyState title="Évaluation introuvable" action={<Link to="/evaluations">Voir les évaluations</Link>} />;
   if (!item.rows.length) return <EmptyState title="La saisie n’est pas ouverte" action={detailLink
     ? <Link to={detailLink(id)}>Voir l’évaluation</Link>
     : <EvaluationWorkflow item={item} access={access} operations={operations} onChange={refresh} />} />;
   const editable = canEdit && item.status === "entry";
   const correctable = canCorrect && isReleased(item);
-  const dirty = Object.keys(draft).length > 0;
   const visible = item.rows.filter((row) => normalizeSearch(row.name + " " + row.studentId).includes(normalizeSearch(query)));
   const complete = item.rows.filter((row) => (draft[row.studentId] ?? row).status !== "pending").length;
   const maximum = item.maxScore;
-  function refresh(next: Evaluation, text: string) { setItem(next); setDraft({}); setError(""); setMessage(text); }
+  function refresh(next: Evaluation, text: string) { setItem(next); setDraft({}); setStale(false); setError(""); setMessage(text); }
 
   const columns: Column<GradeRow>[] = [
     { id: "student", label: "Étudiant", render: (row) => <div className="ui-item-copy"><strong>
@@ -61,6 +69,8 @@ export function GradeSheet({ id, access, accounts, operations = mockEvaluations,
     <PageHeader title={"Feuille de notes · " + item.title}
       description={[academicDate(item.date), "Barème / " + maximum, item.yearId, item.period].join(" · ")}
       context={<Badge variant={isReleased(item) ? "success" : "default"}>{evaluationStatuses[item.status]}</Badge>} />
+    {stale && <div className="ui-inline"><Alert tone="info">Cette évaluation a été modifiée dans un autre portail.</Alert>
+      <Button variant="outline" onClick={() => { setItem(latest()); setDraft({}); setStale(false); setError(""); setMessage(""); }}>Recharger la feuille</Button></div>}
     {message && <Alert tone="success">{message}</Alert>}
     {error && <Alert tone="danger">{error}</Alert>}
     <Panel title="Résultats individuels" action={<Badge>{complete} / {item.rows.length} renseigné(s)</Badge>}>

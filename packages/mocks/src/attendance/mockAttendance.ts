@@ -44,6 +44,7 @@ function persist(data: AttendanceData, actor: AttendanceActor, target: string, d
 
 function record(data: AttendanceData, sheet: AttendanceSheet, actor: AttendanceActor, action: string, detail: string, method: AttendanceEvent["method"] = "Manuelle") {
   sheet.events.unshift(event(actor, action, detail, method));
+  sheet.revision = (sheet.revision ?? 0) + 1;
   return persist(data, actor, sheet.occurrence.subject, sheet.occurrence.id + " · " + action + " · " + detail);
 }
 
@@ -99,9 +100,10 @@ export const mockAttendance = {
     return openSheet(list(), source, roster, actor, paperId);
   },
 
-  saveMarks(id: string, marks: AttendanceMark[], actor: AttendanceActor) {
+  saveMarks(id: string, marks: AttendanceMark[], actor: AttendanceActor, revision: number) {
     const data = list();
     const sheet = requireSheet(data, id);
+    if ((sheet.revision ?? 0) !== revision) throw new Error("Cette feuille a été modifiée. Rechargez-la pour voir la dernière version.");
     if (sheet.status !== "open" && sheet.status !== "inProgress") throw new Error("La feuille d’appel est en lecture seule.");
     if (!sheet.examPaperId && !publishedOccurrences().some(({ occurrence }) => occurrence.id === id && occurrence.status !== "cancelled")) {
       throw new Error("La séance est annulée dans la dernière version publiée.");
@@ -119,6 +121,7 @@ export const mockAttendance = {
     if (!changes.length) return data;
     sheet.rows = updates;
     sheet.status = "inProgress";
+    sheet.revision = revision + 1;
     sheet.events.unshift(...changes);
     return persist(data, actor, sheet.occurrence.subject, id + " · " + changes.length + " présence(s) enregistrée(s)");
   },

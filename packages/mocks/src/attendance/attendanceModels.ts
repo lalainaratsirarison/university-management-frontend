@@ -23,6 +23,8 @@ export interface AttendanceEvent {
 export interface AttendanceSheet {
   occurrence: Occurrence; yearId: string; version: number; status: Exclude<SheetStatus, "planned">;
   examPaperId?: string;
+  // Absent des feuilles enregistrées avant cette protection : vaut alors 0.
+  revision?: number;
   rows: AttendanceRow[]; events: AttendanceEvent[];
 }
 export interface Attachment { name: string; content: string; mime: string }

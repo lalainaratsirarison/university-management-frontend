@@ -16,7 +16,7 @@ export const initialRoles: readonly PortalRole[] = [
   },
   {
     code: "ENSEIGNANT", label: "Enseignant", description: "Cours et évaluations des groupes attribués.",
-    system: true, active: true, permissions: ["grade.update", "schedule.read"],
+    system: true, active: true, permissions: ["grade.update", "schedule.read", "attendance.record"],
   },
   {
     code: "ETUDIANT", label: "Étudiant", description: "Consultation du planning et des résultats personnels.",
