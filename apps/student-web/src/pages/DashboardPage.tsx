@@ -2,7 +2,7 @@ import { useState } from "react";
 import { BookOpen, CalendarDays, Clock3, FileText, ListChecks } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Button, Dialog, ItemList, Panel, Select, Textarea } from "@university/ui";
-import { AcademicDashboard } from "../../../shared/AcademicDashboard";
+import { AcademicDashboard, courses } from "../../../shared/AcademicDashboard";
 
 import { scoreLabel } from "@university/mocks/evaluations/evaluationModels";
 import { PublishedGrades } from "../PublishedGrades";
@@ -15,6 +15,7 @@ export function DashboardPage() {
   return <>
     <AcademicDashboard title={"Bonjour, " + student.name} description="Vous avez 3 cours prévus aujourd’hui."
       action={<Button variant="secondary" onClick={() => { setSubmitted(false); setOpen(true); }}><FileText size={18} aria-hidden="true" />Demander un document</Button>}
+      context="Mardi 18 mars · Semestre de printemps" sessions={courses}
       metrics={[
         { label: "Cours aujourd’hui", value: "3 séances", note: "4h30 au total", icon: Clock3 },
         { label: "Prochain examen", value: "Jeu. 20 mars", note: "Amphi B · 09h00", tone: "coral", icon: CalendarDays },

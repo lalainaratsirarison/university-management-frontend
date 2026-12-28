@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Clock3, Eye, ListChecks, Plus, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Alert, Badge, Button, Dialog, Input, ItemList, Panel, Progress, Textarea } from "@university/ui";
-import { AcademicDashboard } from "../../../shared/AcademicDashboard";
+import { AcademicDashboard, courses } from "../../../shared/AcademicDashboard";
 
 import { teacherName } from "@university/mocks/teachers/teacherModels";
 import { exams } from "../mocks/exams";
@@ -15,6 +15,7 @@ export function DashboardPage() {
   return <>
     <AcademicDashboard title={"Bonjour, " + teacherName(teacher)} description="Vous avez 3 séances aujourd’hui et 24 copies en attente de notation."
       action={<Button variant="secondary" onClick={() => { setSubmitted(false); setOpen(true); }}><Plus size={18} aria-hidden="true" />Nouvelle annonce</Button>}
+      context="Mardi 18 mars · Semestre de printemps" sessions={courses}
       metrics={[
         { label: "Cours aujourd’hui", value: "3 séances", note: "4h30 au total", icon: Clock3 },
         { label: "Notes à saisir", value: "24 copies", note: "Échéance · 21 mars", tone: "coral", icon: ListChecks },
