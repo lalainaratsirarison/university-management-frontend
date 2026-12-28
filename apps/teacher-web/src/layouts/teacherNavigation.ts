@@ -6,6 +6,6 @@ export const teacherNavigation = {
   teaching: { to: "/cours", label: "Enseignements", icon: BookOpen },
   schedule: { to: "/emploi-du-temps", label: "Emploi du temps", icon: CalendarDays },
   attendance: { to: "/presences", label: "Présences", icon: ClipboardCheck },
-  grades: { to: "/notes", label: "Saisie des notes", icon: ListChecks },
+  evaluations: { to: "/evaluations", label: "Évaluations", icon: ListChecks },
   exams: { to: "/examens", label: "Surveillances", icon: Eye },
 } satisfies Record<string, NavigationItem>;
