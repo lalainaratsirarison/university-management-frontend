@@ -1,0 +1,79 @@
+.admin-role-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-md);
+}
+.admin-permissions-toolbar {
+  display: grid;
+  gap: var(--ui-space-md);
+}
+.admin-permissions-toolbar .admin-role-filters { padding: 0; }
+.admin-role-identity { display: grid; gap: .2rem; min-width: 9rem; }
+.admin-role-identity a { color: var(--ui-text); font-weight: 700; }
+.admin-role-identity code, .admin-record-values code { color: var(--ui-muted); font-size: .825rem; }
+.admin-role-form-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--ui-space-md);
+}
+.admin-role-form-fields .admin-form-options { margin-top: 0; }
+.admin-role-permissions { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: .375rem; }
+.admin-permissions-scroll { scrollbar-color: var(--ui-border) var(--ui-layer); }
+.admin-permissions-scroll:focus-visible { outline-offset: -3px; }
+.admin-permissions-table { border-collapse: separate; border-spacing: 0; }
+.admin-permissions-table th, .admin-permissions-table td { vertical-align: middle; }
+.admin-permissions-table thead th { padding-block: 1.125rem; }
+.admin-permissions-table thead th:not(:first-child), .admin-permissions-table td { text-align: center; min-width: 8.75rem; }
+.admin-permissions-table thead small { display: block; color: var(--ui-muted); margin-top: .35rem; }
+.admin-permissions-table thead th:first-child,
+.admin-permissions-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  width: 32%;
+  min-width: 15rem;
+  white-space: normal;
+  box-shadow: 1px 0 0 var(--ui-layer-raised);
+}
+.admin-permissions-table tbody th[scope="row"] { background: var(--ui-surface); font-weight: 400; }
+.admin-permissions-table tbody tr:hover th[scope="row"] { background: var(--ui-layer); }
+.admin-permissions-table tbody th[scope="row"] small { display: block; margin-top: .1rem; }
+.admin-permissions-table .admin-permissions-group th {
+  background: var(--ui-layer);
+  color: var(--ui-text);
+  font-family: var(--ui-font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  padding-block: .625rem;
+}
+.admin-permission-cell .ui-toggle { justify-content: center; }
+.admin-permission-cell .ui-toggle span:empty { display: none; }
+.admin-permission-cell .ui-toggle input:checked {
+  background: var(--campus-ink);
+  border-color: var(--campus-ink);
+}
+.admin-permission-cell .ui-toggle input:checked::before { background: var(--campus-gold); }
+.admin-permission-cell .ui-toggle input:disabled { cursor: not-allowed; }
+.admin-permission-cell .ui-toggle input:disabled:not(:checked) { opacity: .55; }
+.admin-permission-cell[data-dirty="true"] { background: var(--ui-warning); }
+.admin-permissions-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ui-space-md);
+  padding: var(--ui-space-md) var(--ui-space-lg);
+  background: var(--ui-layer);
+}
+@media (max-width: 620px) {
+  .admin-role-filters { grid-template-columns: minmax(0, 1fr); }
+  .admin-permissions-table thead th:first-child,
+  .admin-permissions-table tbody th[scope="row"] { min-width: 9rem; width: 9rem; }
+  .admin-permissions-table thead th:not(:first-child), .admin-permissions-table td { min-width: 6.5rem; }
+  .admin-permissions-table th, .admin-permissions-table td { padding-inline: .625rem; }
+  .admin-permissions-footer { padding: var(--ui-space-md); }
+}

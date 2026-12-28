@@ -1,5 +1,33 @@
-import { GeneratedRoutes } from "./pages/routes.generated";
+import { Route, Routes } from "react-router-dom";
+import { ThemeProvider } from "@university/ui";
+import { StudentLayout } from "./layouts/StudentLayout";
+import { studentNavigation } from "./layouts/studentNavigation";
+import { DashboardPage } from "./pages/DashboardPage";
+import { LoginPage } from "./pages/LoginPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { CoursesPage } from "./pages/CoursesPage";
+import { SchedulePage } from "./pages/SchedulePage";
+import { GradesPage } from "./pages/GradesPage";
+import { ExamsPage } from "./pages/ExamsPage";
+import { RequestsPage } from "./pages/RequestsPage";
 
 export default function App() {
-  return <GeneratedRoutes />;
+  return (
+    <ThemeProvider>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route element={<StudentLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path={studentNavigation.courses.to} element={<CoursesPage />} />
+          <Route path={studentNavigation.schedule.to} element={<SchedulePage />} />
+          <Route path={studentNavigation.grades.to} element={<GradesPage />} />
+          <Route path={studentNavigation.exams.to} element={<ExamsPage />} />
+          <Route path={studentNavigation.requests.to} element={<RequestsPage />} />
+          <Route path="/profil" element={<ProfilePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </ThemeProvider>
+  );
 }

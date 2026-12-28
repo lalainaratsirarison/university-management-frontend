@@ -1,22 +1,19 @@
-import path from "node:path";
-import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@university/ui": path.resolve(process.cwd(), "packages/ui/src"),
-      "@university/hooks": path.resolve(process.cwd(), "packages/hooks/src"),
-      "@university/utils": path.resolve(process.cwd(), "packages/utils/src"),
-      "@university/types": path.resolve(process.cwd(), "packages/types/src"),
-      "@university/api-client": path.resolve(process.cwd(), "packages/api-client/src"),
+      "@university/ui": fileURLToPath(new URL("./packages/ui/src", import.meta.url)),
+      "@university/utils": fileURLToPath(new URL("./packages/utils/src", import.meta.url)),
     },
   },
   test: {
     environment: "jsdom",
     globals: true,
     setupFiles: ["./tests/setup.ts"],
-    include: ["**/*.test.{ts,tsx}"],
+    include: ["packages/**/*.test.{ts,tsx}", "apps/admin-web/src/**/*.test.tsx"],
   },
 });

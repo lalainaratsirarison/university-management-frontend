@@ -1,0 +1,16 @@
+.admin-curriculum-period {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-layer);
+}
+
+.admin-curriculum-period h3,
+.admin-curriculum-period h4 {
+  margin: 0;
+}
+
+.admin-curriculum-link {
+  display: block;
+}

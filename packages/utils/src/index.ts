@@ -30,8 +30,13 @@ export function formatDateTime(date: string | Date, locale: string = "fr-FR"): s
 }
 
 export function formatCurrency(amount: number, currency: string = "MGA"): string {
-  const formatted = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(amount);
-  return `${formatted} ${currency}`;
+  return new Intl.NumberFormat("fr-MG", {
+    style: "currency",
+    currencyDisplay: "code",
+    currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
 }
 
 export function formatNumber(num: number, locale: string = "fr-FR"): string {
@@ -58,8 +63,9 @@ export const uuidSchema = z.string().uuid("Identifiant invalide");
 
 // === Helpers ===
 export function truncate(str: string, maxLength: number): string {
-  if (str.length <= maxLength) return str;
-  return str.slice(0, Math.max(0, maxLength - 3)) + "...";
+  const limit = Math.max(0, Math.floor(maxLength));
+  if (str.length <= limit) return str;
+  return limit <= 3 ? ".".repeat(limit) : str.slice(0, limit - 3) + "...";
 }
 
 export function capitalize(str: string): string {

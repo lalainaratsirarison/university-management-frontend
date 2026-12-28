@@ -1,7 +1,17 @@
-@import "tailwindcss";
-@import "@university/ui/styles/tokens.css";
+@import "../../../../packages/ui/src/styles/index.css";
+@import "./dashboard.css";
+@import "./accounts.css";
+@import "./roles.css";
 
-@source "../../../../packages/ui/src/**/*.{ts,tsx}";
-@source "../../../../packages/hooks/src/**/*.{ts,tsx}";
-@source "../../../../packages/utils/src/**/*.{ts,tsx}";
-@source "../**/*.{ts,tsx}";
+@import "./security.css";
+
+@import "./administration.css";
+
+@import "./students.css";
+@import "./academic-years.css";
+@import "./academic-structure.css";
+@import "./teachers.css";
+@import "./curricula.css";
+@import "./schedule.css";
+@import "./results.css";
+@import "./documents.css";

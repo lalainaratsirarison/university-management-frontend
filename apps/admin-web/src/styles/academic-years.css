@@ -1,0 +1,36 @@
+.admin-academic-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+
+.admin-academic-summary .ui-metric {
+  padding: 0;
+  background: transparent;
+}
+
+.admin-academic-summary h2 {
+  margin: 0;
+}
+
+.admin-calendar-entries {
+  display: grid;
+  gap: .5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.admin-calendar-entries li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border-radius: 1rem;
+  background: var(--ui-layer);
+}
+
+.admin-calendar-entries .ui-item-copy {
+  flex: 1 1 12rem;
+}

@@ -1,57 +1,34 @@
-// Design System INEDIT Université — Campus Moderne
-// Composants extraits des catalogues Stitch (uniportail_composants_variants, menu_lateral).
-
-export { Button, type ButtonProps } from "./components/Button";
-export { Input, type InputProps } from "./components/Input";
-export { Badge, type BadgeProps } from "./components/Badge";
-export {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-  HeroCard,
-  ActionCard,
-  ListCard,
-  StatCard,
-  ProfileCard,
-  AvatarStack,
-} from "./components/Cards";
-export { Spinner, Skeleton, Alert, EmptyState, Toast } from "./components/Feedback";
-export { Modal, Tabs } from "./components/Overlay";
-export { DataTable, Pagination, type Column } from "./components/Data";
-export {
-  Container,
-  StandardPage,
-  PageHeader,
-  Breadcrumb,
-  SectionHeading,
-  Avatar,
-  Logo,
-  MaterialIcon,
-} from "./components/Page";
-export { Sidebar, type SidebarItem } from "./components/Sidebar";
-export {
-  MenuItem,
-  QuickAction,
-  ContextMenu,
-  ActionList,
-  SearchBar,
-  FilterBar,
-  SidebarExtended,
-  BottomNav,
-} from "./components/Navigation";
-export {
-  Tooltip,
-  Accordion,
-  RadioGroup,
-  CheckboxGroup,
-  ProgressBar,
-  StepProgress,
-  MiniChart,
-} from "./components/CatalogExtras";
-export { Select, Textarea, Checkbox, Toggle, Slider, MultiSelect, DatePicker, FileUpload } from "./components/FormControls";
-
-// Bibliothèques générées (modales, références design)
-export * from "./modals";
+export { ActionMenu } from "./components/actions/ActionMenu";
+export { type ButtonProps, Button } from "./components/actions/Button";
+export { Avatar } from "./components/data-display/Avatar";
+export { AvatarGroup } from "./components/data-display/AvatarGroup";
+export { type BadgeProps, Badge } from "./components/data-display/Badge";
+export { BarChart } from "./components/data-display/BarChart";
+export { type Column, DataTable } from "./components/data-display/DataTable";
+export { ItemList } from "./components/data-display/ItemList";
+export { Metric } from "./components/data-display/Metric";
+export { Alert } from "./components/feedback/Alert";
+export { Dialog } from "./components/feedback/Dialog";
+export { EmptyState } from "./components/feedback/EmptyState";
+export { Progress } from "./components/feedback/Progress";
+export { Skeleton } from "./components/feedback/Skeleton";
+export { Spinner } from "./components/feedback/Spinner";
+export { Toast } from "./components/feedback/Toast";
+export { Tooltip } from "./components/feedback/Tooltip";
+export { ChoiceGroup } from "./components/forms/ChoiceGroup";
+export { FileInput } from "./components/forms/FileInput";
+export { type InputProps, Input } from "./components/forms/Input";
+export { RangeInput } from "./components/forms/RangeInput";
+export { SearchInput } from "./components/forms/SearchInput";
+export { Select } from "./components/forms/Select";
+export { Textarea } from "./components/forms/Textarea";
+export { Toggle } from "./components/forms/Toggle";
+export { Breadcrumb } from "./components/navigation/Breadcrumb";
+export { Tabs } from "./components/navigation/Tabs";
+export { Accordion } from "./components/surfaces/Accordion";
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./components/surfaces/Card";
+export { PageHeader } from "./components/surfaces/PageHeader";
+export { Panel } from "./components/surfaces/Panel";
+export type { NavigationItem, NavigationGroup, NavigationEntry } from "./components/navigation/PortalNavigation";
+export { PortalLayout } from "./layouts/PortalLayout";
+export { ThemeProvider, useTheme } from "./theme";

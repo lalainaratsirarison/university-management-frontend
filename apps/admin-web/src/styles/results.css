@@ -1,0 +1,40 @@
+.admin-result-print-only { display: none; }
+
+@media print {
+  .ui-portal:has(.admin-result-print-page),
+  .ui-portal-main:has(.admin-result-print-page),
+  .admin-result-print-page,
+  .admin-result-document {
+    display: block;
+    background: white;
+    color: black;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+  }
+
+  .ui-portal:has(.admin-result-print-page) > :not(.ui-portal-main),
+  .admin-result-print-page > :not(.admin-result-document),
+  .admin-result-document .admin-result-screen-only,
+  .admin-result-document button,
+  .admin-result-document nav {
+    display: none !important;
+  }
+
+  .admin-result-document.admin-result-print-only,
+  .admin-result-document .admin-result-print-only { display: block; }
+
+  .admin-result-document * {
+    color: black !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .admin-result-document tr { break-inside: avoid; }
+  .admin-result-document thead { display: table-header-group; }
+  .admin-result-document .ui-table-scroll { overflow: visible; }
+  .admin-result-document .ui-table { min-width: 0; }
+}

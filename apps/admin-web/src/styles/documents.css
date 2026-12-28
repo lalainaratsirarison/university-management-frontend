@@ -1,0 +1,15 @@
+.admin-document-pdf {
+  display: block;
+  width: 100%;
+  min-height: 45dvh;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+.admin-document-image {
+  display: block;
+  max-width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.admin-document-checksum { overflow-wrap: anywhere; }

@@ -1,0 +1,154 @@
+.admin-student-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  align-items: end;
+}
+.admin-student-table { min-width: 0; }
+.admin-student-table code, .admin-student-number { white-space: nowrap; }
+.admin-student-table .admin-account-person a { color: var(--ui-text); }
+.admin-student-record-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ui-space-lg);
+  padding: clamp(1rem, 2.6vw, 2rem);
+}
+.admin-student-record-header > .ui-avatar {
+  width: clamp(3.5rem, 8vw, 6rem);
+  height: clamp(3.5rem, 8vw, 6rem);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+.admin-student-record-header h1 { overflow-wrap: anywhere; }
+.admin-student-record-metrics .ui-metric { min-height: 9rem; }
+.admin-student-tabs { display: grid; gap: var(--ui-space-lg); min-width: 0; }
+.admin-student-tabs > [hidden] { display: none; }
+.admin-student-tabs > [role="tabpanel"] { min-width: 0; border-radius: var(--ui-radius-md); }
+.admin-student-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: var(--ui-space-lg);
+}
+.admin-student-overview .ui-dashboard { min-width: 0; }
+.admin-student-contact-list, .admin-student-attendance { display: grid; gap: .75rem; margin: 0; }
+.admin-student-contact-list > div, .admin-student-attendance > div {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem;
+  border-radius: var(--ui-radius);
+  background: var(--ui-layer);
+}
+.admin-student-contact-list svg { flex: none; }
+.admin-student-contact-list dt { font-size: .85rem; color: var(--ui-muted); }
+.admin-student-contact-list dd, .admin-student-attendance dd { margin: 0; overflow-wrap: anywhere; }
+.admin-student-attendance > div { justify-content: space-between; }
+.admin-student-attendance dd { font-weight: 650; }
+.admin-student-documents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.admin-student-documents li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .5rem;
+  padding: .85rem;
+  border-radius: var(--ui-radius);
+  background: var(--ui-layer);
+}
+.admin-student-documents li > .ui-panel-header { width: 100%; }
+@media (max-width: 1080px) {
+  .admin-student-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .admin-student-overview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .admin-student-filter-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.admin-student-record-actions { margin-inline-start: auto; }
+.admin-enrollment-steps { padding: 1.1rem; }
+.admin-enrollment-steps ol {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem;
+  list-style: none; padding: 0; margin: 0;
+}
+.admin-enrollment-steps li { display: grid; gap: .45rem; align-content: start; min-width: 0; font-size: .875rem; }
+.admin-enrollment-steps li > span {
+  display: grid; place-items: center; width: 2.4rem; aspect-ratio: 1;
+  border-radius: 50%; background: var(--ui-layer); color: var(--ui-text);
+}
+.admin-enrollment-steps li[data-done] > span { background: var(--ui-strong); color: var(--ui-on-strong); }
+.admin-enrollment-steps li[aria-current] > span { background: var(--campus-coral); color: var(--campus-ink); }
+.admin-enrollment-student {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+.admin-enrollment-student .ui-item-copy strong { font-size: 1.2rem; }
+.admin-enrollment-grid, .admin-history-grid {
+  display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--ui-space-lg); align-items: start;
+}
+.admin-enrollment-options { display: flex; flex-wrap: wrap; gap: .65rem; }
+.admin-enrollment-options .ui-button {
+  display: grid; align-content: center; justify-items: start; gap: .25rem;
+  flex: 1 1 8rem; min-height: 4rem; padding-block: .65rem; text-align: start;
+  white-space: normal; border-radius: var(--ui-radius);
+}
+.admin-enrollment-options small { font-weight: 450; }
+.admin-enrollment-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block-start: .75rem; }
+.admin-enrollment-actions > :last-child { margin-inline-start: auto; }
+.admin-enrollment-capacity strong { font-size: clamp(1.15rem, 2.7vw, 1.7rem); }
+.admin-history-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.admin-history-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.admin-history-metrics dt { font-size: .85rem; }
+.admin-history-metrics dd { margin: .2rem 0 0; font-size: 1.15rem; font-weight: 700; }
+.admin-history-grid .admin-record-values dt { display: flex; align-items: center; gap: .35rem; }
+.admin-academic-year { display: grid; gap: .75rem; }
+.admin-academic-year h2 { font-size: 1rem; }
+.admin-history-events {
+  display: grid; gap: .75rem; list-style: none; padding: 0 0 0 1rem; margin: 0;
+  border-inline-start: 1px solid var(--ui-border);
+}
+.admin-history-events > li { position: relative; }
+.admin-history-events > li::before {
+  position: absolute; content: ""; inset-inline-start: -1.35rem; inset-block-start: 1.25rem;
+  width: .65rem; aspect-ratio: 1; border-radius: 50%; background: var(--ui-muted);
+}
+.admin-history-events > li[data-kind="result"]::before { background: var(--campus-gold); }
+.admin-history-events > li[data-kind="enrollment"]::before { background: var(--campus-coral); }
+.admin-history-event time { color: var(--ui-muted); font-size: .875rem; }
+.admin-history-event h3 { font-size: 1.12rem; }
+.admin-history-event { row-gap: .55rem; }
+@media (max-width: 800px) {
+  .admin-enrollment-grid, .admin-history-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .admin-enrollment-steps ol { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .admin-enrollment-steps li { flex: 0 0 auto; }
+  .admin-enrollment-steps li:not([aria-current]) > strong { display: none; }
+  .admin-student-record-actions { margin-inline-start: 0; }
+}
+@media print {
+  body:has(.admin-history-print) :is(.ui-rail, .ui-topbar, .ui-bottom-nav, .ui-skip, .ui-breadcrumb, .admin-history-control) { display: none !important; }
+  body:has(.admin-history-print) .ui-portal { padding: 0; background: white; color: black; }
+  body:has(.admin-history-print) .ui-portal-main { padding: 0; }
+  .admin-history-print .admin-history-grid { display: block; }
+  .admin-history-print .ui-card { color: black; background: white; box-shadow: none; break-inside: avoid; }
+  .admin-history-print .admin-history-content { margin-top: 1rem; }
+}
+
+.admin-student-import-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: start; gap: var(--ui-space-lg);
+}
+.admin-student-drop { border: 1px dashed var(--ui-border); }
+.admin-student-filename { overflow-wrap: anywhere; }
+@media (max-width: 780px) {
+  .admin-student-import-grid { grid-template-columns: minmax(0, 1fr); }
+}

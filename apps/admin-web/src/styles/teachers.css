@@ -1,0 +1,18 @@
+.admin-teacher-hero .ui-page-heading .ui-muted {
+  color: var(--campus-paper);
+}
+
+.admin-teacher-fieldset {
+  display: grid;
+  min-inline-size: 0;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+}
+
+.admin-teacher-fieldset legend {
+  padding: 0 .5rem;
+  font-weight: 700;
+}
+

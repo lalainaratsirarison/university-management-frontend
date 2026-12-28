@@ -1,0 +1,22 @@
+.admin-schedule-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.admin-schedule-entry {
+  display: grid;
+  gap: .35rem;
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-layer);
+  padding: .75rem;
+}
+
+.admin-schedule-entry + .admin-schedule-entry {
+  margin-top: .5rem;
+}
+
+.admin-schedule-entry p {
+  margin: 0;
+}

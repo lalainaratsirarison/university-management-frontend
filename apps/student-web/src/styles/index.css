@@ -1,7 +1,1 @@
-@import "tailwindcss";
-@import "@university/ui/styles/tokens.css";
-
-@source "../../../../packages/ui/src";
-@source "../../../../packages/hooks/src";
-@source "../../../../packages/utils/src";
-@source "../";
+@import "../../../../packages/ui/src/styles/index.css";
