@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
+  base: process.env.PORTAL_BASE ?? "/",
   plugins: [react()],
   resolve: {
     alias: {
@@ -17,6 +18,9 @@ export default defineConfig({
   },
   server: {
     port: 5174,
+    strictPort: true,
+    // Le rechargement à chaud contourne le relais de l’admin.
+    hmr: { clientPort: 5174 },
     proxy: {
       "/api": {
         target: "http://localhost:8000",

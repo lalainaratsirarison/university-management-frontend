@@ -6,7 +6,17 @@ Les quatre applications sont réalisées sur mocks jusqu’à la validation des 
 
 ## Démarrage
 
-À la racine de ce dépôt, installer les dépendances avec `npm install`, puis lancer les applications souhaitées.
+À la racine de ce dépôt, installer les dépendances avec `npm install`, puis lancer les trois portails avec `npm run dev`. Ils s’ouvrent à la même adresse :
+
+| Portail | Adresse |
+| --- | --- |
+| Administration | <http://localhost:5173/> |
+| Enseignant | <http://localhost:5173/portail-enseignant/> |
+| Étudiant | <http://localhost:5173/portail-etudiant/> |
+
+Les données de démonstration ne sont partagées entre les portails qu’avec cette commande et ces adresses, car le navigateur sépare le stockage local par port. Les ports 5173, 5174 et 5175 doivent être libres. Ctrl+C arrête les trois serveurs.
+
+Chaque application peut aussi être lancée seule. La vitrine se lance toujours à part.
 
 | Application | Commande | Port |
 | --- | --- | --- |
@@ -17,7 +27,7 @@ Les quatre applications sont réalisées sur mocks jusqu’à la validation des 
 
 `npm run typecheck` vérifie le TypeScript, `npm test` exécute Vitest et `npm run build` produit les quatre applications dans leurs dossiers `dist`. Les dépendances sont centralisées à la racine pour fonctionner sur le volume Windows décrit dans le suivi frontend, qui ne permet pas les liens des workspaces npm.
 
-Les liens de la vitrine vers les écrans de connexion se configurent avec `VITE_ADMIN_PORTAL_URL`, `VITE_STUDENT_PORTAL_URL` et `VITE_TEACHER_PORTAL_URL`. En l’absence de configuration, ils pointent vers les ports de développement.
+Les liens de la vitrine vers les écrans de connexion se configurent avec `VITE_ADMIN_PORTAL_URL`, `VITE_STUDENT_PORTAL_URL` et `VITE_TEACHER_PORTAL_URL`. En l’absence de configuration, ils pointent vers les adresses ouvertes par `npm run dev`.
 
 ## Premier parcours admin sur mocks
 
