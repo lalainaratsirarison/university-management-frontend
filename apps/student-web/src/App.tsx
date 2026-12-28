@@ -10,6 +10,8 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { CoursesPage } from "./pages/CoursesPage";
 import { SchedulePage } from "./pages/SchedulePage";
+import { AttendancePage } from "./pages/AttendancePage";
+import { ProofsPage } from "./pages/ProofsPage";
 import { GradesPage } from "./pages/GradesPage";
 import { ExamsPage } from "./pages/ExamsPage";
 import { RequestsPage } from "./pages/RequestsPage";
@@ -26,6 +28,8 @@ export default function App() {
               <Route index element={<DashboardPage />} />
               <Route path={studentNavigation.courses.to} element={<CoursesPage />} />
               <Route path={studentNavigation.schedule.to} element={<SchedulePage />} />
+              <Route path={studentNavigation.attendance.to} element={<AttendancePage />} />
+              <Route path={studentNavigation.attendance.to + "/justificatifs"} element={<ProofsPage />} />
               <Route path={studentNavigation.grades.to} element={<GradesPage />} />
               <Route path={studentNavigation.exams.to} element={<ExamsPage />} />
               <Route path={studentNavigation.requests.to} element={<RequestsPage />} />
