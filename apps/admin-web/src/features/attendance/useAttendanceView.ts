@@ -6,7 +6,7 @@ export function useAttendanceView() {
   return {
     accounts,
     access: { actor: { id: profile.id, roles: profile.roles }, canRecord: canEditAttendance, canCancel: canEditAttendance,
-      canValidate: canValidateAttendance, canCorrect: canCorrectAttendance },
+      canValidate: canValidateAttendance, canCorrect: canCorrectAttendance, canReadProofs: true },
     studentLink: canReadStudents ? (id: string) => "/etudiants/" + id : undefined,
   };
 }

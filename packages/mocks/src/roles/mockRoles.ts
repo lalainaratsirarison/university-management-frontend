@@ -102,6 +102,7 @@ export const mockRoles = {
 
   reset() {
     localStorage.removeItem(storageKey);
+    localStorage.removeItem(documentKey);
     localStorage.removeItem(financeKey);
     localStorage.removeItem(priorKey);
     localStorage.removeItem(legacyKey);

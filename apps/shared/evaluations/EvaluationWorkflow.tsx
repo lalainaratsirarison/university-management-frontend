@@ -24,6 +24,8 @@ export function EvaluationWorkflow({ item, access, operations = mockEvaluations,
 }) {
   const { actorId, canEdit, canCancel, canValidate, canPublish } = access;
   const [selected, setSelected] = useState<EvaluationStatus>();
+  // La confirmation porte sur la version affichée à l’ouverture de la fenêtre.
+  const [revision, setRevision] = useState(item.revision);
   const [error, setError] = useState("");
   const allowed: readonly EvaluationStatus[] = evaluationTransitions[item.status];
   const options = allowed.filter((next) => {
@@ -37,12 +39,12 @@ export function EvaluationWorkflow({ item, access, operations = mockEvaluations,
   const reasonRequired = selected === "cancelled" || (selected === "entry" && item.status !== "draft");
   return <>
     <div className="ui-inline">{options.map((status) => <Button key={status} variant={status === "cancelled" ? "outline" : "primary"}
-      disabled={unsaved} onClick={() => { setError(""); setSelected(status); }}>{label(status)}</Button>)}</div>
+      disabled={unsaved} onClick={() => { setError(""); setRevision(item.revision); setSelected(status); }}>{label(status)}</Button>)}</div>
     {selected && <Dialog title={label(selected)} open onClose={() => setSelected(undefined)}>
       <form className="ui-form" onSubmit={(event) => {
         event.preventDefault();
         try {
-          onChange(operations.transition(item.id, item.revision, selected, actorId, field(new FormData(event.currentTarget), "reason")),
+          onChange(operations.transition(item.id, revision, selected, actorId, field(new FormData(event.currentTarget), "reason")),
             selected === "published" ? "Notes publiées." : selected === "locked" ? "Notes verrouillées." : "État de l’évaluation mis à jour.");
           setSelected(undefined);
         } catch (failure) { setError((failure as Error).message); }

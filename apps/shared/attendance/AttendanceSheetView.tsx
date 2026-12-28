@@ -15,6 +15,8 @@ export interface AttendanceAccess {
   canCancel: boolean;
   canValidate: boolean;
   canCorrect: boolean;
+  /** Le journal cite la décision rendue sur un justificatif, parfois médicale. */
+  canReadProofs: boolean;
 }
 export type AttendanceOperations = Pick<typeof mockAttendance, "open" | "saveMarks" | "transition" | "correct">;
 
@@ -37,7 +39,7 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
   studentLink?: (id: string) => string;
   navigation?: ReactNode;
 }) {
-  const { actor, canRecord, canCancel, canValidate, canCorrect } = access;
+  const { actor, canRecord, canCancel, canValidate, canCorrect, canReadProofs } = access;
   const [data, setData] = useState(mockAttendance.list);
   const source = exam?.source ?? publishedOccurrences().find(({ occurrence }) => occurrence.id === id);
   const sheet = data.sheets.find(({ occurrence, examPaperId }) => occurrence.id === id && examPaperId === exam?.paperId);
@@ -50,7 +52,8 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
   useStorageChange(() => {
     const latest = mockAttendance.list();
     const current = latest.sheets.find(({ occurrence, examPaperId }) => occurrence.id === id && examPaperId === exam?.paperId);
-    if (!draft) setData(latest);
+    // Une fenêtre ouverte est une saisie en cours : elle garde la version sur laquelle elle a été préparée.
+    if (!draft && !correction && !action) setData(latest);
     else if (current?.revision !== sheet?.revision) setStale(true);
   });
   const entry = sheet ?? source;
@@ -74,6 +77,10 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
 
   function reload() {
     setData(mockAttendance.list()); setDraft(undefined); setStale(false); setError(""); setMessage("");
+  }
+  function closeDialog() {
+    setCorrection(undefined); setAction(undefined);
+    if (!draft) { setData(mockAttendance.list()); setStale(false); }
   }
   function update(mark: AttendanceMark) {
     setDraft(marks.map((item) => item.studentId === mark.studentId ? mark : item));
@@ -155,36 +162,36 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
       <ol className="admin-structure-list">{sheet.events.map((event) => {
         const account = accounts.find(({ id }) => id === event.actor.id);
         return <li key={event.id}><div className="ui-item-copy">
-          <strong>{event.action}</strong><small>{event.detail}</small>
+          <strong>{event.action}</strong>{(canReadProofs || event.method !== "Justificatif") && <small>{event.detail}</small>}
           <small>{account ? account.firstName + " " + account.lastName : event.actor.id} · {event.actor.roles.join(", ")} · {event.method}</small>
         </div><time dateTime={event.at}>{formatter.format(new Date(event.at))}</time></li>;
       })}</ol>
     </Panel>}
-    {action && <Dialog title={actionLabels[action]} open onClose={() => setAction(undefined)}>
+    {action && <Dialog title={actionLabels[action]} open onClose={closeDialog}>
       <form className="ui-form" onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        if (run(() => operations.transition(id, action, actor, field(form, "reason")),
+        if (run(() => operations.transition(id, action, actor, field(form, "reason"), sheet?.revision ?? 0),
           action === "close" ? "Appel clôturé." : action === "validate" ? "Appel validé." : "Appel annulé.")) setAction(undefined);
       }}>
         {action === "cancel" ? <Input label="Motif de l’annulation" name="reason" required maxLength={200} /> :
           <p>{action === "close" ? "La saisie sera verrouillée. " + (canCorrect ? "Toute correction devra être motivée." : "Seule une personne autorisée pourra la corriger.") :
             exam ? "Les présences de cette épreuve seront validées." : "Les présences seront intégrées aux statistiques d’assiduité."}</p>}
         {error && <Alert tone="danger">{error}</Alert>}
-        <div className="ui-dialog-actions"><Button variant="outline" onClick={() => setAction(undefined)}>Revenir à la feuille</Button>
+        <div className="ui-dialog-actions"><Button variant="outline" onClick={closeDialog}>Revenir à la feuille</Button>
           <Button variant={action === "cancel" ? "danger" : "primary"} type="submit">Confirmer</Button></div>
       </form>
     </Dialog>}
-    {correction && <Dialog title={"Corriger la présence de " + correction.name} open onClose={() => setCorrection(undefined)}>
+    {correction && <Dialog title={"Corriger la présence de " + correction.name} open onClose={closeDialog}>
       <form className="ui-form" onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        if (run(() => operations.correct(id, correction, field(form, "reason"), actor), "Correction enregistrée.", true)) setCorrection(undefined);
+        if (run(() => operations.correct(id, correction, field(form, "reason"), actor, sheet?.revision ?? 0), "Correction enregistrée.", true)) setCorrection(undefined);
       }}>
         <AttendanceMarkFields mark={correction} name={correction.name} duration={minutes} onChange={(mark) => setCorrection({ ...correction, ...mark })} />
         <Input label="Motif de la correction" name="reason" required maxLength={200} />
         {error && <Alert tone="danger">{error}</Alert>}
-        <div className="ui-dialog-actions"><Button variant="outline" onClick={() => setCorrection(undefined)}>Annuler</Button>
+        <div className="ui-dialog-actions"><Button variant="outline" onClick={closeDialog}>Annuler</Button>
           <Button type="submit">Enregistrer la correction</Button></div>
       </form>
     </Dialog>}

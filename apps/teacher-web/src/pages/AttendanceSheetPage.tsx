@@ -21,7 +21,7 @@ export function AttendanceSheetPage() {
   const early = !call.sheet && call.occurrence.date > today();
   const roles = [...accounts.find((account) => account.id === accountId)?.roles ?? []];
   return <AttendanceSheetView key={id} id={id} accounts={accounts} operations={teacherAttendance(teacher.id, accountId)}
-    access={{ actor: { id: accountId, roles }, canRecord: allowed && !early, canCancel: false, canValidate: false, canCorrect: false }}
+    access={{ actor: { id: accountId, roles }, canRecord: allowed && !early, canCancel: false, canValidate: false, canCorrect: false, canReadProofs: false }}
     navigation={!allowed ? <Alert>Votre rôle ne permet pas de faire l’appel. La feuille est en consultation.</Alert>
       : early && call.maintained && <Alert>L’appel s’ouvre le jour de la séance, le {academicDate(call.occurrence.date)}.</Alert>} />;
 }

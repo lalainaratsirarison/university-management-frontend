@@ -239,3 +239,14 @@ it("affiche les enseignements attribués", async () => {
   expect(await screen.findByText("Algorithmique et programmation")).toBeInTheDocument();
   expect(screen.queryByText(/Droit du numérique|Architecture des systèmes/)).not.toBeInTheDocument();
 });
+
+it("ne montre pas à l’enseignant la décision sur un justificatif", async () => {
+  const [sheet] = mockAttendance.open("SEA-0001", admin).sheets;
+  mockAttendance.saveMarks("SEA-0001", sheet.rows.map((row) => ({ ...row, status: "absent" as const })), admin, sheet.revision ?? 0);
+  mockAttendance.transition("SEA-0001", "close", admin);
+  mockAttendance.submitProof({ occurrenceId: "SEA-0001", studentId: "ETU-2602121", type: "medical", reason: "Hospitalisation" }, admin);
+  mockAttendance.reviewProof(mockAttendance.list().proofs[0].id, "rejected", "Certificat de cardiologie illisible", admin);
+  await openPage("/presences/seances/SEA-0001");
+  expect(await screen.findByText("Appel clôturé")).toBeInTheDocument();
+  expect(screen.queryByText(/cardiologie/)).not.toBeInTheDocument();
+});

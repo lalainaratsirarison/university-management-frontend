@@ -25,3 +25,10 @@ it("respecte ensuite le retrait de ce droit", () => {
   localStorage.setItem("inedit.admin.demo.roles.v5", JSON.stringify(roles));
   expect(teacherRights()).not.toContain("attendance.record");
 });
+
+it.each(["v1", "v2", "v3", "v4", "v5"])("revient aux rôles de départ après une réinitialisation depuis %s", (version) => {
+  const custom = initialRoles.map((role) => role.code === "ENSEIGNANT" ? { ...role, label: "Rôle modifié" } : role);
+  localStorage.setItem("inedit.admin.demo.roles." + version, JSON.stringify(custom));
+  mockRoles.reset();
+  expect(mockRoles.list()).toEqual(initialRoles);
+});

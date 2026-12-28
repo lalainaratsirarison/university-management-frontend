@@ -53,10 +53,10 @@ export function teacherAttendance(teacherId: string, accountId: string): Pick<ty
       authorize(id);
       return mockAttendance.saveMarks(id, marks, actor, revision);
     },
-    transition(id, action) {
+    transition(id, action, _actor, _reason, revision) {
       authorize(id);
       if (action !== "close") throw new Error(reserved);
-      return mockAttendance.transition(id, action, actor);
+      return mockAttendance.transition(id, action, actor, "", revision);
     },
     correct() { throw new Error(reserved); },
   };

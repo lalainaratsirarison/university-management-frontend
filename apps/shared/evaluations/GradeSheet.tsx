@@ -35,9 +35,14 @@ export function GradeSheet({ id, access, accounts, operations = mockEvaluations,
   const latest = () => mockEvaluations.list().find((entry) => entry.id === id);
   useStorageChange(() => {
     const current = latest();
-    if (!dirty) setItem(current);
+    // Une fenêtre ouverte est une saisie en cours : elle garde la version sur laquelle elle a été préparée.
+    if (!dirty && !importing && !correcting) setItem(current);
     else if (current?.revision !== item?.revision) setStale(true);
   });
+  function closeDialog() {
+    setImporting(false); setCorrecting(undefined);
+    if (!dirty) { setItem(latest()); setStale(false); }
+  }
   if (!item) return <EmptyState title="Évaluation introuvable" action={<Link to="/evaluations">Voir les évaluations</Link>} />;
   if (!item.rows.length) return <EmptyState title="La saisie n’est pas ouverte" action={detailLink
     ? <Link to={detailLink(id)}>Voir l’évaluation</Link>
@@ -91,12 +96,12 @@ export function GradeSheet({ id, access, accounts, operations = mockEvaluations,
       <EvaluationWorkflow item={item} access={access} operations={operations} unsaved={dirty} onChange={refresh} />
     </Panel>
     <EvaluationHistory item={item} accounts={accounts} />
-    {importing && <GradeImportDialog item={item} onClose={() => setImporting(false)} onImport={(rows, rejected) => {
+    {importing && <GradeImportDialog item={item} onClose={closeDialog} onImport={(rows, rejected) => {
       const next = operations.saveGrades(id, item.revision, rows, actorId, true);
       refresh(next, rows.length + " ligne(s) traitée(s) · " + rejected + " rejet(s).");
       setImporting(false);
     }} />}
-    {correcting && <Dialog title={"Corriger la note de " + correcting.name} open onClose={() => setCorrecting(undefined)}>
+    {correcting && <Dialog title={"Corriger la note de " + correcting.name} open onClose={closeDialog}>
       <form className="ui-form" onSubmit={(event) => {
         event.preventDefault();
         try {
@@ -108,7 +113,7 @@ export function GradeSheet({ id, access, accounts, operations = mockEvaluations,
         <GradeFields name={correcting.name} maximum={maximum} row={correcting} onChange={(next) => setCorrecting({ ...correcting, ...next })} />
         <Input label="Motif de la correction" name="reason" maxLength={200} required />
         {correctionError && <Alert tone="danger">{correctionError}</Alert>}
-        <div className="ui-dialog-actions"><Button variant="outline" onClick={() => setCorrecting(undefined)}>Annuler</Button>
+        <div className="ui-dialog-actions"><Button variant="outline" onClick={closeDialog}>Annuler</Button>
           <Button type="submit">Enregistrer la correction</Button></div>
       </form>
     </Dialog>}
