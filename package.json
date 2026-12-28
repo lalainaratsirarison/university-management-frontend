@@ -4,6 +4,7 @@
   "private": true,
   "description": "Applications React et Vite pour INEDIT Université",
   "scripts": {
+    "dev": "node scripts/dev-portals.mjs",
     "dev:public": "cd apps/public-web && vite",
     "dev:admin": "cd apps/admin-web && vite",
     "dev:student": "cd apps/student-web && vite",

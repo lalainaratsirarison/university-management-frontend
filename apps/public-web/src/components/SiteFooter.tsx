@@ -1,9 +1,9 @@
 import { Logo } from "./SiteHeader";
 
 const portalUrls = {
-  student: import.meta.env.VITE_STUDENT_PORTAL_URL || "http://localhost:5174/login",
-  teacher: import.meta.env.VITE_TEACHER_PORTAL_URL || "http://localhost:5175/login",
-  admin: import.meta.env.VITE_ADMIN_PORTAL_URL || "http://localhost:5173/login",
+  student: import.meta.env.VITE_STUDENT_PORTAL_URL || "http://localhost:5173/portail-etudiant/connexion",
+  teacher: import.meta.env.VITE_TEACHER_PORTAL_URL || "http://localhost:5173/portail-enseignant/connexion",
+  admin: import.meta.env.VITE_ADMIN_PORTAL_URL || "http://localhost:5173/connexion",
 };
 
 export function SiteFooter() {
