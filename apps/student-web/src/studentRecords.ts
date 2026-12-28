@@ -1,6 +1,4 @@
 import { academicDate, activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
-import type { AbsenceProof } from "@university/mocks/attendance/attendanceModels";
-import { mockAttendance } from "@university/mocks/attendance/mockAttendance";
 import type { StudentAbsence } from "@university/mocks/portals/studentPortal";
 import type { Occurrence } from "@university/mocks/scheduling/scheduleModels";
 import type { Student } from "@university/mocks/students/models";
@@ -14,14 +12,6 @@ export function studentYear({ enrollments }: Student) {
 /** Une absence reste à justifier tant qu’aucun justificatif n’est en attente ou accepté. */
 export function canJustify({ status, proofs }: StudentAbsence) {
   return status === "absent" && proofs.every((proof) => proof.status === "rejected");
-}
-
-/** Tous les justificatifs de l’étudiant, même si l’absence a depuis été corrigée ou l’appel annulé. */
-export function studentProofs(studentId: string): { proof: AbsenceProof; occurrence?: Occurrence }[] {
-  const { proofs, sheets } = mockAttendance.list();
-  return proofs.filter((proof) => proof.studentId === studentId).map((proof) => ({
-    proof, occurrence: sheets.find(({ occurrence }) => occurrence.id === proof.occurrenceId)?.occurrence,
-  }));
 }
 
 export const sessionLabel = ({ subject, date, start }: Occurrence) => subject + " · " + academicDate(date) + " · " + start;

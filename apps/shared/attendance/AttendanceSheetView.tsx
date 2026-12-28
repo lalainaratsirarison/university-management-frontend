@@ -93,7 +93,7 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
     { id: "presence", label: "Présence", render: (row) => {
       const mark = byId.get(row.studentId) ?? row;
       return editable ? <div className="ui-stack">
-        <label className="ui-inline"><input type="checkbox" checked={mark.status === "present"} onChange={(event) =>
+        <label className="ui-inline attendance-present"><input type="checkbox" checked={mark.status === "present"} onChange={(event) =>
           update({ ...mark, status: event.target.checked ? "present" : "pending", minutes: 0 })} /> Présent · {row.name}</label>
         <AttendanceMarkFields mark={mark} name={row.name} duration={minutes} allowPending onChange={update} />
       </div> : <Badge variant={justified(data.proofs, id, row) || row.status === "present" ? "success" : row.status === "absent" ? "danger" : "default"}>
@@ -168,7 +168,7 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
           action === "close" ? "Appel clôturé." : action === "validate" ? "Appel validé." : "Appel annulé.")) setAction(undefined);
       }}>
         {action === "cancel" ? <Input label="Motif de l’annulation" name="reason" required maxLength={200} /> :
-          <p>{action === "close" ? "La saisie sera verrouillée. Toute correction devra être motivée." :
+          <p>{action === "close" ? "La saisie sera verrouillée. " + (canCorrect ? "Toute correction devra être motivée." : "Seule une personne autorisée pourra la corriger.") :
             exam ? "Les présences de cette épreuve seront validées." : "Les présences seront intégrées aux statistiques d’assiduité."}</p>}
         {error && <Alert tone="danger">{error}</Alert>}
         <div className="ui-dialog-actions"><Button variant="outline" onClick={() => setAction(undefined)}>Revenir à la feuille</Button>

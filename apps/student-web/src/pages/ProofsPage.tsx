@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Alert, Breadcrumb, Button, DataTable, EmptyState, PageHeader, Panel, type Column } from "@university/ui";
 import { proofTypes } from "@university/mocks/attendance/attendanceModels";
-import { studentAttendance, type StudentAbsence } from "@university/mocks/portals/studentPortal";
+import { studentAttendance, studentProofs, type StudentAbsence } from "@university/mocks/portals/studentPortal";
 import { studentDate } from "@university/mocks/students/models";
 import { studentNavigation } from "../layouts/studentNavigation";
 import { ProofBadge } from "../ProofBadge";
 import { ProofDialog } from "../ProofDialog";
-import { canJustify, sessionLabel, studentProofs, studentYear } from "../studentRecords";
+import { canJustify, sessionLabel, studentYear } from "../studentRecords";
 import { useStudent } from "../useStudent";
 
 type ProofRow = ReturnType<typeof studentProofs>[number];

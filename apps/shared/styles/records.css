@@ -48,3 +48,5 @@
 .admin-schedule-entry p {
   margin: 0;
 }
+
+.attendance-present { flex-wrap: nowrap; }

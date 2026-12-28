@@ -3,11 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge, Card, EmptyState, ItemList, Metric, PageHeader, Panel } from "@university/ui";
 
-export const courses = [
-  { id: "architecture", title: "Architecture des systèmes", description: "09h00 – 10h30 · Salle B-204", end: <Badge variant="warning">En cours</Badge> },
-  { id: "algo", title: "Algorithmique avancée", description: "11h00 – 12h30 · Labo Info 3", end: <Badge>À venir</Badge> },
-  { id: "bdd", title: "Bases de données relationnelles", description: "14h30 – 16h00 · Amphi A", end: <Badge>À venir</Badge> },
-];
 const announcements = [
   { id: "1", title: "Clôture des inscriptions aux examens", description: "Scolarité" },
   { id: "2", title: "Maintenance Moodle ce week-end", description: "Direction des systèmes d’information" },

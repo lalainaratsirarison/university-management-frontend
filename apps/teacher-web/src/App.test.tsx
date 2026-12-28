@@ -73,6 +73,7 @@ it("fait l’appel d’une séance jusqu’à sa clôture", async () => {
   expect(screen.getByText("Feuille d’appel enregistrée.")).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Annuler l’appel" })).not.toBeInTheDocument();
   click("Clôturer l’appel");
+  expect(screen.getByText("La saisie sera verrouillée. Seule une personne autorisée pourra la corriger.")).toBeInTheDocument();
   confirm();
   expect(screen.getByText("Appel clôturé.")).toBeInTheDocument();
   for (const name of [/Valider l’appel/, /Corriger/, /Annuler l’appel/]) {

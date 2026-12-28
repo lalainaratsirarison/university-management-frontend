@@ -40,6 +40,14 @@ export function studentAttendance(studentId: string, yearId: string): {
   };
 }
 
+/** Tous les justificatifs de l’étudiant, même si l’absence a depuis été corrigée ou l’appel annulé. */
+export function studentProofs(studentId: string): { proof: AbsenceProof; occurrence?: Occurrence }[] {
+  const { proofs, sheets } = mockAttendance.list();
+  return proofs.filter((proof) => proof.studentId === studentId).map((proof) => ({
+    proof, occurrence: sheets.find(({ occurrence }) => occurrence.id === proof.occurrenceId)?.occurrence,
+  }));
+}
+
 /** Dépose un justificatif pour une absence de l’étudiant ; le contrôle de l’absence est fait par les présences. */
 export function submitStudentProof(studentId: string, accountId: string,
   input: Pick<AbsenceProof, "occurrenceId" | "type" | "reason" | "attachment">) {
