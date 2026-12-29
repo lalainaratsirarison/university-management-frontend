@@ -1,6 +1,6 @@
 import { mockAccounts } from "../accounts/mockAccounts";
 import type { PublishedOccurrence } from "../attendance/attendanceModels";
-import { mockAttendance, publishedOccurrences } from "../attendance/mockAttendance";
+import { mockAttendance, occurrenceRoster, publishedOccurrences } from "../attendance/mockAttendance";
 import type { Evaluation } from "../evaluations/evaluationModels";
 import { mockEvaluations } from "../evaluations/mockEvaluations";
 import { mockRoles } from "../roles/mockRoles";
@@ -24,6 +24,18 @@ export function teacherSessions(teacherId: string): PublishedOccurrence[] {
 export function teacherEvaluations(teacherId: string): Evaluation[] {
   const offers = new Set(mockOffers.list().filter(({ team }) => team.some((member) => member.teacherId === teacherId)).map(({ id }) => id));
   return mockEvaluations.list().filter(({ offerId }) => offers.has(offerId));
+}
+
+/** Publics distincts des séances maintenues, avec leur effectif réel. */
+export function teacherClasses(teacherId: string) {
+  const classes = new Map<string, { id: string; label: string; subject: string; students: number }>();
+  for (const session of teacherSessions(teacherId)) {
+    const { targets, subject, status } = session.occurrence;
+    const label = targets.map((target) => target.label).join(", ");
+    const id = label + "|" + subject;
+    if (status !== "cancelled" && !classes.has(id)) classes.set(id, { id, label, subject, students: occurrenceRoster(session).length });
+  }
+  return [...classes.values()];
 }
 
 function accountRoles(accountId: string) {

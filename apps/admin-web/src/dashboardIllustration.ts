@@ -1,2 +1,0 @@
-// Illustration de la rentrée fournie avec le template Stitch.
-export const dashboardIllustration = "https://lh3.googleusercontent.com/aida-public/AB6AXuCheOiPyIHGVHjpX6KXw6NW_-2aEdjHprN8_ncQdr-R1llNq4z1z0PZXR5-20Rnr5-akMm0kR_OF1UD7AgfAm1rOEpjxFUSM_-On88fZPcfmKX-c37h3UqgRv1h1-AuEeHz8W5nMdYalS3dfoq1OsFCBg6EcKKwpxbjpCGF1E5cVXsdWkoHAdNLjYQImoaSg_mTKx7gK1AnOyPUMEG7vQm97CUd5i5bAKv9zVc2S9U";

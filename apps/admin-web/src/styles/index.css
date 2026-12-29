@@ -1,5 +1,6 @@
 @import "../../../../packages/ui/src/styles/index.css";
 @import "../../../shared/styles/records.css";
+@import "../../../shared/styles/home.css";
 @import "./dashboard.css";
 @import "./accounts.css";
 @import "./roles.css";

@@ -1,5 +1,6 @@
 @import "../../../../packages/ui/src/styles/index.css";
 @import "../../../shared/styles/records.css";
+@import "../../../shared/styles/home.css";
 
 /* Garde les mots entiers dans les tableaux, qui défilent alors horizontalement sur téléphone. */
 .teacher-list-cell { min-width: 9rem; }

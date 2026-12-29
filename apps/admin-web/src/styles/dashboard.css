@@ -1,16 +1,11 @@
-.admin-dashboard { display: grid; grid-template-columns: minmax(15rem, .95fr) minmax(0, 2fr); gap: var(--ui-space-lg); }
-.admin-intro > .ui-inline { padding-block: .25rem; }
-.admin-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; min-height: 17rem; }
-.admin-hero h2 { font-size: clamp(1.75rem, 3.25vw, 2.5rem); }
-.admin-hero img { width: 100%; aspect-ratio: 1; max-height: 15rem; object-fit: contain; border-radius: var(--ui-radius); }
-.admin-secondary { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: var(--ui-space-md); }
-.admin-secondary > .ui-card--coral { align-content: space-between; }
+.home-create summary { min-height: 2.625rem; padding-inline: 1.125rem .875rem; border: 1px solid var(--ui-border); border-radius: var(--ui-pill); background: var(--ui-surface); }
+.home-create > div { inset-inline-end: 0; }
+.home-create > div a { padding: .625rem .75rem; border-radius: .5rem; color: var(--ui-text); font-weight: 600; text-decoration: none; }
+.home-create > div a:hover { background: var(--ui-layer); }
 .admin-announcements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-space-md); }
 .admin-announcements .ui-feature { padding: 1.125rem; gap: .75rem; }
 .admin-announcements h3 { font-size: 1.125rem; }
-@media (max-width: 1050px) { .admin-dashboard { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 620px) {
-  .admin-secondary, .admin-announcements { grid-template-columns: minmax(0, 1fr); }
-  .admin-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .admin-hero img { display: none; }
+@media (max-width: 760px) {
+  .home-create > div { inset-inline: 0 auto; }
+  .admin-announcements { grid-template-columns: minmax(0, 1fr); }
 }

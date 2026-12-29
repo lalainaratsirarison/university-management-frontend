@@ -205,32 +205,35 @@ it("redirige la saisie des notes vers les évaluations", async () => {
   expect(screen.queryByRole("link", { name: "Saisie des notes" })).not.toBeInTheDocument();
 });
 
-const metric = (label: string) => within(screen.getByRole("region", { name: "Indicateurs" }))
-  .getByText(label).closest(".ui-metric") as HTMLElement;
-
 it("compose l’accueil à partir des données et le tient à jour", async () => {
   await openPage("/");
-  expect((await screen.findAllByText("Algorithmique et programmation")).length).toBeGreaterThan(0);
-  expect(screen.getByText("Lundi 7 septembre 2026")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { level: 1, name: "Lundi 7 septembre" })).toBeInTheDocument();
+  expect(screen.getByText("1 séance aujourd’hui")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Faire l’appel" })).toHaveAttribute("href", "/presences/seances/SEA-0001");
+  expect(screen.getByText("Rien à terminer.")).toBeInTheDocument();
   expect(document.body).not.toHaveTextContent(/24 copies|18 mars|92,4|Surveillances d’examens|Architecture des systèmes/);
-  expect(metric("Séances aujourd’hui")).toHaveTextContent("1");
-  expect(metric("Appels à clôturer")).toHaveTextContent("0");
-  expect(metric("Évaluations à saisir")).toHaveTextContent("0");
   otherPortalWrites(() => {
     mockAttendance.open("SEA-0001", admin);
     mockEvaluations.transition("EVAL-0001", 1, "entry", "ADM-001");
   });
-  expect(metric("Appels à clôturer")).toHaveTextContent("1");
-  expect(metric("Évaluations à saisir")).toHaveTextContent("1");
-  expect(screen.getByRole("link", { name: "Feuille de notes · Algorithmique · Contrôle continu" })).toHaveAttribute("href", "/evaluations/EVAL-0001/notes");
+  expect(screen.getByRole("link", { name: "Continuer l’appel : Algorithmique et programmation" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Saisir les notes : Algorithmique · Contrôle continu" })).toHaveAttribute("href", "/evaluations/EVAL-0001/notes");
+  expect(screen.getByText(/0 sur 2 saisies/)).toBeInTheDocument();
+});
+
+it("ne propose pas l’appel avant le jour de la séance", async () => {
+  vi.setSystemTime(new Date(2026, 8, 4, 9));
+  await openPage("/");
+  expect(await screen.findByRole("heading", { name: "Pas de cours aujourd’hui" })).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Faire l’appel" })).not.toBeInTheDocument();
 });
 
 it("n’invente pas de prochaine séance quand il n’y en a plus", async () => {
   vi.setSystemTime(new Date(2026, 8, 7, 10, 1));
   await openPage("/");
   expect(await screen.findByRole("heading", { name: "Aucune séance à venir" })).toBeInTheDocument();
-  // La séance du matin reste dans le programme du jour, son appel est encore à faire.
-  expect(screen.getByRole("link", { name: "Ouvrir la feuille d’appel · Algorithmique et programmation" })).toBeInTheDocument();
+  // La séance du matin reste dans la journée, son appel est encore à faire.
+  expect(screen.getByRole("link", { name: "Faire l’appel : Algorithmique et programmation" })).toBeInTheDocument();
 });
 
 it("affiche les enseignements attribués", async () => {

@@ -1,95 +1,72 @@
-import { useState } from "react";
-import { CalendarDays, ClipboardCheck, Clock3, ListChecks, Plus } from "lucide-react";
+import { Check, ClipboardCheck } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Alert, Badge, Button, Dialog, EmptyState, Input, ItemList, Panel, Textarea } from "@university/ui";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
-import { durationMinutes, sheetStatuses } from "@university/mocks/attendance/attendanceModels";
-import { evaluationStatuses } from "@university/mocks/evaluations/evaluationModels";
-import { today } from "@university/mocks/portals/portalWeek";
-import { teacherEvaluations } from "@university/mocks/portals/teacherPortal";
-import { teacherName } from "@university/mocks/teachers/teacherModels";
-import { AcademicDashboard } from "../../../shared/AcademicDashboard";
+import { teacherClasses, teacherEvaluations } from "@university/mocks/portals/teacherPortal";
+import { Badge, Card, PageHeader } from "@university/ui";
+import { DayAgenda, type HomeSession } from "../../../shared/home/DayAgenda";
+import { HomeRows, HomeSection } from "../../../shared/home/HomeSection";
+import { NextSession, upcoming } from "../../../shared/home/NextSession";
+import { capitalized, dayLabel, useNow } from "../../../shared/home/useNow";
 import { isLive, teacherCalls, type TeacherCall } from "../teacherCalls";
 import { useTeacher } from "../useTeacher";
 
-function longDate(day: string) {
-  const text = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeZone: "UTC" }).format(new Date(day + "T00:00:00Z"));
-  return text[0].toUpperCase() + text.slice(1);
-}
+const sheetPath = (id: string) => "/presences/seances/" + id;
+const isDone = ({ status }: TeacherCall) => status === "closed" || status === "validated";
+const callAction = ({ status }: TeacherCall) => status === "planned" ? "Faire l’appel" : "Continuer l’appel";
 
-function duration(minutes: number) {
-  const rest = minutes % 60;
-  return Math.floor(minutes / 60) + " h" + (rest ? " " + String(rest).padStart(2, "0") : "");
-}
-
-function callItem({ occurrence, status, maintained }: TeacherCall, withDate: boolean) {
+function homeSession(call: TeacherCall): HomeSession {
+  const { occurrence, maintained } = call;
   return {
-    id: occurrence.id, title: occurrence.subject,
-    description: [...(withDate ? [academicDate(occurrence.date)] : []), occurrence.start + "–" + occurrence.end, occurrence.roomLabel].join(" · "),
-    end: <div className="ui-stack">
-      {maintained ? <Badge>{sheetStatuses[status]}</Badge> : <Badge variant="danger">Annulée</Badge>}
-      {maintained && <Link to={"/presences/seances/" + occurrence.id} aria-label={"Ouvrir la feuille d’appel · " + occurrence.subject}>Feuille d’appel</Link>}
-    </div>,
+    id: occurrence.id, title: occurrence.subject, date: occurrence.date, start: occurrence.start, end: occurrence.end, cancelled: !maintained,
+    detail: [occurrence.roomLabel, ...occurrence.targets.map(({ label }) => label)].filter(Boolean).join(", "),
+    action: maintained && isDone(call) && <Badge variant="success"><Check size={14} aria-hidden="true" />Appel clôturé</Badge>,
   };
 }
 
 export function DashboardPage() {
   const teacher = useTeacher();
-  const [open, setOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const now = new Date();
-  const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-  const day = today();
+  const { day, clock } = useNow();
   const calls = teacherCalls(teacher.id);
   const daily = calls.filter(({ occurrence }) => occurrence.date === day);
-  const maintained = daily.filter((call) => call.maintained);
-  const next = calls.find(({ occurrence, maintained }) => maintained
-    && (occurrence.date > day || (occurrence.date === day && occurrence.end > time)))?.occurrence;
-  const running = next?.date === day && next.start <= time;
-  const live = calls.filter(isLive);
-  const late = calls.filter(({ occurrence, status }) => status === "planned" && occurrence.date < day);
+  const maintained = daily.filter((call) => call.maintained).length;
+  const next = upcoming(calls.map(homeSession), day, clock);
+  const nextCall = calls.find(({ occurrence }) => occurrence.id === next?.id);
+  // La séance affichée en tête porte déjà son bouton tant que son appel n’est pas commencé.
+  const unfinished = calls.filter((call) => isLive(call)
+    || (call.status === "planned" && (call.occurrence.date < day || (call.occurrence.date === day && call.occurrence.end <= clock))));
   // Un brouillon n’attend des notes qu’une fois l’évaluation passée.
   const evaluations = teacherEvaluations(teacher.id)
     .filter(({ status, date }) => status === "entry" || (status === "draft" && date <= day));
-  return <>
-    <AcademicDashboard title={"Bonjour, " + teacherName(teacher)}
-      description="Retrouvez vos séances du jour, vos appels et vos notes à saisir."
-      action={<Button variant="primary" onClick={() => { setSubmitted(false); setOpen(true); }}><Plus size={18} aria-hidden="true" />Nouvelle annonce</Button>}
-      context={longDate(day)} sessions={daily.map((call) => callItem(call, false))}
-      metrics={[
-        { label: "Séances aujourd’hui", value: String(maintained.length), icon: Clock3, note: maintained.length
-          ? duration(maintained.reduce((sum, { occurrence }) => sum + durationMinutes(occurrence.start, occurrence.end), 0)) + " au total" : undefined },
-        { label: running ? "Séance en cours" : "Prochaine séance", value: next ? academicDate(next.date) : "Aucune",
-          note: next && next.start + " · " + next.roomLabel, icon: CalendarDays },
-        { label: "Appels à clôturer", value: String(live.length), tone: live.length ? "warning" : undefined, icon: ClipboardCheck },
-        { label: "Évaluations à saisir", value: String(evaluations.length), tone: evaluations.length ? "coral" : undefined, icon: ListChecks },
-      ]}
-      feature={next ? <><Badge variant="warning">{running ? "Séance en cours" : "Prochaine séance"}</Badge><h2>{next.subject}</h2>
-        <p>{[longDate(next.date), next.start + "–" + next.end, next.roomLabel, ...next.targets.map(({ label }) => label)].join(" · ")}</p>
-        <Link to={"/presences/seances/" + next.id} className="ui-button ui-button--primary"><ClipboardCheck size={18} aria-hidden="true" />Feuille d’appel</Link></>
-        : <><h2>Aucune séance à venir</h2><p>Le planning publié ne contient pas d’autre séance pour vous.</p>
-          <Link to="/emploi-du-temps" className="ui-button ui-button--primary"><CalendarDays size={18} aria-hidden="true" />Voir l’emploi du temps</Link></>}
-      secondary={<>
-        <Panel title="Appels à terminer" action={<Link to="/presences">Tout voir</Link>}>
-          {live.length + late.length ? <ItemList items={[...live, ...late].map((call) => callItem(call, true))} />
-            : <EmptyState title="Aucun appel en attente" />}
-        </Panel>
-        <Panel title="Notes à saisir" action={<Link to="/evaluations">Tout voir</Link>}>
-          {evaluations.length ? <ItemList items={evaluations.map((item) => ({
-            id: item.id, title: item.title, description: academicDate(item.date) + " · " + item.subject,
-            end: <div className="ui-stack"><Badge>{evaluationStatuses[item.status]}</Badge>
-              <Link to={"/evaluations/" + item.id + "/notes"} aria-label={"Feuille de notes · " + item.title}>Feuille de notes</Link></div>,
-          }))} /> : <EmptyState title="Aucune note à saisir" />}
-        </Panel>
-      </>}
-    />
-    <Dialog open={open} onClose={() => setOpen(false)} title="Nouvelle annonce">
-      <form className="ui-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
-        <Input label="Titre" required /><Textarea label="Annonce" required />
-        {submitted && <Alert>L’annonce est prête. La publication est indisponible dans cet aperçu.</Alert>}
-        <div className="ui-dialog-actions"><Button variant="outline" onClick={() => setOpen(false)}>Fermer</Button>
-          <Button type="submit">Vérifier le brouillon</Button></div>
-      </form>
-    </Dialog>
-  </>;
+  const classes = teacherClasses(teacher.id);
+  const pending = [
+    ...unfinished.map((call) => ({ id: call.occurrence.id, title: callAction(call), to: sheetPath(call.occurrence.id), action: "Ouvrir", name: call.occurrence.subject,
+      detail: [call.occurrence.subject, academicDate(call.occurrence.date), call.occurrence.start].join(", ") })),
+    ...evaluations.map((item) => ({ id: item.id, title: "Saisir les notes", to: "/evaluations/" + item.id + "/notes", name: item.title,
+      action: item.status === "draft" ? "Ouvrir" : "Continuer",
+      detail: item.title + ", " + item.rows.filter(({ status }) => status !== "pending").length + " sur " + item.rows.length + " saisies" })),
+  ];
+  return <div className="home">
+    <PageHeader title={capitalized(dayLabel(day))}
+      description={maintained ? maintained + (maintained > 1 ? " séances" : " séance") + " aujourd’hui" : undefined} />
+    <NextSession session={next} day={day} clock={clock} action={nextCall && !isDone(nextCall) &&
+      <Link to={sheetPath(nextCall.occurrence.id)} className="ui-button ui-button--primary"><ClipboardCheck size={18} aria-hidden="true" />{callAction(nextCall)}</Link>} />
+    <div className="home-columns">
+      <div>
+        {daily.length > 0 && <HomeSection title="Ma journée" action={<Link to={"/emploi-du-temps?semaine=" + day}>Voir la semaine</Link>}>
+          <Card><DayAgenda clock={clock} sessions={daily.map(homeSession)} /></Card>
+        </HomeSection>}
+        <HomeSection title="À terminer">
+          {pending.length ? <HomeRows rows={pending.map(({ id, title, detail, to, action, name }) => ({ id, title, detail,
+            end: <Link to={to} className="ui-button ui-button--outline ui-button--sm" aria-label={title + " : " + name}>{action}</Link> }))} />
+            : <p className="ui-muted">Rien à terminer.</p>}
+        </HomeSection>
+      </div>
+      <div>
+        {classes.length > 0 && <HomeSection title="Mes classes" action={<Link to="/cours">Enseignements</Link>}>
+          <HomeRows rows={classes.map(({ id, label, subject, students }) => ({ id, title: label, detail: subject,
+            end: <span>{students} {students > 1 ? "étudiants" : "étudiant"}</span> }))} />
+        </HomeSection>}
+      </div>
+    </div>
+  </div>;
 }

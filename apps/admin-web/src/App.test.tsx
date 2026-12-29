@@ -64,8 +64,9 @@ describe("parcours administration sur mocks", () => {
   it("crée le compte, détecte les doublons, enregistre les modifications et attribue un rôle qui persiste", async () => {
     const app = renderApp("/");
     await signIn();
-    await screen.findByRole("heading", { name: "Gestion académique et campus" });
-    fireEvent.click(await screen.findByRole("link", { name: "Gérer les utilisateurs" }));
+    const navigation = within(await screen.findByRole("navigation", { name: "Navigation principale" }));
+    fireEvent.click(navigation.getByRole("button", { name: "Comptes et accès" }));
+    fireEvent.click(navigation.getByRole("link", { name: "Utilisateurs" }));
     fireEvent.click(await screen.findByRole("link", { name: "Nouvel utilisateur" }));
     const creation = within(await screen.findByRole("dialog", { name: "Nouvel utilisateur" }));
     fillForm(creation, {

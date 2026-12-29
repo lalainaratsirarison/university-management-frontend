@@ -83,7 +83,13 @@ function group(id: string, label: string, icon: LucideIcon, items: readonly (Nav
   return allowed.length ? [{ id, label, icon, items: allowed }] : [];
 }
 
-export function buildAdminNavigation(rights: AdminNavigationRights) {
+function withCount<T extends NavigationEntry>(entry: T, counts: ReadonlyMap<string, number>): T {
+  if (!("items" in entry)) return { ...entry, count: counts.get(entry.to) };
+  const items = entry.items.map((item) => withCount(item, counts));
+  return { ...entry, items, count: items.reduce((sum, { count = 0 }) => sum + count, 0) || undefined };
+}
+
+export function buildAdminNavigation(rights: AdminNavigationRights, counts: ReadonlyMap<string, number> = new Map()) {
   const admin = adminNavigation;
   const schedule = { ...pages.schedule, icon: CalendarDays };
   const attendance = { ...pages.attendance, icon: ClipboardCheck };
@@ -121,5 +127,8 @@ export function buildAdminNavigation(rights: AdminNavigationRights) {
     rights.canReadSchedule && { ...schedule, label: "Agenda" },
     rights.canReadDocuments && { ...pages.documents, label: "Documents", icon: FileText },
   ];
-  return { entries, footer, mobile: shortcuts.filter((item) => item !== false).slice(0, 4) };
+  return {
+    entries: entries.map((entry) => withCount(entry, counts)), footer,
+    mobile: shortcuts.filter((item) => item !== false).slice(0, 4).map((item) => withCount(item, counts)),
+  };
 }

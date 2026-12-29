@@ -328,9 +328,9 @@ it("présente sur l’accueil la séance du jour et l’assiduité réelle", asy
   setDate("2026-09-07T06:00:00");
   renderApp("/");
   await signIn();
-  expect(await screen.findByText("Vous avez 1 séance prévue aujourd’hui.")).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: course })).toBeInTheDocument();
-  expect(screen.getByText("Aucun appel validé pour le moment")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: course })).toBeInTheDocument();
+  expect(screen.getByText("Rien en attente.")).toBeInTheDocument();
+  expect(screen.queryByText("Assiduité", { selector: "strong" })).not.toBeInTheDocument();
   expect(screen.queryByText("96 %")).not.toBeInTheDocument();
   expect(screen.queryByText("Prochain examen")).not.toBeInTheDocument();
   expect(screen.queryByText(/18 mars/)).not.toBeInTheDocument();
@@ -338,15 +338,15 @@ it("présente sur l’accueil la séance du jour et l’assiduité réelle", asy
   mockAttendance.transition("SEA-0001", "validate", admin);
   storageChanged(attendanceKey);
   expect(screen.getByText("0 %")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Justifier : " + course })).toHaveAttribute("href", proofsPath + "?absence=SEA-0001");
   publishSessions(([entry]) => [{ ...entry, status: "cancelled", reason: "Grève" }]);
   storageChanged("inedit.admin.demo.schedule.v1");
-  expect(screen.getByText("Vous n’avez aucune séance prévue aujourd’hui.")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Aucune séance à venir" })).toBeInTheDocument();
   expect(screen.getByText("Annulée")).toBeInTheDocument();
 });
 
 it.each([
-  ["/", "Bonjour, Mialy Rajaona"], ["/cours", "Mes cours"], ["/emploi-du-temps", "Emploi du temps"], ["/assiduite", "Assiduité"],
+  ["/", "Bonjour Mialy"], ["/cours", "Mes cours"], ["/emploi-du-temps", "Emploi du temps"], ["/assiduite", "Assiduité"],
   [proofsPath, "Justificatifs d’absence"], ["/notes", "Notes et résultats"], ["/examens", "Examens"], ["/demarches", "Mes démarches"], ["/profil", undefined],
 ])("ne montre rien d’un autre étudiant (%s)", async (path, title) => {
   closeCall();

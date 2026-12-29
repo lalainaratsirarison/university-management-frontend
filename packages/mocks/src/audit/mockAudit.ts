@@ -32,6 +32,8 @@ export const mockAudit = {
     const stored = list();
     const entry: AuditEvent = { ...event, id: "JNL-" + crypto.randomUUID(), at: new Date().toISOString() };
     localStorage.setItem(auditStorageKey, JSON.stringify([entry, ...stored]));
+    // Chaque opération est journalisée : les compteurs de la page se mettent à jour après elle.
+    window.dispatchEvent(new Event("inedit:change"));
   },
 
   reset() {

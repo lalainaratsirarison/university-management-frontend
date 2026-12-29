@@ -1,11 +1,15 @@
+import type { ReactNode } from "react";
 import { Navigate, Outlet, useLocation, useOutletContext } from "react-router-dom";
 import { Alert, Button, Card, EmptyState, PortalLayout, Skeleton } from "@university/ui";
 import { accountName, type Account } from "@university/mocks/accounts/models";
 import { useAccounts } from "@university/mocks/accounts/useAccounts";
 import { permissionsFor, roleLabel, type PortalRole } from "@university/mocks/roles/models";
 import { useRoles } from "@university/mocks/roles/useRoles";
+import { adminTasks } from "@university/mocks/portals/adminHome";
 import { searchAdmin } from "@university/mocks/portals/search";
 import { demoProfiles } from "@university/mocks/session/mockSession";
+import { useNow } from "../../../shared/home/useNow";
+import { adminTaskRights } from "../features/home/adminTaskRights";
 import { useAdminSession } from "../features/session/AdminSessionProvider";
 import { buildAdminNavigation } from "./adminNavigation";
 
@@ -218,15 +222,25 @@ function ProtectedPortal({ id, onSignOut }: { id: string; onSignOut: () => void 
     canGenerateDocuments: canReadDocuments && permissions.has("document.generate"),
     canPublishDocuments: canReadDocuments && permissions.has("document.publish"),
   };
-  const { entries, footer, mobile } = buildAdminNavigation(context);
+  return <AdminChrome context={context}><Outlet context={context} /></AdminChrome>;
+}
+
+// Séparé des pages : un compteur qui change ne relance pas l’écran en cours de saisie.
+function AdminChrome({ context, children }: { context: AdminContext; children: ReactNode }) {
+  const { profile, roles, onSignOut } = context;
+  const { now } = useNow();
+  useLocation();
+  const counts = new Map<string, number>();
+  try {
+    for (const { section, count } of adminTasks(adminTaskRights(context), now)) counts.set(section, (counts.get(section) ?? 0) + count);
+  } catch { /* Données illisibles : l’accueil le signale, le menu reste utilisable. */ }
+  const { entries, footer, mobile } = buildAdminNavigation(context, counts);
   return <PortalLayout space="Administration" name={accountName(profile)}
     detail={profile.roles.map((role) => roleLabel(role, roles)).join(", ")}
     navigation={entries} footer={footer} mobile={mobile} searchHint="un étudiant, une facture, une rubrique" onSearch={(query) => searchAdmin(query, {
-      students: canReadStudents, teachers: canReadTeachers, finance: canReadFinance,
-      documents: { read: canReadDocuments, confidential: context.canReadConfidentialDocuments },
-    })} onSignOut={onSignOut}>
-    <Outlet context={context} />
-  </PortalLayout>;
+      students: context.canReadStudents, teachers: context.canReadTeachers, finance: context.canReadFinance,
+      documents: { read: context.canReadDocuments, confidential: context.canReadConfidentialDocuments },
+    })} onSignOut={onSignOut}>{children}</PortalLayout>;
 }
 
 export function AdminLayout() {
