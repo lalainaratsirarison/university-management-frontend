@@ -59,7 +59,7 @@
 }
 .admin-operations-counts > div {
   border-radius: var(--ui-radius);
-  background: rgb(255 255 255 / 9%);
+  background: var(--ui-layer);
   padding: .75rem;
 }
 .admin-operations-counts dt { font-size: .875rem; }
@@ -122,16 +122,6 @@
   display: grid; gap: .4rem; margin-block: .85rem .125rem; margin-inline-start: 1.55rem; font-size: .875rem;
 }
 .admin-workflow-transitions li { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
-.admin-workflow-editor {
-  --ui-text: var(--campus-paper);
-  --ui-muted: #e0dbd5;
-  --ui-border: #8b8b8f;
-  --ui-focus: var(--campus-gold);
-  --ui-control: #313133;
-}
-.admin-workflow-editor .ui-control { background: var(--ui-control); color: var(--ui-text); color-scheme: dark; }
-.admin-workflow-editor .ui-button--outline { border-color: var(--ui-border); color: var(--ui-text); }
-.admin-workflow-editor .ui-button--outline:hover { background: #363638; }
 .admin-workflow-roles { display: grid; min-width: 0; gap: .4rem; padding: .65rem; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); }
 .admin-workflow-roles legend { padding-inline: .25rem; }
 .admin-workflow-roles > label { display: flex; align-items: center; min-height: 1.75rem; gap: .45rem; }

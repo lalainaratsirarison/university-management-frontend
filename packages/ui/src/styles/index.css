@@ -145,6 +145,7 @@ textarea.ui-control { min-height: 6rem; resize: vertical; }
 .ui-list-preview dt { flex: none; color: var(--ui-muted); }
 .ui-list-preview dd { min-width: 0; margin: 0 0 0 auto; font-weight: 500; text-align: end; overflow-wrap: anywhere; }
 .ui-list-card td code { white-space: nowrap; }
+.ui-list-card td .ui-progress { position: relative; }
 .ui-list-card td .ui-progress label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ui-list-card td .ui-progress progress { height: .375rem; }
 .ui-list-card td .ui-inline { flex-wrap: nowrap; }
