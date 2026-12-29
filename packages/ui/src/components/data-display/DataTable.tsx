@@ -1,4 +1,4 @@
-import { useId, useState, type Key, type ReactNode } from "react";
+import { useId, useState, type Key, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "../actions/Button";
 import { EmptyState } from "../feedback/EmptyState";
@@ -9,12 +9,24 @@ export interface Column<T> {
   render: (row: T) => ReactNode;
   compare?: (a: T, b: T) => number;
 }
-export function DataTable<T>({ caption, columns, rows, rowKey, pageSize = 10 }: {
+
+/** Les flèches passent d’une ligne à l’autre en gardant le focus sur le lien principal. */
+function moveFocus(event: KeyboardEvent<HTMLTableRowElement>) {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  if ((event.target as Element).matches("input, select, textarea")) return;
+  const next = event.key === "ArrowDown" ? event.currentTarget.nextElementSibling : event.currentTarget.previousElementSibling;
+  event.preventDefault();
+  next?.querySelector<HTMLElement>("a, button")?.focus();
+}
+
+export function DataTable<T>({ caption, columns, rows, rowKey, pageSize = 25, selected, onSelect }: {
   caption: string;
   columns: readonly Column<T>[];
   rows: readonly T[];
   rowKey: (row: T) => Key;
   pageSize?: number;
+  selected?: Key;
+  onSelect?: (row: T) => void;
 }) {
   const captionId = useId();
   const [sort, setSort] = useState<{ id: string; descending: boolean }>();
@@ -27,7 +39,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, pageSize = 10 }: 
   if (!rows.length) return <EmptyState title="Aucun résultat" description="Modifiez vos critères de recherche." />;
   return <>
     <div className="ui-table-scroll" tabIndex={0} role="region" aria-labelledby={captionId}>
-      <table className="ui-table">
+      <table className="ui-table" data-selectable={onSelect ? "" : undefined}>
         <caption id={captionId} className="ui-visually-hidden">{caption}</caption>
         <thead><tr>{columns.map(({ id, label, compare: sortable }) => {
           const active = sort?.id === id;
@@ -40,7 +52,10 @@ export function DataTable<T>({ caption, columns, rows, rowKey, pageSize = 10 }: 
           </th>;
         })}</tr></thead>
         <tbody>{sorted.slice(visiblePage * size, (visiblePage + 1) * size).map((row) => (
-          <tr key={rowKey(row)}>{columns.map((column) => <td key={column.id}>{column.render(row)}</td>)}</tr>
+          <tr key={rowKey(row)} {...(onSelect && {
+            "aria-current": rowKey(row) === selected || undefined,
+            onClick: () => onSelect(row), onFocus: () => onSelect(row), onKeyDown: moveFocus,
+          })}>{columns.map((column) => <td key={column.id}>{column.render(row)}</td>)}</tr>
         ))}</tbody>
       </table>
     </div>

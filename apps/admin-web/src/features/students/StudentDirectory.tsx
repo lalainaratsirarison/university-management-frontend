@@ -1,8 +1,8 @@
-import { BadgeCheck, ClipboardList, Eye, GraduationCap, Plus } from "lucide-react";
+import { useState } from "react";
+import { Plus } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Avatar, Button, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
+import { DataTable, EmptyState, FilterBar, ListLayout, ListPreview, ListViews, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { ConfigurationMetric } from "../administration/ConfigurationMetric";
 import { normalizeSearch } from "@university/mocks/roles/models";
 import { activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
 import { facultyForProgram, mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
@@ -27,12 +27,13 @@ export function StudentDirectory({ students }: { students: readonly Student[] })
   const search = normalizeSearch(query);
   const roster = students.flatMap((student) => student.enrollments.filter((enrollment) => enrollment.year === year)
     .map((enrollment) => ({ student, enrollment })));
-  const validated = roster.filter(({ enrollment }) => enrollment.status === "active" || enrollment.status === "completed").length;
-  const pending = roster.filter(({ enrollment }) => enrollment.status === "pending").length;
-  const matches = roster.filter(({ student, enrollment }) =>
+  // Les vues comptent ce qu’elles afficheraient avec les autres filtres.
+  const filtered = roster.filter(({ student, enrollment }) =>
     (!faculty || faculties.get(enrollment.faculty)?.id === faculty) && (!status || student.status === status)
-    && (!enrollmentStatus || enrollment.status === enrollmentStatus)
     && normalizeSearch([student.name, student.id, student.email, enrollment.program, enrollment.group].join(" ")).includes(search));
+  const matches = filtered.filter(({ enrollment }) => !enrollmentStatus || enrollment.status === enrollmentStatus);
+  const [selected, setSelected] = useState<string>();
+  const shown = matches.find(({ student }) => student.id === selected) ?? matches[0];
   const listSearch = params.toString();
 
   function filter(key: string, value: string) {
@@ -48,64 +49,52 @@ export function StudentDirectory({ students }: { students: readonly Student[] })
 
   const columns: Column<StudentRow>[] = [
     { id: "name", label: "Étudiant", compare: (a, b) => a.student.name.localeCompare(b.student.name, "fr"),
-      render: ({ student }) => <div className="admin-account-person"><Avatar name={student.name} />
-        <div><Link to={details(student)}><strong>{student.name}</strong></Link><small className="ui-muted">{student.email}</small></div>
-      </div> },
-    { id: "number", label: "Matricule", compare: (a, b) => a.student.id.localeCompare(b.student.id),
-      render: ({ student }) => <code>{student.id}</code> },
-    { id: "program", label: "Faculté et formation", compare: (a, b) => a.enrollment.program.localeCompare(b.enrollment.program, "fr"),
-      render: ({ enrollment }) => <div className="ui-item-copy"><strong>{faculties.get(enrollment.faculty)?.label ?? enrollment.program}</strong>
-        <small className="ui-muted">{enrollment.program}</small></div> },
+      render: ({ student }) => <Link to={details(student)}>{student.name}</Link> },
+    { id: "number", label: "Matricule", compare: (a, b) => a.student.id.localeCompare(b.student.id), render: ({ student }) => student.id },
+    { id: "program", label: "Formation", compare: (a, b) => a.enrollment.program.localeCompare(b.enrollment.program, "fr"),
+      render: ({ enrollment }) => enrollment.program },
     { id: "level", label: "Niveau", render: ({ enrollment }) => enrolledLevel(enrollment) },
     { id: "status", label: "Dossier", render: ({ student }) => <StudentStatusBadge status={student.status} /> },
     { id: "enrollment", label: "Inscription", render: ({ enrollment }) => <EnrollmentStatusBadge status={enrollment.status} /> },
-    { id: "action", label: "Fiche", render: ({ student }) => <Link className="ui-button ui-button--ghost ui-button--sm"
-      to={details(student)} aria-label={"Voir la fiche de " + student.name}><Eye size={16} aria-hidden="true" /> Voir la fiche</Link> },
   ];
 
-  return <div className="ui-dashboard">
-    <PageHeader title="Étudiants et inscriptions" description="Retrouvez un dossier étudiant et consultez ses inscriptions."
-      action={canManageEnrollments && <div className="ui-inline">
-        <Link to="/etudiants/import" className="ui-button ui-button--outline">Importer un CSV</Link>
-        <Link to={"/etudiants/nouveau" + (listSearch ? "?" + listSearch : "")} className="ui-button ui-button--primary">
-          <Plus size={17} aria-hidden="true" /> Nouvel étudiant
-        </Link>
-      </div>} />
-    <section className="ui-metrics admin-configuration-metrics" aria-label={"Indicateurs étudiants " + year}>
-      <ConfigurationMetric label="Inscriptions validées" value={String(validated)} detail={year} icon={GraduationCap} tone="ink" />
-      <ConfigurationMetric label="Dossiers en attente" value={String(pending)} detail="Inscriptions en attente de validation" icon={ClipboardList} tone="coral" />
-      <ConfigurationMetric label="Taux de validation" value={roster.length ? Math.round(validated / roster.length * 100) + " %" : "—"} icon={BadgeCheck} />
-    </section>
-    <Card className="ui-panel admin-student-filters">
-      <div className="ui-inline" role="group" aria-label="Filtrer par faculté">
-        <Button variant={faculty ? "outline" : "primary"} aria-pressed={!faculty} size="sm" onClick={() => filter("faculte", "")}>Toutes les facultés</Button>
-        {structure.faculties.map((entry) => <Button key={entry.id} variant={faculty === entry.id ? "primary" : "outline"} size="sm"
-          aria-pressed={faculty === entry.id} onClick={() => filter("faculte", entry.id)}>{entry.label}</Button>)}
-      </div>
-      <div className="admin-student-filter-grid">
-        <SearchInput label="Rechercher un étudiant" placeholder="Nom, matricule ou formation…" value={query}
-          onChange={(event) => filter("q", event.target.value)} />
-        <Select label="Année académique" value={year} onChange={(event) => filter("annee", event.target.value === defaultYear ? "" : event.target.value)}>
-          {years.map((entry) => <option key={entry}>{entry}</option>)}
-        </Select>
-        <Select label="Statut du dossier" value={status} onChange={(event) => filter("statut", event.target.value)}>
-          <option value="">Tous les dossiers</option>
-          {Object.entries(studentStatuses).map(([id, entry]) => <option key={id} value={id}>{entry.label}</option>)}
-        </Select>
-        <Select label="Statut d’inscription" value={enrollmentStatus} onChange={(event) => filter("inscription", event.target.value)}>
-          <option value="">Toutes les inscriptions</option>
-          {Object.entries(enrollmentStatuses).map(([id, entry]) => <option key={id} value={id}>{entry.label}</option>)}
-        </Select>
-      </div>
-    </Card>
-    <Card className="ui-panel admin-student-table">
-      <div className="ui-panel-header">
-        <h2>Liste des étudiants</h2><span role="status" className="ui-muted">{matches.length} sur {roster.length} dossiers</span>
-      </div>
+  return <div className="ui-list-page">
+    <PageHeader title="Étudiants et inscriptions" action={canManageEnrollments && <div className="ui-inline">
+      <Link to="/etudiants/import" className="ui-button ui-button--outline">Importer un CSV</Link>
+      <Link to={"/etudiants/nouveau" + (listSearch ? "?" + listSearch : "")} className="ui-button ui-button--primary">
+        <Plus size={17} aria-hidden="true" /> Nouvel étudiant
+      </Link>
+    </div>} />
+    <ListViews label="Statut d’inscription" value={enrollmentStatus} onChange={(value) => filter("inscription", value)}
+      views={[{ id: "", label: "Toutes", count: filtered.length }, ...Object.entries(enrollmentStatuses).map(([id, { label }]) =>
+        ({ id, label, count: filtered.filter(({ enrollment }) => enrollment.status === id).length }))]} />
+    <FilterBar result={matches.length + (matches.length > 1 ? " dossiers" : " dossier")} onReset={listSearch ? () => setParams({}, { replace: true }) : undefined}
+      search={<SearchInput label="Rechercher un étudiant" placeholder="Nom, matricule ou formation…" value={query}
+        onChange={(event) => filter("q", event.target.value)} />}>
+      <Select label="Faculté" value={faculty} onChange={(event) => filter("faculte", event.target.value)}>
+        <option value="">Toutes les facultés</option>
+        {structure.faculties.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
+      </Select>
+      <Select label="Statut du dossier" value={status} onChange={(event) => filter("statut", event.target.value)}>
+        <option value="">Tous les dossiers</option>
+        {Object.entries(studentStatuses).map(([id, entry]) => <option key={id} value={id}>{entry.label}</option>)}
+      </Select>
+      <Select label="Année académique" value={year} onChange={(event) => filter("annee", event.target.value === defaultYear ? "" : event.target.value)}>
+        {years.map((entry) => <option key={entry}>{entry}</option>)}
+      </Select>
+    </FilterBar>
+    <ListLayout preview={shown && <ListPreview label="Aperçu du dossier" name={shown.student.name} detail={shown.student.id}
+      facts={[
+        ["Formation", shown.enrollment.program], ["Faculté", faculties.get(shown.enrollment.faculty)?.label ?? "Non renseignée"],
+        ["Niveau", enrolledLevel(shown.enrollment)], ["Groupe", shown.enrollment.group ?? "Non affecté"],
+        ["Dossier", <StudentStatusBadge status={shown.student.status} />], ["Inscription", <EnrollmentStatusBadge status={shown.enrollment.status} />],
+        ["E-mail", shown.student.email], ["Téléphone", shown.student.phone ?? "Non renseigné"],
+      ]}
+      action={<Link to={details(shown.student)} className="ui-button ui-button--outline">Ouvrir le dossier</Link>} />}>
       {matches.length
-        ? <DataTable key={listSearch} caption="Liste des étudiants" columns={columns} rows={matches} rowKey={({ student }) => student.id} pageSize={8} />
-        : <EmptyState title="Aucun étudiant trouvé" description="Ajustez la recherche, l’année ou les filtres."
-          action={<Button variant="outline" onClick={() => setParams({}, { replace: true })}>Réinitialiser les filtres</Button>} />}
-    </Card>
+        ? <DataTable key={listSearch} caption="Liste des étudiants" columns={columns} rows={matches} rowKey={({ student }) => student.id}
+          selected={shown.student.id} onSelect={({ student }) => setSelected(student.id)} />
+        : <EmptyState title="Aucun étudiant trouvé" description="Ajustez la recherche, l’année ou les filtres." />}
+    </ListLayout>
   </div>;
 }

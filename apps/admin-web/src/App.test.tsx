@@ -458,13 +458,12 @@ describe("liste et fiche étudiant sur mocks", () => {
     fireEvent.click(nav.getByRole("button", { name: "Étudiants" }));
     fireEvent.click(nav.getByRole("link", { name: "Dossiers étudiants" }));
     await screen.findByRole("table", { name: "Liste des étudiants" });
-    fireEvent.click(screen.getByRole("button", { name: "Page suivante" }));
     expect(await screen.findByRole("row", { name: /Nora Martin/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Droit" }));
-    fillForm(within(screen.getByRole("main")), { "Statut d’inscription": "active" });
+    fireEvent.change(screen.getByLabelText("Faculté"), { target: { value: within(screen.getByLabelText("Faculté")).getByRole<HTMLOptionElement>("option", { name: "Droit" }).value } });
+    fireEvent.click(screen.getByRole("button", { name: /^Active / }));
     fireEvent.change(screen.getByRole("searchbox", { name: "Rechercher un étudiant" }), { target: { value: "lea" } });
     expect(screen.queryByRole("row", { name: /Antoine Lefèvre/ })).not.toBeInTheDocument();
-    fireEvent.click(await screen.findByRole("link", { name: "Voir la fiche de Léa Moreau" }));
+    fireEvent.click(await screen.findByRole("link", { name: "Léa Moreau" }));
     expect(await screen.findByRole("heading", { name: "Léa Moreau" })).toBeInTheDocument();
     const overview = screen.getByRole("tab", { name: "Vue d’ensemble" });
     fireEvent.keyDown(overview, { key: "ArrowRight" });
@@ -479,8 +478,8 @@ describe("liste et fiche étudiant sur mocks", () => {
     const breadcrumbs = within(screen.getByRole("navigation", { name: "Fil d’Ariane" }));
     fireEvent.click(breadcrumbs.getByRole("link", { name: "Étudiants" }));
     expect(await screen.findByRole("searchbox", { name: "Rechercher un étudiant" })).toHaveValue("lea");
-    expect(screen.getByRole("button", { name: "Droit" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByLabelText("Statut d’inscription")).toHaveValue("active");
+    expect(screen.getByLabelText("Faculté")).toHaveDisplayValue("Droit");
+    expect(screen.getByRole("button", { name: /^Active / })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("permet à la Direction de consulter un dossier en attente depuis son adresse", async () => {
