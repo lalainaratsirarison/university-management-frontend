@@ -1,5 +1,6 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Select } from "@university/ui";
+import { SectionLinks } from "../../layouts/SectionLinks";
 import { activeAcademicYear, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 
 export function useScheduleYear() {
@@ -24,12 +25,6 @@ export function ScheduleYearSelect({ year, years, setYear }: ReturnType<typeof u
 
 export function ScheduleLinks({ yearId }: { yearId: string }) {
   const query = "?annee=" + encodeURIComponent(yearId);
-  return <nav className="ui-inline" aria-label="Rubriques de l’emploi du temps">
-    <Link className="ui-button ui-button--outline ui-button--sm" to={"/emploi-du-temps" + query}>Agenda</Link>
-    <Link className="ui-button ui-button--outline ui-button--sm" to={"/emploi-du-temps/conflits" + query}>Conflits</Link>
-    <Link className="ui-button ui-button--outline ui-button--sm" to={"/emploi-du-temps/versions" + query}>Versions et publication</Link>
-    <Link className="ui-button ui-button--outline ui-button--sm" to="/salles">Salles</Link>
-    <Link className="ui-button ui-button--outline ui-button--sm" to="/creneaux">Créneaux</Link>
-    <Link className="ui-button ui-button--outline ui-button--sm" to="/disponibilites">Disponibilités</Link>
-  </nav>;
+  return <SectionLinks label="Rubriques de l’emploi du temps" links={[["/emploi-du-temps" + query, "Agenda"], ["/emploi-du-temps/conflits" + query, "Conflits"],
+    ["/emploi-du-temps/versions" + query, "Versions et publication"], ["/salles", "Salles"], ["/creneaux", "Créneaux"], ["/disponibilites", "Disponibilités"]]} />;
 }

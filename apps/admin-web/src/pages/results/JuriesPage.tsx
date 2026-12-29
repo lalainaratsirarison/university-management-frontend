@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, type Column } from "@university/ui";
+import { Badge, DataTable, EmptyState, ListLayout, PageHeader, type Column } from "@university/ui";
 import { mockResults } from "@university/mocks/results/mockResults";
 import { ResultsNavigation } from "../../features/results/ResultsNavigation";
 import { juryStatuses, type Jury } from "@university/mocks/results/resultModels";
@@ -14,13 +14,12 @@ export function JuriesPage() {
     { id: "date", label: "Calcul", render: ({ calculatedAt }) => studentDate.format(new Date(calculatedAt)) },
     { id: "status", label: "Statut", render: ({ status }) => <Badge variant={status === "published" ? "success" : "default"}>{juryStatuses[status]}</Badge> },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Pédagogie" }, { label: "Jurys" }]} />
-    <PageHeader title="Délibérations et jurys" description="Suivez la validation des décisions, leur publication et les versions des procès-verbaux." />
+  return <div className="ui-list-page">
+    <PageHeader title="Délibérations et jurys" />
     <ResultsNavigation />
-    <Panel title="Délibérations">
+    <ListLayout>
       {rows.length ? <DataTable rows={rows} columns={columns} rowKey={({ id }) => id} caption="Délibérations" /> :
         <EmptyState title="Aucune délibération préparée" action={<Link to="/resultats">Voir les promotions</Link>} />}
-    </Panel>
+    </ListLayout>
   </div>;
 }

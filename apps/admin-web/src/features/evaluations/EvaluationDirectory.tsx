@@ -1,9 +1,8 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { BookOpenCheck, ClipboardList, Lock } from "lucide-react";
-import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
+import { Badge, countViews, DataTable, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
-import { ConfigurationMetric } from "../administration/ConfigurationMetric";
 import { normalizeSearch } from "@university/mocks/roles/models";
+import { SectionLinks } from "../../layouts/SectionLinks";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { evaluationStatuses, isReleased, type Evaluation } from "@university/mocks/evaluations/evaluationModels";
 import { mockEvaluations } from "@university/mocks/evaluations/mockEvaluations";
@@ -17,8 +16,9 @@ export function EvaluationDirectory({ mode }: { mode: "evaluations" | "grades" |
   const year = params.get("annee") ?? "";
   const offer = params.get("enseignement") ?? "";
   const query = params.get("q") ?? "";
-  const visible = pool.filter((item) => (!status || item.status === status) && (!year || item.yearId === year)
+  const filtered = pool.filter((item) => (!year || item.yearId === year)
     && (!offer || item.offerId === offer) && normalizeSearch([item.title, item.subject, item.typeLabel, item.program, item.id].join(" ")).includes(normalizeSearch(query)));
+  const visible = filtered.filter((entry) => !status || entry.status === status);
   const columns: Column<Evaluation>[] = [
     { id: "title", label: "Évaluation", render: (item) => <div className="ui-item-copy">
       <Link className="admin-curriculum-link" to={"/evaluations/" + item.id + (mode === "evaluations" ? "" : "/notes")}>{item.title}</Link>
@@ -39,39 +39,25 @@ export function EvaluationDirectory({ mode }: { mode: "evaluations" | "grades" |
   }
   const titles = { evaluations: "Évaluations", grades: "Saisie et validation des notes", results: "Résultats publiés" };
   const title = titles[mode];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Pédagogie" }, { label: title }]} />
+  return <div className="ui-list-page">
     <PageHeader title={title}
-      description={mode === "evaluations" ? "Préparez les évaluations et leurs barèmes à partir des enseignements." :
-        mode === "grades" ? "Retrouvez les feuilles de notes et leur état de validation." : "Consultez les notes rendues publiques et les évaluations verrouillées."}
       action={mode === "evaluations" && canEditEvaluations && <Link className="ui-button ui-button--primary"
         to={"/evaluations/nouvelle" + (offer ? "?enseignement=" + encodeURIComponent(offer) : "")}>Nouvelle évaluation</Link>} />
-    <nav className="ui-inline" aria-label="Rubriques des évaluations">
-      <Link className="ui-button ui-button--outline ui-button--sm" to="/evaluations">Évaluations</Link>
-      <Link className="ui-button ui-button--outline ui-button--sm" to="/notes">Feuilles de notes</Link>
-      <Link className="ui-button ui-button--outline ui-button--sm" to="/notes/publiees">Notes publiées</Link>
-      <Link className="ui-button ui-button--outline ui-button--sm" to="/resultats">Résultats semestriels</Link>
-    </nav>
-    <section className="ui-metrics admin-configuration-metrics" aria-label="État des évaluations">
-      <ConfigurationMetric label="Évaluations affichées" value={String(visible.length)} icon={ClipboardList} tone="ink" />
-      <ConfigurationMetric label="À vérifier" value={String(visible.filter(({ status }) => status === "review").length)} icon={BookOpenCheck} />
-      <ConfigurationMetric label="Verrouillées" value={String(visible.filter(({ status }) => status === "locked").length)} icon={Lock} />
-    </section>
-    <Panel title="Liste des évaluations">
-      <div className="admin-settings-fields">
-        <SearchInput label="Rechercher une évaluation" value={query} onChange={(event) => filter("q", event.target.value)} />
-        <Select label="Année universitaire" value={year} onChange={(event) => filter("annee", event.target.value)}>
-          <option value="">Toutes les années</option>
-          {[...new Set(evaluations.map(({ yearId }) => yearId))].map((id) => <option key={id}>{id}</option>)}
-        </Select>
-        <Select label="Statut" value={status} onChange={(event) => filter("statut", event.target.value)}>
-          <option value="">Tous les statuts</option>
-          {Object.entries(evaluationStatuses).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-        </Select>
-      </div>
-      {offer && <button type="button" className="ui-button ui-button--ghost" onClick={() => filter("enseignement", "")}>Afficher tous les enseignements</button>}
+    <SectionLinks label="Rubriques des évaluations" links={[["/evaluations", "Évaluations"], ["/notes", "Feuilles de notes"],
+      ["/notes/publiees", "Notes publiées"], ["/resultats", "Résultats semestriels"]]} />
+    <ListViews label="Statut de l’évaluation" value={status} onChange={(value) => filter("statut", value)}
+      views={countViews(filtered, evaluationStatuses, (entry) => entry.status, "Toutes")} />
+    <FilterBar result={visible.length + (visible.length > 1 ? " évaluations" : " évaluation")}
+      onReset={[...params].length ? () => setParams({}, { replace: true }) : undefined}
+      search={<SearchInput label="Rechercher une évaluation" value={query} onChange={(event) => filter("q", event.target.value)} />}>
+      <Select label="Année universitaire" value={year} onChange={(event) => filter("annee", event.target.value)}>
+        <option value="">Toutes les années</option>
+        {[...new Set(evaluations.map(({ yearId }) => yearId))].map((id) => <option key={id}>{id}</option>)}
+      </Select>
+    </FilterBar>
+    <ListLayout>
       {visible.length ? <DataTable key={params.toString()} caption={title} columns={columns} rows={visible} rowKey={({ id }) => id} />
         : <EmptyState title="Aucune évaluation pour cette sélection" />}
-    </Panel>
+    </ListLayout>
   </div>;
 }

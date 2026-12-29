@@ -11,3 +11,10 @@ export function ListViews({ label, value, onChange, views }: {
     </button>)}
   </div>;
 }
+
+/** Une vue par statut, précédée de « Tous », avec le nombre de lignes de chacune. */
+export function countViews<T>(rows: readonly T[], labels: Readonly<Record<string, string | { label: string }>>, statusOf: (row: T) => string, all = "Tous") {
+  return [{ id: "", label: all, count: rows.length }, ...Object.entries(labels).map(([id, entry]) => ({
+    id, label: typeof entry === "string" ? entry : entry.label, count: rows.filter((row) => statusOf(row) === id).length,
+  }))];
+}

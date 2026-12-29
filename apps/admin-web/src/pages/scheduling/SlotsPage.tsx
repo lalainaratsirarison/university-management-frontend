@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Badge, Breadcrumb, Button, DataTable, EmptyState, Input, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Alert, Badge, Breadcrumb, Button, DataTable, EmptyState, FilterBar, Input, ListLayout, PageHeader, Select, type Column } from "@university/ui";
 import { field, StructureEditor } from "../../features/academic-structure/StructureEditor";
 import { mockSchedule } from "@university/mocks/scheduling/mockSchedule";
 import { weekdays, type Slot } from "@university/mocks/scheduling/scheduleModels";
@@ -22,19 +22,21 @@ export function SlotsPage() {
   ];
   if (canEditSchedule) columns.push({ id: "edit", label: "Action", render: (entry) => <Button size="sm" variant="ghost"
     aria-label={"Modifier " + entry.label} onClick={() => setEditor(entry)}>Modifier</Button> });
-  return <div className="ui-dashboard">
+  return <div className="ui-list-page">
     <Breadcrumb items={[{ label: "Emploi du temps", to: "/emploi-du-temps" }, { label: "Créneaux" }]} />
-    <PageHeader title="Créneaux horaires" description="Configurez les plages horaires réutilisables lors de la construction du planning."
+    <PageHeader title="Créneaux horaires"
       action={canEditSchedule && <Button onClick={() => setEditor("new")}>Nouveau créneau</Button>} />
     {saved && <Alert tone="success">Créneau enregistré.</Alert>}
-    <Panel title="Créneaux hebdomadaires">
+    <FilterBar result={visible.length + (visible.length > 1 ? " créneaux" : " créneau")} onReset={day ? () => setDay("") : undefined}>
       <Select label="Jour" value={day} onChange={(event) => setDay(event.target.value)}>
         <option value="">Tous les jours</option>
         {weekdays.map((label, value) => <option key={label} value={value}>{label}</option>)}
       </Select>
+    </FilterBar>
+    <ListLayout>
       {visible.length ? <DataTable key={day} caption="Créneaux horaires" columns={columns} rows={visible} rowKey={({ id }) => id} />
         : <EmptyState title="Aucun créneau trouvé" />}
-    </Panel>
+    </ListLayout>
     {editor && <StructureEditor title={slot ? "Modifier le créneau" : "Nouveau créneau"} unit={slot} onClose={() => setEditor(undefined)}
       onSave={(form) => {
         setData(mockSchedule.saveSlot({ id: field(form, "code"), label: field(form, "label"), weekday: Number(field(form, "weekday")),

@@ -7,7 +7,7 @@ export { BarChart } from "./components/data-display/BarChart";
 export { type Column, DataTable } from "./components/data-display/DataTable";
 export { FilterBar } from "./components/data-display/FilterBar";
 export { ListLayout, ListPreview } from "./components/data-display/ListLayout";
-export { ListViews } from "./components/data-display/ListViews";
+export { countViews, ListViews } from "./components/data-display/ListViews";
 export { ItemList } from "./components/data-display/ItemList";
 export { Metric } from "./components/data-display/Metric";
 export { Alert } from "./components/feedback/Alert";

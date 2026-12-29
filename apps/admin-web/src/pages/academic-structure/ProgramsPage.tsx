@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Plus } from "lucide-react";
-import { Alert, Breadcrumb, Button, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
+import { Alert, Button, DataTable, EmptyState, FilterBar, ListLayout, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { facultyForProgram, mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { ProgramEditor } from "../../features/academic-structure/ProgramEditor";
 import { UnitStatus } from "../../features/academic-structure/StructureDisplay";
@@ -27,22 +27,22 @@ export function ProgramsPage() {
     { id: "levels", label: "Niveaux", render: ({ levels }) => levels.length },
     { id: "status", label: "Statut", render: (program) => <UnitStatus archived={program.archived} /> },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité" }, { label: "Formations" }]} />
-    <PageHeader title="Formations" description="Consultez le catalogue des formations et configurez leurs niveaux."
+  return <div className="ui-list-page">
+    <PageHeader title="Formations"
       action={canEditAcademicStructure && <Button onClick={() => setEditor(true)}><Plus size={18} /> Nouvelle formation</Button>} />
     {message && <Alert tone="success">{message}</Alert>}
-    <Card className="ui-panel">
-      <div className="admin-settings-fields">
-        <SearchInput label="Rechercher une formation" value={search} onChange={(event) => setSearch(event.target.value)} />
-        <Select label="Faculté" value={faculty} onChange={(event) => setParams(event.target.value ? { faculte: event.target.value } : {}, { replace: true })}>
-          <option value="">Toutes les facultés</option>
-          {structure.faculties.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
-        </Select>
-      </div>
+    <FilterBar result={rows.length + (rows.length > 1 ? " formations" : " formation")}
+      onReset={search || faculty ? () => { setSearch(""); setParams({}, { replace: true }); } : undefined}
+      search={<SearchInput label="Rechercher une formation" value={search} onChange={(event) => setSearch(event.target.value)} />}>
+      <Select label="Faculté" value={faculty} onChange={(event) => setParams(event.target.value ? { faculte: event.target.value } : {}, { replace: true })}>
+        <option value="">Toutes les facultés</option>
+        {structure.faculties.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
+      </Select>
+    </FilterBar>
+    <ListLayout>
       {rows.length ? <DataTable key={faculty + search} caption="Catalogue des formations" rows={rows} columns={columns} rowKey={({ id }) => id} />
         : <EmptyState title="Aucune formation trouvée" />}
-    </Card>
+    </ListLayout>
     {editor && <ProgramEditor structure={structure} actorId={profile.id} onClose={() => setEditor(false)}
       onSave={(next) => { setStructure(next); setEditor(false); setMessage("Formation enregistrée."); }} />}
   </div>;

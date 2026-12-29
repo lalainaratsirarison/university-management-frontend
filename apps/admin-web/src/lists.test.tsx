@@ -23,6 +23,10 @@ it.each([
   ["/utilisateurs", "Statut du compte"], ["/sessions", "Statut de la session"], ["/audit", "Statut de l’événement"],
   ["/referentiels", "Choisir un référentiel"], ["/numerotation", "Réinitialisation"], ["/feature-flags", "Environnement"],
   ["/retention", "Statut de la règle"],
+  ["/roles", "Statut du rôle"], ["/enseignants", "Statut de l’enseignant"], ["/evaluations", "Statut de l’évaluation"], ["/notes", "Statut de l’évaluation"],
+  ["/notes/publiees", "Statut de l’évaluation"], ["/examens", "Statut de l’épreuve"], ["/examens/sessions", "Statut de la session"],
+  ["/presences", "Statut de l’appel"], ["/presences/justificatifs", "Statut du justificatif"], ["/bulletins", "Statut du bulletin"],
+  ["/classes", "Statut de la classe"], ["/programmes", "Statut du programme"], ["/enseignements", "Statut de l’enseignement"],
 ])("accorde les vues et le tableau (%s)", async (path, label) => {
   await open(path);
   const views = within(await screen.findByRole("group", { name: label })).getAllByRole("button");
@@ -32,7 +36,7 @@ it.each([
     fireEvent.click(view);
     expect(view).toHaveAttribute("aria-pressed", "true");
     const count = Number(view.querySelector("span")!.textContent);
-    expect(rows()).toBe(Math.min(count, 25));
+    expect(rows()).toBe(count);
   }
   cleanup();
 });
@@ -44,4 +48,19 @@ it("montre l’aperçu du compte choisi", async () => {
   const preview = within(screen.getByRole("complementary", { name: "Aperçu du compte" }));
   expect(preview.getByRole("heading", { name: "Marc Laurent" })).toBeInTheDocument();
   expect(preview.getByRole("link", { name: "Ouvrir le compte" })).toHaveAttribute("href", "/utilisateurs/ADM-008");
+});
+
+it("montre l’aperçu de l’enseignant choisi", async () => {
+  await open("/enseignants");
+  const link = await screen.findByRole("link", { name: "Marc Laurent" });
+  act(() => link.focus());
+  const preview = within(screen.getByRole("complementary", { name: "Aperçu de l’enseignant" }));
+  expect(preview.getByRole("link", { name: "Ouvrir la fiche" })).toHaveAttribute("href", expect.stringMatching(/^\/enseignants\/ENS-/));
+});
+
+it("signale la rubrique ouverte", async () => {
+  await open("/presences/justificatifs");
+  const nav = within(await screen.findByRole("navigation", { name: "Rubriques des présences" }));
+  expect(nav.getByRole("link", { name: "Justificatifs" })).toHaveAttribute("aria-current", "page");
+  expect(nav.getByRole("link", { name: "Séances" })).not.toHaveAttribute("aria-current");
 });

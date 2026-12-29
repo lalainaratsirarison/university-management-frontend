@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { GraduationCap, Plus, Users } from "lucide-react";
-import { Breadcrumb, Card, DataTable, EmptyState, PageHeader, SearchInput, Select, type Column } from "@university/ui";
+import { Plus } from "lucide-react";
+import { countViews, DataTable, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { activeAcademicYear, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { assignmentOccupancy } from "@university/mocks/academic-structure/assignmentCapacity";
 import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { CapacityMeter, ClassStatus } from "../../features/academic-structure/StructureDisplay";
 import { cohortStatuses, type Cohort } from "@university/mocks/academic-structure/structureModels";
-import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
 import { normalizeSearch } from "@university/mocks/roles/models";
 import { mockStudents } from "@university/mocks/students/mockStudents";
 import { useAdmin } from "../../layouts/AdminLayout";
@@ -24,9 +23,9 @@ export function ClassesPage() {
   const status = params.get("statut") ?? "";
   const levels = structure.programs.filter(({ id }) => !program || id === program).flatMap((entry) => entry.levels);
   const numbers = [...new Set(levels.map(({ number }) => number))].sort((a, b) => a - b);
-  const rows = structure.cohorts.filter((entry) => (!year || entry.year === year) && (!program || entry.programId === program)
-    && (!level || entry.level === Number(level)) && (!status || entry.status === status)
-    && normalizeSearch(entry.label + " " + entry.code).includes(normalizeSearch(search)));
+  const filtered = structure.cohorts.filter((entry) => (!year || entry.year === year) && (!program || entry.programId === program)
+    && (!level || entry.level === Number(level)) && normalizeSearch(entry.label + " " + entry.code).includes(normalizeSearch(search)));
+  const rows = filtered.filter((entry) => !status || entry.status === status);
 
   function filter(key: string, value: string) {
     const next = new URLSearchParams(params);
@@ -44,36 +43,30 @@ export function ClassesPage() {
     { id: "capacity", label: "Effectif et capacité", render: (row) => <CapacityMeter label={"Occupation · " + row.label} occupied={assignmentOccupancy(students, row)} capacity={row.capacity} /> },
     { id: "status", label: "Statut", render: (row) => <ClassStatus cohort={row} /> },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité" }, { label: "Classes" }]} />
-    <PageHeader title="Classes" description="Suivez les effectifs et préparez les affectations par formation, niveau et année."
+  return <div className="ui-list-page">
+    <PageHeader title="Classes"
       action={canEditAcademicStructure && <Link className="ui-button ui-button--primary" to="nouvelle"><Plus size={18} /> Nouvelle classe</Link>} />
-    <section className="admin-structure-grid" aria-label="Effectifs des classes filtrées">
-      <ConfigurationMetric label="Classes affichées" value={String(rows.length)} icon={GraduationCap} tone="ink" />
-      <ConfigurationMetric label="Étudiants affectés" value={String(rows.reduce((sum, row) => sum + assignmentOccupancy(students, row), 0))} icon={Users} />
-    </section>
-    <Card className="ui-panel">
-      <div className="admin-settings-fields">
-        <SearchInput label="Rechercher une classe" value={search} onChange={(event) => setSearch(event.target.value)} />
-        <Select label="Année universitaire" value={year} onChange={(event) => filter("annee", event.target.value)}>
-          <option value="">Toutes les années</option>
-          {mockAcademicYears.list().map(({ id }) => <option key={id}>{id}</option>)}
-        </Select>
-        <Select label="Formation" value={program} onChange={(event) => filter("formation", event.target.value)}>
-          <option value="">Toutes les formations</option>
-          {structure.programs.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-        </Select>
-        <Select label="Niveau" value={level} onChange={(event) => filter("niveau", event.target.value)}>
-          <option value="">Tous les niveaux</option>
-          {numbers.map((number) => <option key={number} value={number}>{program ? levels.find((entry) => entry.number === number)?.label : "Niveau " + number}</option>)}
-        </Select>
-        <Select label="Statut" value={status} onChange={(event) => filter("statut", event.target.value)}>
-          <option value="">Tous les statuts</option>
-          {Object.entries(cohortStatuses).map(([id, label]) => <option value={id} key={id}>{label}</option>)}
-        </Select>
-      </div>
+    <ListViews label="Statut de la classe" value={status} onChange={(value) => filter("statut", value)}
+      views={countViews(filtered, cohortStatuses, (entry) => entry.status, "Toutes")} />
+    <FilterBar result={rows.length + (rows.length > 1 ? " classes" : " classe") + ", " + rows.reduce((sum, row) => sum + assignmentOccupancy(students, row), 0) + " étudiants affectés"}
+      onReset={search || [...params].length ? () => { setSearch(""); setParams({}, { replace: true }); } : undefined}
+      search={<SearchInput label="Rechercher une classe" value={search} onChange={(event) => setSearch(event.target.value)} />}>
+      <Select label="Année universitaire" value={year} onChange={(event) => filter("annee", event.target.value)}>
+        <option value="">Toutes les années</option>
+        {mockAcademicYears.list().map(({ id }) => <option key={id}>{id}</option>)}
+      </Select>
+      <Select label="Formation" value={program} onChange={(event) => filter("formation", event.target.value)}>
+        <option value="">Toutes les formations</option>
+        {structure.programs.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+      </Select>
+      <Select label="Niveau" value={level} onChange={(event) => filter("niveau", event.target.value)}>
+        <option value="">Tous les niveaux</option>
+        {numbers.map((number) => <option key={number} value={number}>{program ? levels.find((entry) => entry.number === number)?.label : "Niveau " + number}</option>)}
+      </Select>
+    </FilterBar>
+    <ListLayout>
       {rows.length ? <DataTable key={params.toString() + search} caption="Liste des classes" rows={rows} columns={columns} rowKey={({ id }) => id} />
         : <EmptyState title="Aucune classe trouvée" />}
-    </Card>
+    </ListLayout>
   </div>;
 }

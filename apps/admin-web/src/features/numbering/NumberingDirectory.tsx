@@ -58,8 +58,7 @@ export function NumberingDirectory({ state }: { state: ReturnType<typeof mockNum
   }
 
   const columns: Column<NumberSequence>[] = [
-    { id: "name", label: "Séquence", render: (entry) => <strong>{entry.label}</strong> },
-    { id: "prefix", label: "Préfixe", render: (entry) => <Badge>{entry.prefix}</Badge> },
+    { id: "name", label: "Séquence", render: (entry) => <div className="ui-item-copy"><strong>{entry.label}</strong><small className="ui-muted">Préfixe {entry.prefix}</small></div> },
     { id: "mask", label: "Format", render: (entry) => <code>{entry.mask}</code> },
     { id: "counter", label: "Compteur", render: (entry) => currentCounter(entry, now) },
     { id: "reset", label: "Réinitialisation", render: (entry) => <Badge variant={entry.resetPolicy === "yearly" ? "warning" : entry.resetPolicy === "monthly" ? "coral" : "default"}>{resetPolicies[entry.resetPolicy]}</Badge> },

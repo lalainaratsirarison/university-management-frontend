@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, FilterBar, ListLayout, PageHeader, Select, type Column } from "@university/ui";
 import { academicDate, mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { mockTeachers } from "@university/mocks/teachers/mockTeachers";
@@ -40,19 +40,21 @@ export function TeacherAssignmentsPage() {
   if (canAssignTeachers) columns.push({ id: "action", label: "Action", render: (entry) => !closed(entry) && <Button variant="outline" size="sm"
     aria-label={"Clôturer " + entry.subjectLabel} onClick={() => { setError(""); setSelected(entry); }}>Clôturer</Button> });
   const base = "/enseignants/" + teacher.id;
-  return <div className="ui-dashboard">
+  return <div className="ui-list-page">
     <Breadcrumb items={[{ label: "Enseignants", to: "/enseignants" }, { label: teacherName(teacher), to: base }, { label: "Affectations" }]} />
     <PageHeader title="Affectations pédagogiques" description={teacherName(teacher)}
       action={canAssignTeachers && teacher.status === "active" && <Link className="ui-button ui-button--primary" to="nouvelle">Nouvelle affectation</Link>} />
     {message && <Alert tone="success">{message}</Alert>}
-    <Panel title="Affectations et historique">
+    <FilterBar result={assignments.length + (assignments.length > 1 ? " affectations" : " affectation")} onReset={filter ? () => setParams({}, { replace: true }) : undefined}>
       <Select label="Année universitaire" value={filter} onChange={(event) => setParams(event.target.value ? { annee: event.target.value } : {}, { replace: true })}>
         <option value="">Toutes les années</option>
         {years.map(({ id }) => <option key={id}>{id}</option>)}
       </Select>
+    </FilterBar>
+    <ListLayout>
       {assignments.length ? <DataTable key={filter} caption="Affectations de l’enseignant" rows={assignments} columns={columns} rowKey={({ id }) => id} />
         : <EmptyState title="Aucune affectation pour cette sélection" />}
-    </Panel>
+    </ListLayout>
     {selected && <Dialog title="Clôturer cette affectation ?" open onClose={() => setSelected(undefined)}>
       <p>{selected.subjectLabel} · {selected.cohortLabel} · {selected.yearId}. Cette affectation restera dans l’historique.</p>
       {error && <Alert tone="danger">{error}</Alert>}

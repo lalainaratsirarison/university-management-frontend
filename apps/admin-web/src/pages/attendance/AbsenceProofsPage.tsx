@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, FileInput, PageHeader, Panel, Select, Textarea, type Column } from "@university/ui";
+import { Alert, Badge, Breadcrumb, Button, countViews, DataTable, Dialog, EmptyState, FileInput, ListLayout, ListViews, PageHeader, Select, Textarea, type Column } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { AttendanceLinks } from "../../features/attendance/AttendanceNavigation";
@@ -45,20 +45,17 @@ export function AbsenceProofsPage() {
   ];
   const resetCreate = () => { setFile(undefined); setCreating(false); setError(""); };
 
-  return <div className="ui-dashboard">
+  return <div className="ui-list-page">
     <Breadcrumb items={[{ label: "Présences", to: "/presences" }, { label: "Justificatifs" }]} />
-    <PageHeader title="Justificatifs d’absence" description="Enregistrez les justificatifs et rendez une décision motivée."
+    <PageHeader title="Justificatifs d’absence"
       action={canEditAttendance && <Button onClick={() => { setError(""); setCreating(true); }}>Nouveau justificatif</Button>} />
     <AttendanceLinks />
     {message && <Alert tone="success">{message}</Alert>}
-    <Panel title="Justificatifs enregistrés">
-      <Select label="Statut du justificatif" value={status} onChange={(event) => setStatus(event.target.value)}>
-        <option value="">Tous les statuts</option>
-        {Object.entries(proofStatuses).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </Select>
+    <ListViews label="Statut du justificatif" value={status} onChange={setStatus} views={countViews(data.proofs, proofStatuses, (entry) => entry.status)} />
+    <ListLayout>
       {rows.length ? <DataTable key={status} caption="Justificatifs d’absence" rows={rows} columns={columns} rowKey={({ id }) => id} />
         : <EmptyState title="Aucun justificatif pour cette sélection" />}
-    </Panel>
+    </ListLayout>
     {creating && <Dialog title="Nouveau justificatif" open onClose={() => { if (!saving) resetCreate(); }}>
       <form className="ui-form" onSubmit={async (event) => {
         event.preventDefault();

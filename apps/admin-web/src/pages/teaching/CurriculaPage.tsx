@@ -1,5 +1,5 @@
 import { useSearchParams, Link } from "react-router-dom";
-import { Badge, Breadcrumb, DataTable, EmptyState, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Badge, countViews, DataTable, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, Select, type Column } from "@university/ui";
 import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { curriculumStatuses, curriculumTotals, type Curriculum } from "@university/mocks/teaching/curriculumModels";
@@ -12,8 +12,9 @@ export function CurriculaPage() {
   const programId = params.get("formation") ?? "";
   const year = params.get("annee") ?? "";
   const status = params.get("statut") ?? "";
-  const rows = mockCurricula.list().curricula.filter((entry) => (!programId || programId === entry.programId)
-    && (!year || year === entry.yearId) && (!status || status === entry.status));
+  const filtered = mockCurricula.list().curricula.filter((entry) => (!programId || programId === entry.programId)
+    && (!year || year === entry.yearId));
+  const rows = filtered.filter((entry) => !status || entry.status === status);
   const filter = (key: string, value: string) => {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
@@ -31,27 +32,25 @@ export function CurriculaPage() {
       {curriculumStatuses[status]}
     </Badge> },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Pédagogie" }, { label: "Programmes pédagogiques" }]} />
-    <PageHeader title="Programmes pédagogiques" description="Retrouvez les versions des programmes par formation et année d’application."
+  return <div className="ui-list-page">
+    <PageHeader title="Programmes pédagogiques"
       action={canEditCurricula && <Link className="ui-button ui-button--primary" to={"nouveau" + (programId ? "?formation=" + programId : "")}>Nouveau programme</Link>} />
-    <Panel title="Versions des programmes">
-      <div className="admin-settings-fields">
-        <Select label="Formation" value={programId} onChange={(event) => filter("formation", event.target.value)}>
-          <option value="">Toutes les formations</option>
-          {mockAcademicStructure.list().programs.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-        </Select>
-        <Select label="Année d’application" value={year} onChange={(event) => filter("annee", event.target.value)}>
-          <option value="">Toutes les années</option>
-          {mockAcademicYears.list().map(({ id }) => <option key={id}>{id}</option>)}
-        </Select>
-        <Select label="Statut" value={status} onChange={(event) => filter("statut", event.target.value)}>
-          <option value="">Tous les statuts</option>
-          {Object.entries(curriculumStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </Select>
-      </div>
+    <ListViews label="Statut du programme" value={status} onChange={(value) => filter("statut", value)}
+      views={countViews(filtered, curriculumStatuses, (entry) => entry.status, "Tous")} />
+    <FilterBar result={rows.length + (rows.length > 1 ? " versions" : " version")}
+      onReset={[...params].length ? () => setParams({}, { replace: true }) : undefined}>
+      <Select label="Formation" value={programId} onChange={(event) => filter("formation", event.target.value)}>
+        <option value="">Toutes les formations</option>
+        {mockAcademicStructure.list().programs.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+      </Select>
+      <Select label="Année d’application" value={year} onChange={(event) => filter("annee", event.target.value)}>
+        <option value="">Toutes les années</option>
+        {mockAcademicYears.list().map(({ id }) => <option key={id}>{id}</option>)}
+      </Select>
+    </FilterBar>
+    <ListLayout>
       {rows.length ? <DataTable key={params.toString()} caption="Programmes pédagogiques" rows={rows} columns={columns} rowKey={({ id }) => id} />
         : <EmptyState title="Aucune version pour cette sélection" />}
-    </Panel>
+    </ListLayout>
   </div>;
 }
