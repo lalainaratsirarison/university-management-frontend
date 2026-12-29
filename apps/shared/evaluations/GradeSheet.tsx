@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, Input, PageHeader, Panel, SearchInput, type Column } from "@university/ui";
+import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, FilterBar, Input, PageHeader, Panel, SearchInput, type Column } from "@university/ui";
 import type { Account } from "@university/mocks/accounts/models";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { EntryBar } from "../EntryBar";
 import { EvaluationHistory } from "./EvaluationHistory";
 import { EvaluationWorkflow, type GradeAccess, type GradeOperations } from "./EvaluationWorkflow";
 import { GradeFields } from "./GradeFields";
@@ -78,21 +79,21 @@ export function GradeSheet({ id, access, accounts, operations = mockEvaluations,
       <Button variant="outline" onClick={() => { setItem(latest()); setDraft({}); setStale(false); setError(""); setMessage(""); }}>Recharger la feuille</Button></div>}
     {message && <Alert tone="success">{message}</Alert>}
     {error && <Alert tone="danger">{error}</Alert>}
-    <Panel title="Résultats individuels" action={<Badge>{complete} / {item.rows.length} renseigné(s)</Badge>}>
-      <div className="admin-settings-fields">
-        <SearchInput label="Rechercher un étudiant" value={query} onChange={(event) => setQuery(event.target.value)} />
-        {editable && <div className="ui-inline">
-          <Button variant="outline" disabled={dirty} onClick={() => setImporting(true)}>Importer un CSV</Button>
-          {dirty && <Button variant="ghost" onClick={() => { setDraft({}); setError(""); }}>Annuler les modifications</Button>}
-          <Button disabled={!dirty} onClick={() => {
-            try { refresh(operations.saveGrades(id, item.revision, Object.values(draft), actorId), "Notes enregistrées."); }
-            catch (failure) { setError((failure as Error).message); }
-          }}>Enregistrer les notes</Button>
-        </div>}
-      </div>
+    <Panel className="entry-sheet" title="Résultats individuels" action={!editable && <Badge>{complete} sur {item.rows.length} renseignés</Badge>}>
+      <FilterBar result={visible.length + (visible.length > 1 ? " étudiants" : " étudiant")} search={<SearchInput
+        label="Rechercher un étudiant" value={query} onChange={(event) => setQuery(event.target.value)} />}>
+        {editable && <Button variant="outline" disabled={dirty} onClick={() => setImporting(true)}>Importer un CSV</Button>}
+      </FilterBar>
       {dirty && <p className="ui-muted">Enregistrez les modifications avant de vérifier ou d’importer des notes.</p>}
       {visible.length ? <DataTable key={query} caption="Feuille de notes" rows={visible} columns={columns} rowKey={({ studentId }) => studentId} />
         : <EmptyState title="Aucun étudiant trouvé" />}
+      {editable && <EntryBar done={complete} total={item.rows.length} dirty={dirty}>
+        {dirty && <Button variant="ghost" onClick={() => { setDraft({}); setError(""); }}>Annuler les modifications</Button>}
+        <Button disabled={!dirty} onClick={() => {
+          try { refresh(operations.saveGrades(id, item.revision, Object.values(draft), actorId), "Notes enregistrées."); }
+          catch (failure) { setError((failure as Error).message); }
+        }}>Enregistrer les notes</Button>
+      </EntryBar>}
       <EvaluationWorkflow item={item} access={access} operations={operations} unsaved={dirty} onChange={refresh} />
     </Panel>
     <EvaluationHistory item={item} accounts={accounts} />

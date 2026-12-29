@@ -4,11 +4,6 @@
   gap: 1rem;
 }
 
-.admin-academic-summary .ui-metric {
-  padding: 0;
-  background: transparent;
-}
-
 .admin-academic-summary h2 {
   margin: 0;
 }
@@ -34,3 +29,6 @@
 .admin-calendar-entries .ui-item-copy {
   flex: 1 1 12rem;
 }
+
+.admin-year-current { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+.admin-year-current strong { font: 600 1.375rem/1.25 var(--ui-font-heading); }

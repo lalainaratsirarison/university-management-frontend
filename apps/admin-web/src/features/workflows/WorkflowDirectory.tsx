@@ -91,7 +91,7 @@ export function WorkflowDirectory({ workflows }: { workflows: readonly Workflow[
           <a className="admin-workflow-editor-link" href="#workflow-step-editor" ref={focusEditor}>Accéder à la configuration de l’étape</a>
         </Card>
         <div className="admin-workflow-summary">
-          <Card tone="coral" className="ui-panel">
+          <Card className="ui-panel">
             <div className="ui-panel-header"><h2>Rôles et transitions</h2><ShieldCheck size={20} aria-hidden="true" /></div>
             <p>Les rôles affichés sur chaque étape définissent les accès dans le circuit simulé.</p>
           </Card>

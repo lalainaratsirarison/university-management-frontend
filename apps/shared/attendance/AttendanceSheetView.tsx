@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Alert, Badge, Breadcrumb, Button, DataTable, Dialog, EmptyState, Input, PageHeader, Panel, type Column } from "@university/ui";
 import type { Account } from "@university/mocks/accounts/models";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
+import { EntryBar } from "../EntryBar";
 import { AttendanceMarkFields } from "./AttendanceMarkFields";
 import { durationMinutes, formatMark, justified, sheetStatuses, type AttendanceActor, type AttendanceMark, type AttendanceRow, type PublishedOccurrence } from "@university/mocks/attendance/attendanceModels";
 import { mockAttendance, occurrenceRoster, publishedOccurrences } from "@university/mocks/attendance/mockAttendance";
@@ -99,9 +100,9 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
     </div> },
     { id: "presence", label: "Présence", render: (row) => {
       const mark = byId.get(row.studentId) ?? row;
-      return editable ? <div className="ui-stack">
-        <label className="ui-inline attendance-present"><input type="checkbox" checked={mark.status === "present"} onChange={(event) =>
-          update({ ...mark, status: event.target.checked ? "present" : "pending", minutes: 0 })} /> Présent · {row.name}</label>
+      return editable ? <div className="entry-fields">
+        <label className="attendance-present"><input type="checkbox" checked={mark.status === "present"} onChange={(event) =>
+          update({ ...mark, status: event.target.checked ? "present" : "pending", minutes: 0 })} /> Présent<span className="ui-visually-hidden"> · {row.name}</span></label>
         <AttendanceMarkFields mark={mark} name={row.name} duration={minutes} allowPending onChange={update} />
       </div> : <Badge variant={justified(data.proofs, id, row) || row.status === "present" ? "success" : row.status === "absent" ? "danger" : "default"}>
         {justified(data.proofs, id, row) ? "Absence justifiée" : formatMark(row)}
@@ -125,7 +126,7 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
         {exam && <Button variant="outline" onClick={() => window.print()}>Imprimer la liste</Button>}
         {status === "planned" && maintained && canRecord &&
           <Button disabled={!rows.length} onClick={() => run(() => exam ? exam.open(actor) : operations.open(id, actor), "Appel ouvert.")}>Ouvrir l’appel</Button>}
-        {live && maintained && canRecord && <Button disabled={Boolean(draft)} onClick={() => openAction("close")}>Clôturer l’appel</Button>}
+        {live && maintained && canRecord && <Button variant={editable && (draft || recorded < rows.length) ? "outline" : "primary"} disabled={Boolean(draft)} onClick={() => openAction("close")}>Clôturer l’appel</Button>}
         {status === "closed" && maintained && canValidate && <Button onClick={() => openAction("validate")}>Valider l’appel</Button>}
         {!exam && sheet && status !== "validated" && status !== "cancelled" && canCancel &&
           <Button variant="outline" onClick={() => openAction("cancel")}>Annuler l’appel</Button>}
@@ -138,14 +139,14 @@ export function AttendanceSheetView({ id, access, accounts, exam, operations = m
       <Button variant="outline" onClick={reload}>Recharger la feuille</Button></div>}
     {message && <Alert tone="success">{message}</Alert>}
     {error && !action && !correction && <Alert tone="danger">{error}</Alert>}
-    <Panel title="Étudiants attendus" action={<Badge>{recorded} / {rows.length} saisi(s)</Badge>}>
-      {editable && <div className="ui-inline">
-        <Button variant="outline" onClick={() => setDraft(marks.map((mark) => mark.status === "pending"
-          ? { ...mark, status: "present", minutes: 0 } : mark))}>Marquer présents les non renseignés</Button>
-        <Button disabled={!draft} onClick={() => run(() => operations.saveMarks(id, marks, actor, sheet?.revision ?? 0), "Feuille d’appel enregistrée.")}>Enregistrer les présences</Button>
-      </div>}
+    <Panel className="entry-sheet" title="Étudiants attendus" action={editable ? <Button size="sm" variant="outline"
+      onClick={() => setDraft(marks.map((mark) => mark.status === "pending" ? { ...mark, status: "present", minutes: 0 } : mark))}>
+      Marquer présents les non renseignés</Button> : <Badge>{recorded} sur {rows.length} renseignés</Badge>}>
       {rows.length ? <DataTable caption="Étudiants de la feuille d’appel" rows={rows} columns={columns} rowKey={({ studentId }) => studentId} />
         : <EmptyState title="Aucun étudiant affecté" description="Vérifiez les inscriptions de la classe, de la vague ou du groupe." />}
+      {editable && rows.length > 0 && <EntryBar done={recorded} total={rows.length} dirty={Boolean(draft)}>
+        <Button disabled={!draft} onClick={() => run(() => operations.saveMarks(id, marks, actor, sheet?.revision ?? 0), "Feuille d’appel enregistrée.")}>Enregistrer les présences</Button>
+      </EntryBar>}
     </Panel>
     {exam && <section className="admin-result-document admin-result-print-only">
       <Panel title={"Liste d’émargement · " + occurrence.subject}>

@@ -98,7 +98,7 @@ export function EnrollmentWizard({ students, initialStudentId }: { students: rea
         </li>)}
       </ol>
     </Card>
-    {student && <Card tone="ink" className="admin-enrollment-student">
+    {student && <Card className="admin-enrollment-student">
       <Avatar name={student.name} />
       <div className="ui-item-copy"><strong>{student.name}</strong><small>{student.id}</small></div>
       <div className="ui-inline">
@@ -184,7 +184,7 @@ export function EnrollmentWizard({ students, initialStudentId }: { students: rea
         </form>
       </Card>
       <div className="ui-dashboard">
-        {step >= 3 && <Card tone="coral" className="ui-panel admin-enrollment-capacity">
+        {step >= 3 && <Card className="ui-panel admin-enrollment-capacity">
           <div className="ui-panel-header"><h2>Capacité restante</h2><Users size={20} aria-hidden="true" /></div>
           {group ? <>
             <strong role="status">{seats} / {group.capacity} places libres</strong>

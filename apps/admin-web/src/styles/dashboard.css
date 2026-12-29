@@ -2,10 +2,6 @@
 .home-create > div { inset-inline-end: 0; }
 .home-create > div a { padding: .625rem .75rem; border-radius: .5rem; color: var(--ui-text); font-weight: 600; text-decoration: none; }
 .home-create > div a:hover { background: var(--ui-layer); }
-.admin-announcements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-space-md); }
-.admin-announcements .ui-feature { padding: 1.125rem; gap: .75rem; }
-.admin-announcements h3 { font-size: 1.125rem; }
 @media (max-width: 760px) {
   .home-create > div { inset-inline: 0 auto; }
-  .admin-announcements { grid-template-columns: minmax(0, 1fr); }
 }

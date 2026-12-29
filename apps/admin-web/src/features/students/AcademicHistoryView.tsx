@@ -68,7 +68,7 @@ export function AcademicHistory({ students }: { students: readonly Student[] }) 
     </Card>
     {student ? <div className="admin-history-grid">
       <div className="ui-dashboard">
-        <Card tone="ink" className="ui-panel">
+        <Card className="ui-panel">
           <div className="ui-inline"><Avatar name={student.name} /><div className="ui-item-copy"><h2>{student.name}</h2><small>{student.id}</small></div></div>
           <dl className="admin-history-metrics">
             <div><dt>Moyenne cumulée</dt><dd>{average === null ? "—" : studentNumber.format(average) + " / 20"}</dd></div>

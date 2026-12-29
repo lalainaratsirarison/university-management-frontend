@@ -1,6 +1,7 @@
 @import "../../../../packages/ui/src/styles/index.css";
 @import "../../../shared/styles/records.css";
 @import "../../../shared/styles/home.css";
+@import "../../../shared/styles/week.css";
 
 /* Sans largeur minimale, les cellules coupent les mots sur un téléphone ; le tableau défile alors horizontalement. */
 .student-cell { min-width: 9rem; }

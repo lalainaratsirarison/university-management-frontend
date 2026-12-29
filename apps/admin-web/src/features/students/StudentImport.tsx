@@ -113,7 +113,7 @@ export function StudentImport({ students }: { students: readonly Student[] }) {
           {loading && <span role="status">Lecture du fichier…</span>}
           {error && <Alert tone="danger">{error}</Alert>}
         </Card>
-        {file && <Card tone="ink" className="ui-panel">
+        {file && <Card className="ui-panel">
           <div className="ui-panel-header"><strong className="admin-student-filename">{file.name}</strong>
             <Button variant="primary" size="sm" disabled={submit.isPending} onClick={clear}>Retirer le fichier</Button>
           </div>

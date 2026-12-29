@@ -26,7 +26,7 @@ export function TeacherDetailPage() {
 
   return <div className="ui-dashboard">
     <Breadcrumb items={[{ label: "Enseignants", to: "/enseignants" }, { label: name }]} />
-    <Card tone="ink" className="ui-panel admin-teacher-hero">
+    <Card className="ui-panel admin-teacher-hero">
       <div className="ui-inline"><Avatar name={name} /><Badge variant={teacherStatuses[teacher.status].tone}>{teacherStatuses[teacher.status].label}</Badge>
         <Badge>{teacher.id}</Badge></div>
       <PageHeader title={name} description={[teacher.title, department?.label].filter(Boolean).join(" · ")}

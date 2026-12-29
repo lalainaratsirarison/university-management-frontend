@@ -20,7 +20,7 @@ export function WorkflowStepEditor({ step, draft, steps, roles, canEdit, pending
   const dirty = draft !== step;
   const roleOptions = roles.filter((role) => role.active || draft.roles.includes(role.code));
 
-  return <Card tone="ink" id="workflow-step-editor" tabIndex={-1} className="ui-panel admin-workflow-editor">
+  return <Card id="workflow-step-editor" tabIndex={-1} className="ui-panel admin-workflow-editor">
     <div className="ui-panel-header">
       <h2>Configuration de l’étape</h2><Badge variant="warning">{stepKinds[step.kind]}</Badge>
     </div>

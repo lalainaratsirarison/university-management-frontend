@@ -69,7 +69,7 @@ export function JobsAndIntegrations({ state }: { state: OperationsState }) {
     {notice && <Alert tone={notice.success ? "success" : "danger"}>{notice.text}</Alert>}
     {test.error && <Alert tone="danger">{test.error.message}</Alert>}
     {canReadJobs && <section className="admin-operations-grid" aria-label="Santé des jobs">
-      <Card tone="ink" className="ui-panel">
+      <Card className="ui-panel">
         <div className="ui-panel-header"><h2>Santé de l’orchestrateur</h2><Activity size={22} aria-hidden="true" /></div>
         <p>{jobs.length} tâches planifiées</p>
         <dl className="admin-operations-counts">

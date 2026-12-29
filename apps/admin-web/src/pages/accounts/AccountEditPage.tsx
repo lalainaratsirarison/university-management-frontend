@@ -24,7 +24,7 @@ function AccountEdit({ account, actorId }: { account: Account; actorId: string }
     <AccountHeading account={account} editing />
     <div className="admin-account-edit-grid">
       <div className="ui-stack">
-        <Card tone="ink" className="ui-feature">
+        <Card className="ui-feature">
           <StatusBadge status={account.status} />
           <h2>Profil du compte</h2>
           <p>{account.id} · {account.department}</p>

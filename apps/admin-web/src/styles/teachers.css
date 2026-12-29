@@ -1,7 +1,3 @@
-.admin-teacher-hero .ui-page-heading .ui-muted {
-  color: var(--campus-paper);
-}
-
 .admin-teacher-fieldset {
   display: grid;
   min-inline-size: 0;

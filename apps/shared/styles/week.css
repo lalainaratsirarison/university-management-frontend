@@ -1,0 +1,37 @@
+/* Agenda de la semaine, partagé par les trois portails. */
+.week-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.week-heading h2 { font-size: 1.125rem; }
+.week-scroll { border: 1px solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-surface); overflow-x: auto; }
+.week-hours { display: none; }
+.week-day { padding: .875rem 1rem; }
+.week-day + .week-day { border-top: 1px solid var(--ui-line); }
+.week-day[data-empty] { display: none; }
+.week-day h3 { margin-block-end: .5rem; font-size: 1rem; }
+.week-day[data-today] h3 { color: var(--ui-link); }
+.week-day > div { display: grid; gap: .5rem; }
+.week-entry { display: grid; align-content: start; justify-items: start; gap: .125rem; padding: .5rem .625rem; border-radius: .625rem; background: var(--ui-layer); overflow-wrap: anywhere; }
+.week-entry a { font-weight: 600; }
+.week-entry strong a { color: inherit; text-decoration: none; }
+.week-entry strong a:hover { text-decoration: underline; }
+.week-entry[data-current] { background: var(--ui-warning); color: var(--ui-on-warning); }
+.week-entry[data-current] a { color: inherit; }
+.week-entry[data-status="cancelled"] strong { text-decoration: line-through; }
+.week-now { display: none; }
+@media (min-width: 900px) {
+  .week { --hour: 4.25rem; display: grid; }
+  .week-hours { position: relative; display: block; margin-block-start: 2.75rem; }
+  .week-hours span { position: absolute; top: calc(var(--from) * var(--hour)); inset-inline-end: .5rem; translate: 0 -50%; color: var(--ui-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+  .week-hours span:first-child { translate: 0 0; }
+  .week-day, .week-day[data-empty] { display: block; padding: 0; }
+  .week-day + .week-day { border-top: 0; }
+  .week-day { border-inline-start: 1px solid var(--ui-line); }
+  .week-day h3 { display: flex; align-items: center; justify-content: center; gap: .375rem; height: 2.75rem; margin: 0; border-bottom: 1px solid var(--ui-line); font: 600 .875rem/1 var(--ui-font-body); }
+  .week-day > div { position: relative; display: block; height: calc(var(--hours) * var(--hour));
+    background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--hour) - 1px), var(--ui-line) calc(var(--hour) - 1px) var(--hour)); }
+  .week-entry { position: absolute; z-index: 1; top: calc(var(--from) * var(--hour) + 1px); inset-inline-start: calc(var(--lane) / var(--lanes) * 100% + 2px); width: calc(100% / var(--lanes) - 4px);
+    height: calc(var(--span) * var(--hour) - 3px); overflow: hidden; font-size: .875rem; }
+  .week-entry small { font-size: .75rem; }
+  /* Une séance courte montre tout son contenu au survol ou au clavier. */
+  .week-entry:hover, .week-entry:focus-within { z-index: 2; height: auto; min-height: calc(var(--span) * var(--hour) - 3px); box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 18%); }
+  .week-now { position: absolute; display: block; top: calc(var(--from) * var(--hour)); inset-inline: 0; height: 2px; background: var(--ui-link); pointer-events: none; }
+}
