@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 import { Button } from "../components/actions/Button";
 import { Dialog } from "../components/feedback/Dialog";
 import { EmptyState } from "../components/feedback/EmptyState";
-import { SearchInput } from "../components/forms/SearchInput";
 import { Avatar } from "../components/data-display/Avatar";
 
+import { CommandSearch, type SearchResult } from "../components/navigation/CommandSearch";
 import { getNavigationLinks, PortalNavigation, type NavigationEntry, type NavigationItem } from "../components/navigation/PortalNavigation";
 
 const menuKey = "inedit.ui.menu";
@@ -23,7 +23,7 @@ function useNarrowScreen() {
   return narrow;
 }
 
-export function PortalLayout({ space, name, detail, navigation, footer = [profileItem], mobile, children, onSignOut }: {
+export function PortalLayout({ space, name, detail, navigation, footer = [profileItem], mobile, children, onSearch, searchHint = "une rubrique", onSignOut }: {
   space: string;
   name: string;
   detail?: string;
@@ -32,10 +32,12 @@ export function PortalLayout({ space, name, detail, navigation, footer = [profil
   // Accès directs sur téléphone ; « Plus » ouvre le reste.
   mobile: readonly NavigationItem[];
   children: ReactNode;
+  // Recherche dans les dossiers ; les rubriques sont toujours cherchées.
+  onSearch?: (query: string) => readonly SearchResult[];
+  searchHint?: string;
   onSignOut?: () => void;
 }) {
   const [dialog, setDialog] = useState<"menu" | "search" | "notifications" | "help">();
-  const [query, setQuery] = useState("");
   const close = () => setDialog(undefined);
   const narrow = useNarrowScreen();
   const [reduced, setReduced] = useState(() => localStorage.getItem(menuKey) === "reduit");
@@ -45,7 +47,16 @@ export function PortalLayout({ space, name, detail, navigation, footer = [profil
     localStorage.setItem(menuKey, reduced ? "complet" : "reduit");
     setReduced(!reduced);
   }
-  const results = getNavigationLinks(sections).filter(({ label }) => label.toLocaleLowerCase("fr").includes(query.trim().toLocaleLowerCase("fr")));
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setDialog("search");
+      }
+    }
+    document.addEventListener("keydown", shortcut);
+    return () => document.removeEventListener("keydown", shortcut);
+  }, []);
   return <div className="ui-portal" data-menu={rail ? "reduit" : undefined}>
     <a className="ui-skip" href="#main">Aller au contenu</a>
     <aside className="ui-side">
@@ -66,8 +77,8 @@ export function PortalLayout({ space, name, detail, navigation, footer = [profil
     </aside>
     <header className="ui-topbar">
       <Link to="/" className="ui-topbar-brand" aria-label="UniPortail, accueil"><GraduationCap size={24} aria-hidden="true" /></Link>
-      <Button variant="outline" className="ui-topbar-search" onClick={() => setDialog("search")} aria-label="Rechercher une rubrique">
-        <Search size={18} aria-hidden="true" /><span>Rechercher une rubrique…</span>
+      <Button variant="outline" className="ui-topbar-search" onClick={() => setDialog("search")} aria-label="Rechercher" aria-keyshortcuts="Control+K Meta+K">
+        <Search size={18} aria-hidden="true" /><span>Rechercher {searchHint}</span><kbd>Ctrl K</kbd>
       </Button>
       <div className="ui-inline ui-topbar-actions">
         <Button variant="ghost" className="ui-icon-button" aria-label="Notifications" onClick={() => setDialog("notifications")}><Bell size={20} aria-hidden="true" /></Button>
@@ -90,11 +101,8 @@ export function PortalLayout({ space, name, detail, navigation, footer = [profil
         </Button>}
       </nav>
     </Dialog>
-    <Dialog title="Rechercher une rubrique" open={dialog === "search"} onClose={close}>
-      <SearchInput label="Nom de la rubrique" placeholder="Nom de la rubrique" value={query} onChange={(event) => setQuery(event.target.value)} />
-      {results.length ? <nav className="ui-menu-list" aria-label="Résultats"><PortalNavigation entries={results} onNavigate={close} /></nav> :
-        <EmptyState title="Aucune rubrique trouvée" />}
-    </Dialog>
+    <CommandSearch open={dialog === "search"} onClose={close} sections={getNavigationLinks(sections)} onSearch={onSearch}
+      placeholder={"Rechercher " + searchHint} />
     <Dialog title="Notifications" open={dialog === "notifications"} onClose={close}>
       <EmptyState title="Aucune nouvelle notification" />
     </Dialog>

@@ -32,3 +32,4 @@ export { Panel } from "./components/surfaces/Panel";
 export { currentItem, getNavigationLinks, type NavigationItem, type NavigationGroup, type NavigationEntry } from "./components/navigation/PortalNavigation";
 export { PortalLayout } from "./layouts/PortalLayout";
 export { ThemeProvider, useTheme } from "./theme";
+export type { SearchResult } from "./components/navigation/CommandSearch";

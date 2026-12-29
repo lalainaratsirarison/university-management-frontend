@@ -4,6 +4,7 @@ import { accountName, type Account } from "@university/mocks/accounts/models";
 import { useAccounts } from "@university/mocks/accounts/useAccounts";
 import { permissionsFor, roleLabel, type PortalRole } from "@university/mocks/roles/models";
 import { useRoles } from "@university/mocks/roles/useRoles";
+import { searchAdmin } from "@university/mocks/portals/search";
 import { demoProfiles } from "@university/mocks/session/mockSession";
 import { useAdminSession } from "../features/session/AdminSessionProvider";
 import { buildAdminNavigation } from "./adminNavigation";
@@ -220,7 +221,10 @@ function ProtectedPortal({ id, onSignOut }: { id: string; onSignOut: () => void 
   const { entries, footer, mobile } = buildAdminNavigation(context);
   return <PortalLayout space="Administration" name={accountName(profile)}
     detail={profile.roles.map((role) => roleLabel(role, roles)).join(", ")}
-    navigation={entries} footer={footer} mobile={mobile} onSignOut={onSignOut}>
+    navigation={entries} footer={footer} mobile={mobile} searchHint="un étudiant, une facture, une rubrique" onSearch={(query) => searchAdmin(query, {
+      students: canReadStudents, teachers: canReadTeachers, finance: canReadFinance,
+      documents: { read: canReadDocuments, confidential: context.canReadConfidentialDocuments },
+    })} onSignOut={onSignOut}>
     <Outlet context={context} />
   </PortalLayout>;
 }

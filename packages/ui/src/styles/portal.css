@@ -58,6 +58,16 @@
 }
 .ui-topbar-brand { display: none; color: var(--ui-text); }
 .ui-button.ui-topbar-search { flex: 0 1 30rem; margin-inline-end: auto; justify-content: flex-start; padding-inline: .875rem; border-radius: var(--ui-radius); font-weight: 500; color: var(--ui-muted); }
+.ui-topbar-search kbd { margin-inline-start: auto; padding: .0625rem .4375rem; border: 1px solid var(--ui-line); border-radius: .375rem; font: 600 .75rem var(--ui-font-body); }
+.ui-command { width: min(38rem, calc(100% - 2rem)); margin-block-start: min(12vh, 6rem); padding: 1.25rem; }
+.ui-command-results { display: grid; gap: .75rem; max-height: min(55vh, 28rem); overflow-y: auto; }
+.ui-command-results > div { display: grid; }
+.ui-command-results strong { padding: .25rem .75rem; font-size: .8125rem; font-weight: 600; }
+.ui-command-results a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.5rem; padding: .375rem .75rem; border-radius: .625rem; color: var(--ui-text); font-weight: 600; text-decoration: none; }
+.ui-command-results a :is(span, small) { min-width: 0; overflow-wrap: anywhere; }
+.ui-command-results a small { font-weight: 400; text-align: end; }
+.ui-command-results a:hover { background: var(--ui-layer); }
+.ui-command-results a:focus-visible { outline-offset: -2px; background: var(--ui-warning); color: var(--ui-on-warning); }
 .ui-topbar-actions { flex-wrap: nowrap; }
 .ui-profile:hover { background: var(--ui-layer); }
 .ui-profile { display: flex; align-items: center; gap: .625rem; padding: .25rem .75rem .25rem .25rem; border-radius: var(--ui-pill); color: var(--ui-text); text-decoration: none; white-space: nowrap; }
@@ -107,7 +117,7 @@
   .ui-topbar-brand { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
   .ui-topbar { padding-right: 0; gap: .5rem; }
   .ui-button.ui-topbar-search { flex: 0 0 2.75rem; padding: 0; margin-inline: auto 0; border: 0; background: none; color: var(--ui-text); justify-content: center; }
-  .ui-topbar-search span, .ui-topbar-help, .ui-profile > span:last-child { display: none; }
+  .ui-topbar-search :is(span, kbd), .ui-topbar-help, .ui-profile > span:last-child { display: none; }
   .ui-profile { padding: .1875rem; }
   .ui-portal-main { padding-right: 0; padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
   .ui-bottom-nav { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; position: fixed; z-index: 4; inset: auto 0 0; padding: .375rem .375rem max(.5rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--ui-line); background: var(--ui-surface); }
