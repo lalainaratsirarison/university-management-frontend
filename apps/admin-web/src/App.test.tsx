@@ -268,7 +268,7 @@ describe("paramètres et référentiels sur mocks", () => {
     renderApp("/referentiels");
     await signIn();
     expect(await screen.findByRole("table", { name: "Entrées du référentiel Pays" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Motifs d’absence" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Motifs d’absence \d/ }));
     fireEvent.click(screen.getByRole("button", { name: "Ajouter une entrée" }));
     const creation = within(await screen.findByRole("dialog", { name: /Ajouter une entrée/ }));
     fillForm(creation, { "Code": "maladie", "Libellé": "Déplacement officiel" });
@@ -320,7 +320,7 @@ describe("numérotation et feature flags sur mocks", () => {
     fillForm(form, { "Réinitialisation": "monthly", "Format du numéro": "{PREFIX}-{YYYY}{MM}-{0000}" });
     fireEvent.click(form.getByRole("button", { name: "Créer la séquence" }));
     expect(await screen.findByText("Séquence créée.")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Mensuelle" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Mensuelle \d/ }));
     expect(screen.queryByRole("row", { name: /Matricule étudiant/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Simuler Dossier de stage" }));
     const simulation = within(await screen.findByRole("dialog", { name: "Simuler un identifiant ?" }));
@@ -347,7 +347,7 @@ describe("numérotation et feature flags sur mocks", () => {
     fillForm(form, { "Environnement": "production" });
     fireEvent.click(form.getByRole("button", { name: "Créer le flag" }));
     expect(await screen.findByText("Flag créé.")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Staging" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Staging \d/ }));
     expect(screen.queryByRole("row", { name: /Notifications campus/ })).not.toBeInTheDocument();
     const sms = screen.getByRole("switch", { name: "État de Notifications SMS · Staging" });
     expect(sms).not.toBeChecked();

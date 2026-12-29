@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Hash, Plus, RefreshCw, Zap } from "lucide-react";
-import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, PageHeader, SearchInput, type Column } from "@university/ui";
+import { Plus } from "lucide-react";
+import { Alert, Badge, Button, DataTable, Dialog, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { ConfigurationMetric } from "../administration/ConfigurationMetric";
 import { normalizeSearch } from "@university/mocks/roles/models";
 import { currentCounter, mockNumbering, nextNumber, nextReset, numberingKey, resetPolicies, type NumberSequence, type ResetPolicy, type SequenceFields } from "@university/mocks/numbering/mockNumbering";
 import { SequenceForm } from "./SequenceForm";
@@ -41,12 +40,11 @@ export function NumberingDirectory({ state }: { state: ReturnType<typeof mockNum
   });
 
   const { sequences, last } = state;
-  const active = sequences.filter((entry) => entry.active).length;
   const reset = nextReset(sequences);
   const now = new Date();
   const issued = new Set(state.issued);
-  const matches = sequences.filter((entry) => (!policy || entry.resetPolicy === policy)
-    && normalizeSearch([entry.label, entry.prefix, entry.mask].join(" ")).includes(normalizeSearch(search)));
+  const filtered = sequences.filter((entry) => normalizeSearch([entry.label, entry.prefix, entry.mask].join(" ")).includes(normalizeSearch(search)));
+  const matches = filtered.filter((entry) => !policy || entry.resetPolicy === policy);
   const isForm = action?.type === "create" || action?.type === "edit";
   const confirmation = action?.type === "reset" || action?.type === "simulate" ? action : undefined;
 
@@ -78,29 +76,20 @@ export function NumberingDirectory({ state }: { state: ReturnType<typeof mockNum
     </div>,
   });
 
-  return <div className="ui-dashboard">
-    <PageHeader title="Numérotation automatique" description="Configurez les séquences d’identifiants et simulez leur génération."
+  return <div className="ui-list-page">
+    <PageHeader title="Numérotation automatique" description={"Prochaine réinitialisation : " + (reset ? resetDate.format(reset) : "aucune planifiée")
+      + (last ? ". Dernier identifiant simulé : " + last.identifier + " (" + last.sequenceLabel + ")" : "")}
       action={canEditNumbering && <Button variant="primary" onClick={() => open({ type: "create" })}><Plus size={18} aria-hidden="true" /> Nouvelle séquence</Button>} />
     {notice && <Alert tone="success">{notice}</Alert>}
-    <section className="ui-metrics admin-configuration-metrics" aria-label="Indicateurs de numérotation">
-      <ConfigurationMetric label="Séquences actives" value={active + " / " + sequences.length} icon={Zap} tone="ink" />
-      <ConfigurationMetric label="Prochaine réinitialisation" value={reset ? resetDate.format(reset) : "Aucune planifiée"} icon={RefreshCw} tone="coral" />
-      <ConfigurationMetric label="Dernier identifiant simulé" value={last?.identifier ?? "Aucun"} detail={last?.sequenceLabel} icon={Hash} />
-    </section>
-    <Card className="ui-panel admin-configuration-list">
-      <div className="ui-panel-header">
-        <h2>Séquences configurées</h2>
-        <div className="ui-inline" role="group" aria-label="Filtrer par réinitialisation">
-          <Button size="sm" variant={policy ? "outline" : "primary"} aria-pressed={!policy} onClick={() => setPolicy("")}>Toutes ({sequences.length})</Button>
-          {Object.entries(resetPolicies).map(([id, label]) => <Button key={id} size="sm" variant={policy === id ? "primary" : "outline"}
-            aria-pressed={policy === id} onClick={() => setPolicy(id as ResetPolicy)}>{label}</Button>)}
-        </div>
-      </div>
-      <SearchInput label="Rechercher une séquence" placeholder="Nom, préfixe ou format…" value={search} onChange={(event) => setSearch(event.target.value)} />
+    <ListViews label="Réinitialisation" value={policy} onChange={(id) => setPolicy(id as ResetPolicy | "")} views={[{ id: "", label: "Toutes", count: filtered.length },
+      ...Object.entries(resetPolicies).map(([id, label]) => ({ id, label, count: filtered.filter((entry) => entry.resetPolicy === id).length }))]} />
+    <FilterBar result={matches.length + (matches.length > 1 ? " séquences" : " séquence")} onReset={policy || search ? () => { setPolicy(""); setSearch(""); } : undefined}
+      search={<SearchInput label="Rechercher une séquence" placeholder="Nom, préfixe ou format…" value={search} onChange={(event) => setSearch(event.target.value)} />} />
+    <ListLayout>
       {matches.length ? <DataTable key={policy + search} caption="Séquences d’identifiants" rows={matches} columns={columns}
-        rowKey={({ id }) => id} pageSize={8} /> :
+        rowKey={({ id }) => id} /> :
         <EmptyState title="Aucune séquence trouvée" description="Modifiez la recherche ou le filtre." />}
-    </Card>
+    </ListLayout>
     <Dialog title={action?.type === "edit" ? "Configurer la séquence" : "Nouvelle séquence"} open={isForm} onClose={close}>
       {isForm && <SequenceForm sequence={action.type === "edit" ? action.sequence : undefined} pending={mutation.isPending}
         error={mutation.error?.message} onClose={close} onSubmit={(fields) => mutation.mutate(fields)} />}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Ban, Laptop, Power, ShieldAlert, Smartphone } from "lucide-react";
-import { Alert, Avatar, Badge, Button, Card, DataTable, Dialog, EmptyState, Metric, PageHeader, SearchInput, Select, Skeleton, type BadgeProps, type Column } from "@university/ui";
+import { Ban, Laptop, Power, Smartphone } from "lucide-react";
+import { Alert, Avatar, Badge, Button, Card, DataTable, Dialog, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, Select, Skeleton, type BadgeProps, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { accountName } from "@university/mocks/accounts/models";
 import { useRefreshAudit } from "@university/mocks/audit/useAudit";
@@ -54,13 +54,14 @@ export function SessionDirectory({ title, description, accountId, canRevoke }: {
   const accountById = new Map(accounts.map((account) => [account.id, account]));
   const open = records.filter((entry) => isOpenSession(entry));
   const others = open.filter((entry) => entry.id !== current?.id);
-  const matches = records.filter((entry) => {
+  const filtered = records.filter((entry) => {
     const account = accountById.get(entry.accountId);
     const roleNames = (account?.roles ?? []).map((code) => roles.find((entry) => entry.code === code)?.label ?? code);
     const searchable = normalizeSearch([account && accountName(account), account?.email, entry.browser, entry.ip, entry.location, ...roleNames].join(" "));
     return searchable.includes(normalizeSearch(query)) && (!role || account?.roles.includes(role))
-      && (!device || entry.device === device) && (!status || sessionStatus(entry) === status);
+      && (!device || entry.device === device);
   });
+  const matches = filtered.filter((entry) => !status || sessionStatus(entry) === status);
 
   function confirm(target: Target) {
     setNotice("");
@@ -106,7 +107,7 @@ export function SessionDirectory({ title, description, accountId, canRevoke }: {
       : <span className="ui-muted">—</span>,
   });
 
-  return <div className="ui-dashboard">
+  return <div className="ui-list-page">
     <PageHeader title={title} description={description} action={canRevoke && <Button variant="primary" disabled={others.length === 0}
       onClick={() => confirm({ ids: others.map(({ id }) => id), label: accountId ? "Autres sessions du compte" : "Sessions ouvertes de tous les comptes" })}>
       <Power size={18} aria-hidden="true" /> {accountId ? "Révoquer les autres sessions" : "Révoquer les sessions ouvertes"}
@@ -116,14 +117,12 @@ export function SessionDirectory({ title, description, accountId, canRevoke }: {
       sessions.isError ? <Alert tone="danger">Impossible de charger les sessions.
         <Button variant="ghost" onClick={() => { void sessions.refetch(); }}>Réessayer</Button>
       </Alert> : <>
-        <section className="ui-metrics admin-session-metrics" aria-label="Indicateurs des sessions">
-          <Metric label="Sessions ouvertes" value={String(open.length)} icon={Laptop} />
-          <Metric label="Appareils mobiles" value={String(open.filter((entry) => entry.device === "Mobile").length)} tone="coral" icon={Smartphone} />
-          <Metric label="Alertes de connexion" value={String(open.filter((entry) => entry.flagged).length)} tone="danger" icon={ShieldAlert} />
-        </section>
-        <Card className="admin-account-filters admin-session-filters" data-scoped={Boolean(accountId)}>
+        <ListViews label="Statut de la session" value={status} onChange={setStatus} views={[{ id: "", label: "Toutes", count: filtered.length },
+          ...Object.entries(sessionLabels).map(([id, label]) => ({ id, label, count: filtered.filter((entry) => sessionStatus(entry) === id).length }))]} />
+        <FilterBar result={matches.length + (matches.length > 1 ? " sessions" : " session")}
+          onReset={query || role || device || status ? () => { setQuery(""); setRole(""); setDevice(""); setStatus(""); } : undefined} search={
           <SearchInput label="Rechercher une session" placeholder="Utilisateur, appareil, adresse IP…" value={query}
-            onChange={(event) => setQuery(event.target.value)} />
+            onChange={(event) => setQuery(event.target.value)} />}>
           {!accountId && <Select aria-label="Filtrer les sessions par rôle" value={role} onChange={(event) => setRole(event.target.value)}>
             <option value="">Tous les rôles</option>
             {roles.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
@@ -131,17 +130,12 @@ export function SessionDirectory({ title, description, accountId, canRevoke }: {
           <Select aria-label="Filtrer les sessions par appareil" value={device} onChange={(event) => setDevice(event.target.value)}>
             <option value="">Tous les appareils</option><option>Ordinateur</option><option>Mobile</option>
           </Select>
-          <Select aria-label="Filtrer les sessions par statut" value={status} onChange={(event) => setStatus(event.target.value)}>
-            <option value="">Tous les statuts</option>
-            {Object.entries(sessionLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </Select>
-        </Card>
-        <Card className="admin-account-table">
-          <div className="admin-security-table-heading"><h2>Sessions</h2><Badge>{matches.length} sur {records.length}</Badge></div>
+        </FilterBar>
+        <ListLayout>
           {matches.length ? <DataTable key={[query, role, device, status].join("|")} caption="Sessions utilisateur"
-            columns={columns} rows={matches} rowKey={(entry) => entry.id} pageSize={8} /> :
+            columns={columns} rows={matches} rowKey={(entry) => entry.id} /> :
             <EmptyState title="Aucune session trouvée" description="Modifiez les filtres ou choisissez un autre compte." />}
-        </Card>
+        </ListLayout>
       </>}
     <Dialog open={Boolean(target)} title="Confirmer la révocation"
       onClose={() => { if (!mutation.isPending) setTarget(undefined); }}>

@@ -141,9 +141,12 @@ textarea.ui-control { min-height: 6rem; resize: vertical; }
 .ui-list-preview-heading { display: flex; align-items: center; gap: .75rem; }
 .ui-list-preview h2 { font-size: 1.125rem; overflow-wrap: anywhere; }
 .ui-list-preview dl { display: grid; font-size: .875rem; gap: .625rem; margin: 0; }
-.ui-list-preview dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.ui-list-preview dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1rem; }
 .ui-list-preview dt { flex: none; color: var(--ui-muted); }
-.ui-list-preview dd { min-width: 0; margin: 0; font-weight: 500; text-align: end; overflow-wrap: anywhere; }
+.ui-list-preview dd { min-width: 0; margin: 0 0 0 auto; font-weight: 500; text-align: end; overflow-wrap: anywhere; }
+.ui-list-card td code { white-space: nowrap; }
+.ui-list-card td .ui-inline { flex-wrap: nowrap; }
+@media (min-width: 761px) { .ui-views { flex-wrap: wrap; } }
 @media (min-width: 1200px) {
   .ui-list[data-preview] { grid-template-columns: minmax(0, 1fr) 20rem; }
   .ui-list-preview { display: grid; position: sticky; top: 5.5rem; }
@@ -151,7 +154,7 @@ textarea.ui-control { min-height: 6rem; resize: vertical; }
   .ui-table[data-selectable] tbody tr[aria-current="true"] { background: color-mix(in srgb, var(--ui-warning) 50%, var(--ui-surface)); }
 }
 @media (max-width: 560px) {
-  .ui-list-card td { min-width: 7.25rem; }
+  .ui-list-card td { min-width: 8.5rem; }
   .ui-filter-bar .ui-search { flex-basis: 100%; max-width: none; }
   .ui-filter-bar .ui-field { flex: 1 1 8rem; max-width: none; }
 }

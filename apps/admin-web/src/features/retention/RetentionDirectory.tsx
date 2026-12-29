@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CalendarClock, EyeOff, Plus, ShieldCheck } from "lucide-react";
-import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, PageHeader, SearchInput, type Column } from "@university/ui";
+import { Plus } from "lucide-react";
+import { Alert, Badge, Button, DataTable, Dialog, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { ConfigurationMetric } from "../administration/ConfigurationMetric";
 import { normalizeSearch } from "@university/mocks/roles/models";
 import { formatRetention, mockRetention, retentionActions, retentionKey, type RetentionFields, type RetentionRule, type RetentionSimulation } from "@university/mocks/retention/mockRetention";
 import { RetentionForm } from "./RetentionForm";
@@ -36,10 +35,10 @@ export function RetentionDirectory({ rules }: { rules: readonly RetentionRule[] 
     },
   });
   const active = rules.filter((rule) => rule.active).length;
-  const counts = { all: rules.length, active, inactive: rules.length - active };
   const search = normalizeSearch(query);
-  const visible = rules.filter((rule) => (filter === "all" || rule.active === (filter === "active"))
-    && normalizeSearch([rule.resource, rule.description, retentionActions[rule.action]].join(" ")).includes(search));
+  const filtered = rules.filter((rule) => normalizeSearch([rule.resource, rule.description, retentionActions[rule.action]].join(" ")).includes(search));
+  const inView = (rule: RetentionRule, id: typeof filter) => id === "all" || rule.active === (id === "active");
+  const visible = filtered.filter((rule) => inView(rule, filter));
   const now = new Date();
   const monthStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1);
   const anonymizable = rules.reduce((sum, rule) => rule.action === "anonymize" && rule.lastSimulation
@@ -70,28 +69,19 @@ export function RetentionDirectory({ rules }: { rules: readonly RetentionRule[] 
       onClick={() => { simulate.reset(); setSimulation({ rule }); }}>Simuler</Button>}
   </div> });
 
-  return <div className="ui-dashboard">
-    <PageHeader title="Politiques de rétention" description="Définissez les durées de conservation et les actions à l’échéance, puis estimez leur effet sur des données fictives."
+  return <div className="ui-list-page">
+    <PageHeader title="Politiques de rétention" description={"Prochaine échéance simulée : " + (active ? dateFormat.format(nextDate) + " à 02 h UTC" : "aucune")
+      + ". Éléments anonymisables dans les simulations du mois : " + anonymizable + "."}
       action={canEditRetention && <Button variant="primary" onClick={() => edit()}><Plus size={18} aria-hidden="true" /> Nouvelle règle</Button>} />
     <div role="status" className="ui-alert ui-alert--success admin-policy-feedback">{message}</div>
-    <section className="ui-metrics admin-configuration-metrics" aria-label="Indicateurs de rétention">
-      <ConfigurationMetric label="Règles actives" value={String(active)} detail={rules.length + " règles configurées"} icon={ShieldCheck} tone="ink" />
-      <ConfigurationMetric label="Éléments anonymisables" value={String(anonymizable)} detail="Dernières simulations du mois" icon={EyeOff} tone="coral" />
-      <ConfigurationMetric label="Prochaine échéance simulée" value={active ? dateFormat.format(nextDate) : "Aucune"}
-        detail={active ? "Fenêtre de traitement à 02 h UTC" : undefined} icon={CalendarClock} />
-    </section>
-    <Card className="ui-panel admin-configuration-list">
-      <div className="ui-panel-header">
-        <h2>Règles de conservation des données</h2>
-        <div className="ui-inline" role="group" aria-label="Filtrer les règles par statut">
-          {filters.map(({ id, label }) => <Button key={id} size="sm" aria-pressed={filter === id}
-            variant={filter === id ? "primary" : "outline"} onClick={() => setFilter(id)}>{label} ({counts[id]})</Button>)}
-        </div>
-      </div>
-      <SearchInput label="Rechercher une règle de conservation" placeholder="Type de données, description ou action…" value={query} onChange={(event) => setQuery(event.target.value)} />
-      {visible.length ? <DataTable key={filter + ":" + query} caption="Règles de conservation" rows={visible} columns={columns} rowKey={(rule) => rule.id} pageSize={8} />
+    <ListViews label="Statut de la règle" value={filter} onChange={(id) => setFilter(id as typeof filter)}
+      views={filters.map(({ id, label }) => ({ id, label, count: filtered.filter((rule) => inView(rule, id)).length }))} />
+    <FilterBar result={visible.length + (visible.length > 1 ? " règles" : " règle")} onReset={query || filter !== "all" ? () => { setQuery(""); setFilter("all"); } : undefined}
+      search={<SearchInput label="Rechercher une règle de conservation" placeholder="Type de données ou action…" value={query} onChange={(event) => setQuery(event.target.value)} />} />
+    <ListLayout>
+      {visible.length ? <DataTable key={filter + ":" + query} caption="Règles de conservation" rows={visible} columns={columns} rowKey={(rule) => rule.id} />
         : <EmptyState title="Aucune règle trouvée" description="Modifiez la recherche ou le filtre de statut." />}
-    </Card>
+    </ListLayout>
     <Dialog title={form?.rule ? "Modifier la règle" : "Nouvelle règle"} open={Boolean(form)} onClose={() => { if (!save.isPending) setForm(undefined); }}>
       {form && <RetentionForm rule={form.rule} pending={save.isPending} error={save.error?.message} onClose={() => setForm(undefined)}
         onSave={(fields) => { if (canEditRetention) save.mutate(fields); }} />}

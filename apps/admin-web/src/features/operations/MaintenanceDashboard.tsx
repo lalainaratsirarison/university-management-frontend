@@ -77,7 +77,7 @@ export function MaintenanceDashboard({ state }: { state: OperationsState }) {
       </Button>} />
     {notice && <Alert tone="success">{notice}</Alert>}
     <section className="ui-metrics admin-configuration-metrics" aria-label="Indicateurs de maintenance">
-      <Card tone="ink" className="ui-panel">
+      <Card className="ui-panel">
         <div className="ui-panel-header"><h2>Espace utilisé</h2><HardDrive size={21} aria-hidden="true" /></div>
         <strong className="admin-operations-value">{formatStorage(used)} / {formatStorage(capacity)}</strong>
         <Progress label="Occupation du stockage simulé" value={used / capacity * 100} />

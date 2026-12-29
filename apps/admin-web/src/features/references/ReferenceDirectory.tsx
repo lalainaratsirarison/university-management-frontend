@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, Database, History, Plus } from "lucide-react";
-import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, Metric, PageHeader, SearchInput, type Column } from "@university/ui";
+import { Plus } from "lucide-react";
+import { Alert, Badge, Button, DataTable, Dialog, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { normalizeSearch } from "@university/mocks/roles/models";
 import { categories, mockReferences, referencesKey, type ReferenceCategory, type ReferenceEntry, type ReferenceFields } from "@university/mocks/references/mockReferences";
@@ -45,7 +45,6 @@ export function ReferenceDirectory({ entries }: { entries: readonly ReferenceEnt
   const search = normalizeSearch(query);
   const matches = categoryEntries.filter(({ code, label, description }) => normalizeSearch([code, label, description].join(" ")).includes(search))
     .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, "fr"));
-  const activeCount = entries.filter(({ active }) => active).length;
   const lastChange = entries.reduce((latest, entry) => entry.updatedAt && entry.updatedAt > latest ? entry.updatedAt : latest, "");
   const nextOrder = Math.min(9999, categoryEntries.reduce((max, entry) => Math.max(max, entry.order), 0) + 10);
   const statusTarget = action?.kind === "status" ? action.entry : undefined;
@@ -74,30 +73,20 @@ export function ReferenceDirectory({ entries }: { entries: readonly ReferenceEnt
     </div>,
   });
 
-  return <div className="ui-dashboard">
-    <PageHeader title="Référentiels" description="Gérez les nomenclatures et listes de valeurs partagées par les modules du portail."
+  return <div className="ui-list-page">
+    <PageHeader title="Référentiels" description={lastChange ? "Dernière mise à jour : " + dateTime.format(new Date(lastChange)) : "Données initiales, jamais modifiées."}
       action={canCreateReferences && <Button variant="primary" onClick={() => open({ kind: "create" })}>
         <Plus size={18} aria-hidden="true" /> Ajouter une entrée
       </Button>} />
     {notice && <Alert tone="success">{notice}</Alert>}
-    <section className="ui-metrics admin-reference-metrics" aria-label="Indicateurs des référentiels">
-      <Metric label="Référentiels" value={String(categories.length)} icon={Database} />
-      <Metric label="Entrées actives" value={activeCount + " / " + entries.length} icon={CheckCircle2} tone="warning" />
-      <Metric label="Dernière mise à jour" value={lastChange ? dateTime.format(new Date(lastChange)) : "Données initiales"} icon={History} tone="coral" />
-    </section>
-    <Card className="ui-panel admin-reference-directory">
-      <div className="ui-inline" role="group" aria-label="Choisir un référentiel">
-        {categories.map(({ id, label }) => <Button key={id} size="sm"
-          variant={category === id ? "primary" : "outline"} aria-pressed={category === id}
-          onClick={() => { setCategory(id); setQuery(""); setNotice(""); }}>{label}</Button>)}
-      </div>
-      <div className="admin-reference-search">
-        <SearchInput label="Filtrer les entrées" placeholder="Code, libellé ou description…" value={query} onChange={(event) => setQuery(event.target.value)} />
-        <small className="ui-muted" role="status">{matches.length} sur {categoryEntries.length} entrées</small>
-      </div>
+    <ListViews label="Choisir un référentiel" value={category} onChange={(id) => { setCategory(id as ReferenceCategory); setQuery(""); setNotice(""); }}
+      views={categories.map(({ id, label }) => ({ id, label, count: entries.filter((entry) => entry.category === id).length }))} />
+    <FilterBar result={matches.length + (matches.length > 1 ? " entrées" : " entrée")} onReset={query ? () => setQuery("") : undefined}
+      search={<SearchInput label="Filtrer les entrées" placeholder="Code, libellé ou description…" value={query} onChange={(event) => setQuery(event.target.value)} />} />
+    <ListLayout>
       {matches.length ? <DataTable key={category + ":" + query} rows={matches} columns={columns} caption={"Entrées du référentiel " + selected?.label}
-        rowKey={({ code }) => code} pageSize={8} /> : <EmptyState title="Aucune entrée trouvée" description="Modifiez le filtre ou sélectionnez un autre référentiel." />}
-    </Card>
+        rowKey={({ code }) => code} /> : <EmptyState title="Aucune entrée trouvée" description="Modifiez le filtre ou sélectionnez un autre référentiel." />}
+    </ListLayout>
     <Dialog title={(action?.kind === "edit" ? "Modifier une entrée" : "Ajouter une entrée") + " · " + selected?.label}
       open={action?.kind === "create" || action?.kind === "edit"} onClose={close}>
       {action && action.kind !== "status" && <ReferenceForm entry={action.kind === "edit" ? action.entry : undefined}

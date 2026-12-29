@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Download, Eye } from "lucide-react";
-import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, PageHeader, SearchInput, Select, Skeleton, type BadgeProps, type Column } from "@university/ui";
+import { Alert, Badge, Button, Card, DataTable, Dialog, EmptyState, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, Select, Skeleton, type BadgeProps, type Column } from "@university/ui";
 import { useAdmin } from "../../layouts/AdminLayout";
 import { accountName } from "@university/mocks/accounts/models";
 import { normalizeSearch } from "@university/mocks/roles/models";
@@ -34,15 +34,16 @@ export function AuditDirectory({ title, description, accountId }: { title: strin
 
   const events = (audit.data ?? []).filter((event) => !accountId || event.actorId === accountId || event.subjectId === accountId);
   const threshold = period ? Date.now() - Number(period) * 86_400_000 : 0;
-  const matches = events.filter((event) => {
+  const filtered = events.filter((event) => {
     const action = auditActions[event.action];
     const terms = [actorLabel(event.actorId), actorLabel(event.subjectId ?? null), action.label, action.module,
       event.target, event.ip, event.device, event.detail];
     return normalizeSearch(terms.join(" ")).includes(normalizeSearch(search))
       && (!actor || (event.actorId ?? "unknown") === actor)
-      && (!module || action.module === module) && (!outcome || event.outcome === outcome)
+      && (!module || action.module === module)
       && new Date(event.at).getTime() >= threshold;
   });
+  const matches = filtered.filter((event) => !outcome || event.outcome === outcome);
   const columns: Column<AuditEvent>[] = [
     { id: "date", label: "Date et heure", compare: (a, b) => a.at.localeCompare(b.at),
       render: (event) => dateTime.format(new Date(event.at)) },
@@ -61,16 +62,19 @@ export function AuditDirectory({ title, description, accountId }: { title: strin
         event.target, outcomes[event.outcome].label, event.ip ?? "", event.device ?? ""])]);
   }
 
-  return <div className="ui-dashboard">
+  return <div className="ui-list-page">
     <PageHeader title={title} description={description} action={<Button variant="primary"
       disabled={matches.length === 0} onClick={exportResults}><Download size={18} aria-hidden="true" /> Exporter en CSV</Button>} />
     {audit.isPending ? <Card className="ui-panel"><Skeleton label="Chargement du journal" /></Card> :
       audit.isError ? <Alert tone="danger">Impossible de charger le journal.
         <Button variant="ghost" onClick={() => { void audit.refetch(); }}>Réessayer</Button>
       </Alert> : <>
-        <Card className="admin-audit-filters">
+        <ListViews label="Statut de l’événement" value={outcome} onChange={setOutcome} views={[{ id: "", label: "Tous", count: filtered.length },
+          ...Object.entries(outcomes).map(([id, { label }]) => ({ id, label, count: filtered.filter((event) => event.outcome === id).length }))]} />
+        <FilterBar result={matches.length + (matches.length > 1 ? " événements" : " événement")}
+          onReset={search || actor || module || outcome || period ? () => { setSearch(""); setActor(""); setModule(""); setOutcome(""); setPeriod(""); } : undefined} search={
           <SearchInput label="Rechercher dans le journal" placeholder="Action, acteur ou adresse IP…" value={search}
-            onChange={(event) => setSearch(event.target.value)} />
+            onChange={(event) => setSearch(event.target.value)} />}>
           {!accountId && <Select aria-label="Filtrer par acteur" value={actor} onChange={(event) => setActor(event.target.value)}>
             <option value="">Tous les acteurs</option>
             {accounts.map((account) => <option key={account.id} value={account.id}>{accountName(account)}</option>)}
@@ -79,21 +83,16 @@ export function AuditDirectory({ title, description, accountId }: { title: strin
           <Select aria-label="Filtrer par module" value={module} onChange={(event) => setModule(event.target.value)}>
             <option value="">Tous les modules</option>{modules.map((entry) => <option key={entry}>{entry}</option>)}
           </Select>
-          <Select aria-label="Filtrer par statut d’audit" value={outcome} onChange={(event) => setOutcome(event.target.value)}>
-            <option value="">Tous les statuts</option>
-            {Object.entries(outcomes).map(([value, entry]) => <option key={value} value={value}>{entry.label}</option>)}
-          </Select>
           <Select aria-label="Filtrer par période" value={period} onChange={(event) => setPeriod(event.target.value)}>
             <option value="">Toute la période</option><option value="1">24 dernières heures</option>
             <option value="7">7 derniers jours</option><option value="30">30 derniers jours</option>
           </Select>
-        </Card>
-        <Card className="admin-account-table">
-          <div className="admin-security-table-heading"><h2>Événements</h2><Badge>{matches.length} sur {events.length}</Badge></div>
+        </FilterBar>
+        <ListLayout>
           {matches.length ? <DataTable key={[search, actor, module, outcome, period].join("|")} caption="Événements du journal d’audit"
-            rows={matches} columns={columns} rowKey={(event) => event.id} pageSize={8} /> :
+            rows={matches} columns={columns} rowKey={(event) => event.id} /> :
             <EmptyState title="Aucun événement trouvé" description="Modifiez les critères pour consulter d’autres événements." />}
-        </Card>
+        </ListLayout>
       </>}
     <Dialog open={Boolean(selected)} title="Détail de l’événement" onClose={() => setSelected(undefined)}>
       {selected && <dl className="admin-record-values">
