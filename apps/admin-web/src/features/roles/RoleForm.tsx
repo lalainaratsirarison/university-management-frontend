@@ -39,7 +39,7 @@ export function RoleForm({ role, pending, error, onSubmit }: {
     <div className="ui-dialog-actions">
       {pending ? <Button variant="outline" disabled>Retour aux rôles</Button> :
         <Link to="/roles" className="ui-button ui-button--outline">Retour aux rôles</Link>}
-      <Button variant="secondary" type="submit" isLoading={pending}>
+      <Button variant="primary" type="submit" isLoading={pending}>
         {role ? "Enregistrer le rôle" : "Créer le rôle"}
       </Button>
     </div>

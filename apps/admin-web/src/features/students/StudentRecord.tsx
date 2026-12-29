@@ -76,7 +76,7 @@ export function StudentRecord({ student, returnTo, search, notice }: { student: 
       <div className="ui-inline admin-student-record-actions">
         {canManageEnrollments && <Link className="ui-button ui-button--outline"
           to={"/etudiants/" + student.id + "/modifier" + search}>Modifier le dossier</Link>}
-        {canManageEnrollments && student.status !== "suspended" && <Link className="ui-button ui-button--secondary"
+        {canManageEnrollments && student.status !== "suspended" && <Link className="ui-button ui-button--primary"
           to={"/inscriptions-annuelles?etudiant=" + student.id}>Inscription annuelle</Link>}
         <Link className="ui-button ui-button--outline" to={"/historique-academique?etudiant=" + student.id}>Historique académique</Link>
       </div>

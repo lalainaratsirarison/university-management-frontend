@@ -65,7 +65,7 @@ export function StudentDossierForm({ student, pending, error, onCancel, onSave }
     {error && <Alert tone="danger">{error}</Alert>}
     <div className="ui-dialog-actions">
       <Button variant="outline" disabled={pending} onClick={onCancel}>Annuler</Button>
-      <Button type="submit" variant="secondary" isLoading={pending} disabled={!student && (!years.length || !programs.length)}>{student ? "Enregistrer le dossier" : "Créer le dossier"}</Button>
+      <Button type="submit" variant="primary" isLoading={pending} disabled={!student && (!years.length || !programs.length)}>{student ? "Enregistrer le dossier" : "Créer le dossier"}</Button>
     </div>
   </form>;
 }

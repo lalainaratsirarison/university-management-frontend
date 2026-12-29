@@ -67,7 +67,7 @@ export function StudentDirectory({ students }: { students: readonly Student[] })
     <PageHeader title="Étudiants et inscriptions" description="Retrouvez un dossier étudiant et consultez ses inscriptions."
       action={canManageEnrollments && <div className="ui-inline">
         <Link to="/etudiants/import" className="ui-button ui-button--outline">Importer un CSV</Link>
-        <Link to={"/etudiants/nouveau" + (listSearch ? "?" + listSearch : "")} className="ui-button ui-button--secondary">
+        <Link to={"/etudiants/nouveau" + (listSearch ? "?" + listSearch : "")} className="ui-button ui-button--primary">
           <Plus size={17} aria-hidden="true" /> Nouvel étudiant
         </Link>
       </div>} />

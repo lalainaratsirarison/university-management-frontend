@@ -72,7 +72,7 @@ export function RetentionDirectory({ rules }: { rules: readonly RetentionRule[] 
 
   return <div className="ui-dashboard">
     <PageHeader title="Politiques de rétention" description="Définissez les durées de conservation et les actions à l’échéance, puis estimez leur effet sur des données fictives."
-      action={canEditRetention && <Button variant="secondary" onClick={() => edit()}><Plus size={18} aria-hidden="true" /> Nouvelle règle</Button>} />
+      action={canEditRetention && <Button variant="primary" onClick={() => edit()}><Plus size={18} aria-hidden="true" /> Nouvelle règle</Button>} />
     <div role="status" className="ui-alert ui-alert--success admin-policy-feedback">{message}</div>
     <section className="ui-metrics admin-configuration-metrics" aria-label="Indicateurs de rétention">
       <ConfigurationMetric label="Règles actives" value={String(active)} detail={rules.length + " règles configurées"} icon={ShieldCheck} tone="ink" />
@@ -106,7 +106,7 @@ export function RetentionDirectory({ rules }: { rules: readonly RetentionRule[] 
         {simulate.error && <Alert tone="danger">{simulate.error.message}</Alert>}
         <div className="ui-dialog-actions">
           <Button variant="outline" disabled={simulate.isPending} onClick={() => setSimulation(undefined)}>{simulation.result ? "Terminer" : "Annuler"}</Button>
-          {!simulation.result && <Button variant="secondary" isLoading={simulate.isPending}
+          {!simulation.result && <Button variant="primary" isLoading={simulate.isPending}
             onClick={() => { if (canEditRetention) simulate.mutate(simulation.rule); }}>Lancer la simulation</Button>}
         </div>
       </div>}

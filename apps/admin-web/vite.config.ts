@@ -36,6 +36,8 @@ export default defineConfig({
     },
   },
   server: {
+    // Les polices sont installées à la racine du dépôt.
+    fs: { allow: [path.resolve(__dirname, "../..")] },
     port: 5173,
     strictPort: true,
     proxy: {

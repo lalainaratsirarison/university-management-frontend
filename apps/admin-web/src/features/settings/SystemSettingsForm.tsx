@@ -39,7 +39,7 @@ export function SystemSettingsForm({ initial }: { initial: SystemSettings }) {
           setDraft(saved);
           save.reset();
         }}>Annuler</Button>}
-        <Button type="submit" variant="secondary" disabled={!hasChanges} isLoading={save.isPending}>
+        <Button type="submit" variant="primary" disabled={!hasChanges} isLoading={save.isPending}>
           <Check size={18} aria-hidden="true" /> Enregistrer les modifications
         </Button>
       </div>} />

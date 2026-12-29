@@ -1,9 +1,9 @@
-import { BookOpen, CalendarDays, ClipboardList, Database, Flag, HardDrive, Hash, ShieldEllipsis, GitFork, Workflow, Monitor, Settings, SlidersHorizontal, GraduationCap, LayoutDashboard, LayoutGrid, ListChecks, Megaphone, ShieldCheck, Users } from "lucide-react";
+import { Banknote, ChartNoAxesColumn, ClipboardCheck, FileText, ReceiptText, Tags, BookOpen, CalendarDays, ClipboardList, Database, Flag, HardDrive, Hash, ShieldEllipsis, GitFork, Workflow, Monitor, Settings, SlidersHorizontal, GraduationCap, LayoutDashboard, LayoutGrid, ListChecks, Megaphone, ShieldCheck, Users } from "lucide-react";
 import type { NavigationEntry, NavigationItem } from "@university/ui";
-import { Wallet } from "lucide-react";
+import { Wallet, type LucideIcon } from "lucide-react";
 
 export const adminNavigation = {
-  dashboard: { to: "/", label: "Tableau de bord", icon: LayoutDashboard },
+  dashboard: { to: "/", label: "Accueil", icon: LayoutDashboard },
   accounts: { to: "/utilisateurs", label: "Utilisateurs", icon: Users },
   roles: { to: "/roles", label: "Rôles et permissions", icon: ShieldCheck },
   sessions: { to: "/sessions", label: "Sessions utilisateurs", icon: Monitor },
@@ -20,9 +20,9 @@ export const adminNavigation = {
 
 export const managementNavigation = {
   academicYears: { to: "/annees-universitaires", label: "Années universitaires", icon: CalendarDays },
-  students: { to: "/etudiants", label: "Étudiants", icon: GraduationCap },
-  importStudents: { to: "/etudiants/import", label: "Import CSV des étudiants", icon: ClipboardList },
-  annualEnrollment: { to: "/inscriptions-annuelles", label: "Inscription annuelle", icon: ListChecks },
+  students: { to: "/etudiants", label: "Dossiers étudiants", icon: GraduationCap },
+  importStudents: { to: "/etudiants/import", label: "Import CSV", icon: ClipboardList },
+  annualEnrollment: { to: "/inscriptions-annuelles", label: "Inscriptions annuelles", icon: ListChecks },
   academicHistory: { to: "/historique-academique", label: "Historique académique", icon: BookOpen },
   schedule: { to: "/emploi-du-temps", label: "Emploi du temps", icon: CalendarDays },
   attendance: { to: "/presences", label: "Présences", icon: ListChecks },
@@ -63,71 +63,63 @@ export const managementNavigation = {
   components: { to: "/composants", label: "Composants", icon: LayoutGrid },
 } satisfies Record<string, NavigationItem>;
 
-export function buildAdminNavigation({ canReadAccounts, canReadRoles, canReadSessions, canReadAudit, canReadSettings, canReadReferences, canReadNumbering, canReadFlags, canReadOperations, canReadMaintenance, canReadWorkflows, canReadRetention, canReadStudents, canManageEnrollments, canReadTeachers, canReadCurricula, canReadOffers, canReadSchedule, canReadAttendance, canReadEvaluations, canReadExams, canReadFinance, canReadDocuments, canDepositDocuments, canGenerateDocuments, canManage }: {
-  canReadAccounts: boolean;
-  canReadRoles: boolean;
-  canReadSessions: boolean;
-  canReadAudit: boolean;
-  canReadSettings: boolean;
-  canReadReferences: boolean;
-  canReadNumbering: boolean;
-  canReadFlags: boolean;
-  canReadOperations: boolean;
-  canReadMaintenance: boolean;
-  canReadWorkflows: boolean;
-  canReadRetention: boolean;
-  canReadStudents: boolean;
-  canManageEnrollments: boolean;
-  canReadTeachers: boolean;
-  canReadCurricula: boolean;
-  canReadOffers: boolean;
-  canReadSchedule: boolean;
-  canReadAttendance: boolean;
-  canReadEvaluations: boolean;
-  canReadExams: boolean;
-  canReadFinance: boolean;
-  canReadDocuments: boolean;
-  canDepositDocuments: boolean;
-  canGenerateDocuments: boolean;
-  canManage: boolean;
-}): NavigationEntry[] {
-  const { dashboard, accounts, roles, sessions, audit, settings, references, numbering, flags, jobs, maintenance, workflows, retention } = adminNavigation;
-  const { students, importStudents, annualEnrollment, academicHistory, academicYears, faculties, programs, classes,
-    teachers, subjects, units, curricula, offers, schedule, attendance, evaluations, results, juries, reports, exams, announcements, components } = managementNavigation;
-  const access: NavigationItem[] = [];
-  if (canReadAccounts) access.push(accounts);
-  if (canReadRoles) access.push(roles);
-  if (canReadSessions) access.push(sessions);
-  if (canReadAudit) access.push(audit);
+type RightKey = "canReadAccounts" | "canReadRoles" | "canReadSessions" | "canReadAudit" | "canReadSettings" | "canReadReferences"
+  | "canReadNumbering" | "canReadFlags" | "canReadOperations" | "canReadMaintenance" | "canReadWorkflows" | "canReadRetention"
+  | "canReadStudents" | "canManageEnrollments" | "canReadTeachers" | "canReadCurricula" | "canReadOffers" | "canReadSchedule"
+  | "canReadAttendance" | "canReadEvaluations" | "canReadExams" | "canReadFinance" | "canReadDocuments" | "canDepositDocuments"
+  | "canGenerateDocuments" | "canManage";
+export type AdminNavigationRights = Record<RightKey, boolean>;
 
-  const administration = [canReadSettings && settings, canReadReferences && references, canReadNumbering && numbering, canReadFlags && flags,
-    canReadOperations && jobs, canReadMaintenance && maintenance, canReadWorkflows && workflows, canReadRetention && retention]
-    .filter((item) => item !== false);
-  const entries: NavigationEntry[] = [dashboard];
-  if (access.length) entries.push({ id: "access", label: "Comptes et sécurité", icon: ShieldCheck, items: access });
-  const registrar = [canReadStudents && students, canManageEnrollments && annualEnrollment, canReadStudents && academicHistory,
-    canManageEnrollments && importStudents, canReadStudents && academicYears, canReadStudents && faculties,
-    canReadStudents && programs, canReadStudents && classes].filter((item) => item !== false);
-  if (registrar.length) entries.push({ id: "registrar", label: "Scolarité", icon: GraduationCap, items: registrar });
-  const teaching = [canReadTeachers && teachers, canReadTeachers && subjects, canReadCurricula && units,
-    canReadCurricula && curricula, canReadOffers && offers, canReadSchedule && schedule, canReadAttendance && attendance,
-    canReadEvaluations && evaluations, canReadEvaluations && results, canReadEvaluations && juries, canReadEvaluations && reports, canReadExams && exams]
-    .filter((item) => item !== false);
-  if (teaching.length) entries.push({ id: "teaching", label: "Pédagogie", icon: BookOpen, items: teaching });
-  if (canReadFinance) {
-    const { finance, feeTypes, tariffs, charges, installments, overdue, invoices, payments, receipts, refunds,
-      discounts, penalties, cash, financeReports } = managementNavigation;
-    entries.push({ id: "finance", label: "Scolarité financière", icon: Wallet,
-      items: [finance, feeTypes, tariffs, charges, installments, overdue, invoices, payments, receipts, refunds, discounts, penalties, cash, financeReports] });
-  }
-  if (canReadDocuments) {
-    const { documents, documentReview, documentTypes, documentDeposit, documentTemplates, documentGeneration } = managementNavigation;
-    const items = [documents, documentReview, documentTypes, documentTemplates];
-    if (canDepositDocuments) items.push(documentDeposit);
-    if (canGenerateDocuments) items.push(documentGeneration);
-    entries.push({ id: "documents", label: "Documents", icon: BookOpen, items });
-  }
-  if (canManage) entries.push(announcements, components);
-  if (administration.length) entries.push({ id: "administration", label: "Administration", icon: Settings, items: administration });
-  return entries;
+const pages = managementNavigation;
+export const financeGroups = [
+  { id: "follow-up", label: "Suivi", icon: ChartNoAxesColumn, pages: [pages.finance, pages.overdue, pages.financeReports] },
+  { id: "collection", label: "Encaissement", icon: Banknote, pages: [pages.payments, pages.receipts, pages.refunds, pages.cash] },
+  { id: "billing", label: "Facturation", icon: ReceiptText, pages: [pages.charges, pages.installments, pages.invoices, pages.discounts, pages.penalties] },
+  { id: "pricing", label: "Tarifs", icon: Tags, pages: [pages.feeTypes, pages.tariffs] },
+].map((group) => ({ ...group, to: group.pages[0].to })) satisfies (NavigationItem & { id: string })[];
+
+function group(id: string, label: string, icon: LucideIcon, items: readonly (NavigationItem | false)[]): NavigationEntry[] {
+  const allowed = items.filter((item) => item !== false);
+  return allowed.length ? [{ id, label, icon, items: allowed }] : [];
+}
+
+export function buildAdminNavigation(rights: AdminNavigationRights) {
+  const admin = adminNavigation;
+  const schedule = { ...pages.schedule, icon: CalendarDays };
+  const attendance = { ...pages.attendance, icon: ClipboardCheck };
+  const entries: NavigationEntry[] = [
+    admin.dashboard,
+    ...group("students", "Étudiants", GraduationCap, [rights.canReadStudents && pages.students,
+      rights.canManageEnrollments && pages.annualEnrollment, rights.canReadStudents && pages.academicHistory,
+      rights.canManageEnrollments && pages.importStudents]),
+    ...group("teaching", "Pédagogie", BookOpen, [rights.canReadStudents && pages.programs, rights.canReadStudents && pages.classes,
+      rights.canReadStudents && pages.faculties, rights.canReadTeachers && pages.teachers, rights.canReadTeachers && pages.subjects,
+      rights.canReadCurricula && pages.units, rights.canReadCurricula && pages.curricula, rights.canReadOffers && pages.offers,
+      rights.canReadStudents && pages.academicYears]),
+    ...(rights.canReadSchedule ? [schedule] : []),
+    ...(rights.canReadAttendance ? [attendance] : []),
+    ...group("grades", "Notes et examens", ListChecks, [rights.canReadEvaluations && pages.evaluations, rights.canReadEvaluations && pages.results,
+      rights.canReadEvaluations && pages.juries, rights.canReadEvaluations && pages.reports, rights.canReadExams && pages.exams]),
+    ...(rights.canReadFinance ? group("finance", "Finance", Wallet, financeGroups) : []),
+    ...(rights.canReadDocuments ? group("documents", "Documents", FileText, [pages.documents, pages.documentReview, pages.documentTypes,
+      pages.documentTemplates, rights.canDepositDocuments && pages.documentDeposit, rights.canGenerateDocuments && pages.documentGeneration]) : []),
+    ...(rights.canManage ? [pages.announcements] : []),
+  ];
+  const footer: NavigationEntry[] = [
+    ...group("access", "Comptes et accès", ShieldCheck, [rights.canReadAccounts && admin.accounts, rights.canReadRoles && admin.roles,
+      rights.canReadSessions && admin.sessions, rights.canReadAudit && admin.audit]),
+    ...group("settings", "Réglages", Settings, [rights.canReadSettings && admin.settings, rights.canReadReferences && admin.references,
+      rights.canReadNumbering && admin.numbering, rights.canReadFlags && admin.flags, rights.canReadOperations && admin.jobs,
+      rights.canReadMaintenance && admin.maintenance, rights.canReadWorkflows && admin.workflows, rights.canReadRetention && admin.retention,
+      rights.canManage && pages.components]),
+  ];
+  const shortcuts: readonly (NavigationItem | false)[] = [
+    admin.dashboard,
+    rights.canReadStudents && { ...pages.students, label: "Étudiants" },
+    rights.canReadAttendance && attendance,
+    rights.canReadFinance && { ...pages.finance, label: "Finance" },
+    rights.canReadSchedule && { ...schedule, label: "Agenda" },
+    rights.canReadDocuments && { ...pages.documents, label: "Documents", icon: FileText },
+  ];
+  return { entries, footer, mobile: shortcuts.filter((item) => item !== false).slice(0, 4) };
 }

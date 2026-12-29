@@ -17,6 +17,8 @@ export default defineConfig({
     },
   },
   server: {
+    // Les polices sont installées à la racine du dépôt.
+    fs: { allow: [path.resolve(__dirname, "../..")] },
     port: 5174,
     strictPort: true,
     // Le rechargement à chaud contourne le relais de l’admin.

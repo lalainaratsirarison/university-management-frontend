@@ -62,7 +62,7 @@ export function FeatureFlagDirectory({ flags }: { flags: readonly FeatureFlag[] 
 
   return <div className="ui-dashboard">
     <PageHeader title="Feature flags" description="Pilotez l’activation des fonctionnalités simulées par environnement et par cible."
-      action={canEditFlags && <Button variant="secondary" disabled={mutation.isPending} onClick={() => open()}><Plus size={18} aria-hidden="true" /> Nouveau flag</Button>} />
+      action={canEditFlags && <Button variant="primary" disabled={mutation.isPending} onClick={() => open()}><Plus size={18} aria-hidden="true" /> Nouveau flag</Button>} />
     {notice && <Alert tone="success">{notice}</Alert>}
     {!form && mutation.error && <Alert tone="danger">{mutation.error.message}</Alert>}
     <section className="ui-metrics admin-configuration-metrics" aria-label="Indicateurs des feature flags">

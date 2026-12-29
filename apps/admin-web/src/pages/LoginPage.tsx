@@ -53,7 +53,7 @@ function LoginForm() {
           </Button>
         </div>
         {login.error && <Alert tone="danger">{login.error.message}</Alert>}
-        <Button type="submit" variant="secondary" size="lg" isLoading={login.isPending}>
+        <Button type="submit" variant="primary" size="lg" isLoading={login.isPending}>
           Se connecter <ArrowRight size={18} aria-hidden="true" />
         </Button>
       </form>

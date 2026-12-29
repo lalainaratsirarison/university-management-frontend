@@ -107,7 +107,7 @@ export function SessionDirectory({ title, description, accountId, canRevoke }: {
   });
 
   return <div className="ui-dashboard">
-    <PageHeader title={title} description={description} action={canRevoke && <Button variant="secondary" disabled={others.length === 0}
+    <PageHeader title={title} description={description} action={canRevoke && <Button variant="primary" disabled={others.length === 0}
       onClick={() => confirm({ ids: others.map(({ id }) => id), label: accountId ? "Autres sessions du compte" : "Sessions ouvertes de tous les comptes" })}>
       <Power size={18} aria-hidden="true" /> {accountId ? "Révoquer les autres sessions" : "Révoquer les sessions ouvertes"}
     </Button>} />

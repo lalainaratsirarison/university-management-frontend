@@ -57,7 +57,7 @@ export function AcademicHistory({ students }: { students: readonly Student[] }) 
   return <div className="ui-dashboard admin-history-print">
     <Breadcrumb items={[{ label: "Scolarité" }, { label: "Étudiants", to: "/etudiants" }, { label: "Historique académique" }]} />
     <PageHeader title="Historique académique" description="Consultez les inscriptions et les validations d’année par ordre chronologique."
-      action={student && <Button className="admin-history-control" variant="secondary" onClick={() => window.print()}>
+      action={student && <Button className="admin-history-control" variant="primary" onClick={() => window.print()}>
         <Printer size={17} aria-hidden="true" /> Imprimer le parcours
       </Button>} />
     <Card className="ui-panel admin-history-control">

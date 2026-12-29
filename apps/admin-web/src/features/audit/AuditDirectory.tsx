@@ -62,7 +62,7 @@ export function AuditDirectory({ title, description, accountId }: { title: strin
   }
 
   return <div className="ui-dashboard">
-    <PageHeader title={title} description={description} action={<Button variant="secondary"
+    <PageHeader title={title} description={description} action={<Button variant="primary"
       disabled={matches.length === 0} onClick={exportResults}><Download size={18} aria-hidden="true" /> Exporter en CSV</Button>} />
     {audit.isPending ? <Card className="ui-panel"><Skeleton label="Chargement du journal" /></Card> :
       audit.isError ? <Alert tone="danger">Impossible de charger le journal.

@@ -46,7 +46,7 @@ export function DashboardPage() {
     <AcademicDashboard title={"Bonjour, " + student.name}
       description={planned.length ? "Vous avez " + plural(planned.length, "séance") + (planned.length > 1 ? " prévues" : " prévue") + " aujourd’hui."
         : "Vous n’avez aucune séance prévue aujourd’hui."}
-      action={<Button variant="secondary" onClick={() => { setSubmitted(false); setOpen(true); }}><FileText size={18} aria-hidden="true" />Demander un document</Button>}
+      action={<Button variant="primary" onClick={() => { setSubmitted(false); setOpen(true); }}><FileText size={18} aria-hidden="true" />Demander un document</Button>}
       context={longDate.format(new Date(day + "T00:00:00Z")) + " · Année " + year}
       sessions={todaySessions.map((entry) => ({ id: entry.id, title: entry.subject,
         description: entry.start + "–" + entry.end + " · " + entry.roomLabel + " · " + entry.teacherName, end: sessionBadge(entry, clock) }))}

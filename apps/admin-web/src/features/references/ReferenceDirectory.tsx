@@ -76,7 +76,7 @@ export function ReferenceDirectory({ entries }: { entries: readonly ReferenceEnt
 
   return <div className="ui-dashboard">
     <PageHeader title="Référentiels" description="Gérez les nomenclatures et listes de valeurs partagées par les modules du portail."
-      action={canCreateReferences && <Button variant="secondary" onClick={() => open({ kind: "create" })}>
+      action={canCreateReferences && <Button variant="primary" onClick={() => open({ kind: "create" })}>
         <Plus size={18} aria-hidden="true" /> Ajouter une entrée
       </Button>} />
     {notice && <Alert tone="success">{notice}</Alert>}

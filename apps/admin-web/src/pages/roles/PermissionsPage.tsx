@@ -59,7 +59,7 @@ export function PermissionsPage() {
     <PageHeader title="Matrice des permissions et rôles"
       description={canManageRoles ? "Configurez les droits par catégorie. Les changements s’appliquent à la démonstration après enregistrement." :
         "Consultez les droits associés à chaque rôle."}
-      action={canManageRoles && <Link to="/roles/nouveau" className="ui-button ui-button--secondary">
+      action={canManageRoles && <Link to="/roles/nouveau" className="ui-button ui-button--primary">
         <Plus size={18} aria-hidden="true" /> Nouveau rôle
       </Link>} />
     <div className="admin-permissions-toolbar">

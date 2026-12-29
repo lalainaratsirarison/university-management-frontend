@@ -37,7 +37,7 @@ export function FeatureFlagForm({ flag, pending, error, onClose, onSubmit }: {
     {error && <Alert tone="danger">{error}</Alert>}
     <div className="ui-dialog-actions">
       <Button variant="outline" onClick={onClose} disabled={pending}>Annuler</Button>
-      <Button type="submit" variant="secondary" isLoading={pending}>{flag ? "Enregistrer le flag" : "Créer le flag"}</Button>
+      <Button type="submit" variant="primary" isLoading={pending}>{flag ? "Enregistrer le flag" : "Créer le flag"}</Button>
     </div>
   </form>;
 }

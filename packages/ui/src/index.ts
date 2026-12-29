@@ -29,6 +29,6 @@ export { Accordion } from "./components/surfaces/Accordion";
 export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./components/surfaces/Card";
 export { PageHeader } from "./components/surfaces/PageHeader";
 export { Panel } from "./components/surfaces/Panel";
-export type { NavigationItem, NavigationGroup, NavigationEntry } from "./components/navigation/PortalNavigation";
+export { currentItem, getNavigationLinks, type NavigationItem, type NavigationGroup, type NavigationEntry } from "./components/navigation/PortalNavigation";
 export { PortalLayout } from "./layouts/PortalLayout";
 export { ThemeProvider, useTheme } from "./theme";

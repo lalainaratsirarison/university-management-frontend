@@ -54,7 +54,7 @@ export function DashboardPage() {
   return <>
     <AcademicDashboard title={"Bonjour, " + teacherName(teacher)}
       description="Retrouvez vos séances du jour, vos appels et vos notes à saisir."
-      action={<Button variant="secondary" onClick={() => { setSubmitted(false); setOpen(true); }}><Plus size={18} aria-hidden="true" />Nouvelle annonce</Button>}
+      action={<Button variant="primary" onClick={() => { setSubmitted(false); setOpen(true); }}><Plus size={18} aria-hidden="true" />Nouvelle annonce</Button>}
       context={longDate(day)} sessions={daily.map((call) => callItem(call, false))}
       metrics={[
         { label: "Séances aujourd’hui", value: String(maintained.length), icon: Clock3, note: maintained.length

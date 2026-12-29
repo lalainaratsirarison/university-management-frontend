@@ -80,7 +80,7 @@ export function NumberingDirectory({ state }: { state: ReturnType<typeof mockNum
 
   return <div className="ui-dashboard">
     <PageHeader title="Numérotation automatique" description="Configurez les séquences d’identifiants et simulez leur génération."
-      action={canEditNumbering && <Button variant="secondary" onClick={() => open({ type: "create" })}><Plus size={18} aria-hidden="true" /> Nouvelle séquence</Button>} />
+      action={canEditNumbering && <Button variant="primary" onClick={() => open({ type: "create" })}><Plus size={18} aria-hidden="true" /> Nouvelle séquence</Button>} />
     {notice && <Alert tone="success">{notice}</Alert>}
     <section className="ui-metrics admin-configuration-metrics" aria-label="Indicateurs de numérotation">
       <ConfigurationMetric label="Séquences actives" value={active + " / " + sequences.length} icon={Zap} tone="ink" />

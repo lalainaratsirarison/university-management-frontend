@@ -39,7 +39,7 @@ export function SequenceForm({ sequence, pending, error, onClose, onSubmit }: {
     {error && <Alert tone="danger">{error}</Alert>}
     <div className="ui-dialog-actions">
       <Button variant="outline" onClick={onClose} disabled={pending}>Annuler</Button>
-      <Button type="submit" variant="secondary" isLoading={pending}>{sequence ? "Enregistrer la séquence" : "Créer la séquence"}</Button>
+      <Button type="submit" variant="primary" isLoading={pending}>{sequence ? "Enregistrer la séquence" : "Créer la séquence"}</Button>
     </div>
   </form>;
 }

@@ -65,7 +65,7 @@ export function JobsAndIntegrations({ state }: { state: OperationsState }) {
 
   return <div className="ui-dashboard">
     <PageHeader title="Jobs et intégrations" description="Supervisez les tâches planifiées et testez les connecteurs du portail en simulation."
-      action={canExecuteJobs && <Button variant="secondary" onClick={() => openRun(jobs[0].id)}><Play size={17} aria-hidden="true" /> Exécuter maintenant</Button>} />
+      action={canExecuteJobs && <Button variant="primary" onClick={() => openRun(jobs[0].id)}><Play size={17} aria-hidden="true" /> Exécuter maintenant</Button>} />
     {notice && <Alert tone={notice.success ? "success" : "danger"}>{notice.text}</Alert>}
     {test.error && <Alert tone="danger">{test.error.message}</Alert>}
     {canReadJobs && <section className="admin-operations-grid" aria-label="Santé des jobs">
@@ -137,7 +137,7 @@ export function JobsAndIntegrations({ state }: { state: OperationsState }) {
         {run.error && <Alert tone="danger">{run.error.message}</Alert>}
         <div className="ui-dialog-actions">
           <Button variant="outline" disabled={run.isPending} onClick={() => setJobToRun(undefined)}>Annuler</Button>
-          <Button type="submit" variant="secondary" isLoading={run.isPending}>Lancer la simulation</Button>
+          <Button type="submit" variant="primary" isLoading={run.isPending}>Lancer la simulation</Button>
         </div>
       </form>}
     </Dialog>

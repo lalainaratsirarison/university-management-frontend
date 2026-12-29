@@ -217,10 +217,10 @@ function ProtectedPortal({ id, onSignOut }: { id: string; onSignOut: () => void 
     canGenerateDocuments: canReadDocuments && permissions.has("document.generate"),
     canPublishDocuments: canReadDocuments && permissions.has("document.publish"),
   };
-  const navigation = buildAdminNavigation(context);
+  const { entries, footer, mobile } = buildAdminNavigation(context);
   return <PortalLayout space="Administration" name={accountName(profile)}
     detail={profile.roles.map((role) => roleLabel(role, roles)).join(", ")}
-    navigation={navigation} onSignOut={onSignOut}>
+    navigation={entries} footer={footer} mobile={mobile} onSignOut={onSignOut}>
     <Outlet context={context} />
   </PortalLayout>;
 }

@@ -31,7 +31,7 @@ export function RolesPage() {
         <Link className="ui-button ui-button--outline" to="/roles/matrice">
           <Grid2X2 size={18} aria-hidden="true" /> Matrice des permissions
         </Link>
-        {canManageRoles && <Link className="ui-button ui-button--secondary" to="/roles/nouveau">
+        {canManageRoles && <Link className="ui-button ui-button--primary" to="/roles/nouveau">
           <Plus size={18} aria-hidden="true" /> Nouveau rôle
         </Link>}
       </div>} />

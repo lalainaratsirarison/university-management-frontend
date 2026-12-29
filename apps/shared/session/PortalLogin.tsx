@@ -50,7 +50,7 @@ function LoginForm({ space, email: demoEmail, demoLabel }: PortalLoginProps) {
           {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />} Afficher le mot de passe
         </Button>
         {login.error && <Alert tone="danger">{login.error.message}</Alert>}
-        <Button type="submit" variant="secondary" isLoading={login.isPending}>Se connecter <ArrowRight size={18} aria-hidden="true" /></Button>
+        <Button type="submit" variant="primary" isLoading={login.isPending}>Se connecter <ArrowRight size={18} aria-hidden="true" /></Button>
       </form>
       <div className="ui-stack">
         <p>Remplir le formulaire avec le compte fictif</p>

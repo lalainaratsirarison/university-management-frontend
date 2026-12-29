@@ -36,7 +36,7 @@ export function RetentionForm({ rule, pending, error, onClose, onSave }: {
     {error && <Alert tone="danger">{error}</Alert>}
     <div className="ui-dialog-actions">
       <Button variant="outline" disabled={pending} onClick={onClose}>Annuler</Button>
-      <Button type="submit" variant="secondary" isLoading={pending}>{rule ? "Enregistrer la règle" : "Créer la règle"}</Button>
+      <Button type="submit" variant="primary" isLoading={pending}>{rule ? "Enregistrer la règle" : "Créer la règle"}</Button>
     </div>
   </form>;
 }

@@ -58,7 +58,7 @@ export function AccountForm({ defaults, pending, error, submitLabel, cancelTo, l
     <div className="ui-dialog-actions">
       {pending ? <Button variant="outline" disabled>Annuler</Button> :
         <Link to={cancelTo} className="ui-button ui-button--outline">Annuler</Link>}
-      <Button variant="secondary" type="submit" isLoading={pending}>{submitLabel}</Button>
+      <Button variant="primary" type="submit" isLoading={pending}>{submitLabel}</Button>
     </div>
   </form>;
 }

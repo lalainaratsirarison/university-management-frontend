@@ -45,7 +45,7 @@ export function DashboardPage() {
         {canReadAccounts && <Card tone="coral" className="ui-feature">
           <h2>{canManage ? "Créer un compte" : "Accès en lecture seule"}</h2>
           <p>{canManage ? "Ajoutez un utilisateur et préparez ses accès au portail." : "Consultez les comptes et leurs rôles depuis l’annuaire."}</p>
-          <Link className="ui-button ui-button--secondary" to={canManage ? "/utilisateurs/nouveau" : "/utilisateurs"}>
+          <Link className="ui-button ui-button--primary" to={canManage ? "/utilisateurs/nouveau" : "/utilisateurs"}>
             {canManage ? "Nouvel utilisateur" : "Ouvrir l’annuaire"} <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </Card>}

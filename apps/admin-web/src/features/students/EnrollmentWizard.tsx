@@ -176,7 +176,7 @@ export function EnrollmentWizard({ students, initialStudentId }: { students: rea
           {(error || confirm.error) && <Alert tone="danger">{error || confirm.error?.message}</Alert>}
           <div className="admin-enrollment-actions">
             {step > 0 && <Button variant="outline" disabled={confirm.isPending} onClick={() => go(step - 1)}><ArrowLeft size={17} aria-hidden="true" /> Précédent</Button>}
-            <Button type="submit" variant="secondary" isLoading={confirm.isPending}>
+            <Button type="submit" variant="primary" isLoading={confirm.isPending}>
               {step === 4 ? "Valider l’inscription" : step === 3 ? "Continuer vers la validation" : "Continuer"}
               {step < 4 && <ArrowRight size={17} aria-hidden="true" />}
             </Button>

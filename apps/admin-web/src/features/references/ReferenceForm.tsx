@@ -29,7 +29,7 @@ export function ReferenceForm({ entry, nextOrder, pending, error, onCancel, onSu
     {error && <Alert tone="danger">{error}</Alert>}
     <div className="ui-dialog-actions">
       <Button variant="outline" onClick={onCancel} disabled={pending}>Annuler</Button>
-      <Button type="submit" variant="secondary" isLoading={pending}>{entry ? "Enregistrer" : "Ajouter l’entrée"}</Button>
+      <Button type="submit" variant="primary" isLoading={pending}>{entry ? "Enregistrer" : "Ajouter l’entrée"}</Button>
     </div>
   </form>;
 }

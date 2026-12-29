@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Bell, CircleHelp, GraduationCap, LogOut, Menu, Search, Settings } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Bell, CircleHelp, GraduationCap, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Search, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/actions/Button";
 import { Dialog } from "../components/feedback/Dialog";
@@ -7,34 +7,65 @@ import { EmptyState } from "../components/feedback/EmptyState";
 import { SearchInput } from "../components/forms/SearchInput";
 import { Avatar } from "../components/data-display/Avatar";
 
-import { getNavigationLinks, PortalNavigation, type NavigationEntry } from "../components/navigation/PortalNavigation";
-export function PortalLayout({ space, name, detail, navigation, children, onSignOut }: {
+import { getNavigationLinks, PortalNavigation, type NavigationEntry, type NavigationItem } from "../components/navigation/PortalNavigation";
+
+const menuKey = "inedit.ui.menu";
+const profileItem: NavigationItem = { to: "/profil", label: "Profil et préférences", icon: Settings };
+
+function useNarrowScreen() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 1050px)").matches);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1050px)");
+    const update = () => setNarrow(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return narrow;
+}
+
+export function PortalLayout({ space, name, detail, navigation, footer = [profileItem], mobile, children, onSignOut }: {
   space: string;
   name: string;
   detail?: string;
   navigation: readonly NavigationEntry[];
+  footer?: readonly NavigationEntry[];
+  // Accès directs sur téléphone ; « Plus » ouvre le reste.
+  mobile: readonly NavigationItem[];
   children: ReactNode;
   onSignOut?: () => void;
 }) {
   const [dialog, setDialog] = useState<"menu" | "search" | "notifications" | "help">();
   const [query, setQuery] = useState("");
   const close = () => setDialog(undefined);
-  const sections = [...navigation, { to: "/profil", label: "Profil et préférences", icon: Settings }];
+  const narrow = useNarrowScreen();
+  const [reduced, setReduced] = useState(() => localStorage.getItem(menuKey) === "reduit");
+  const rail = narrow || reduced;
+  const sections = [...navigation, ...footer.filter((entry) => entry !== profileItem), profileItem];
+  function toggleMenu() {
+    localStorage.setItem(menuKey, reduced ? "complet" : "reduit");
+    setReduced(!reduced);
+  }
   const results = getNavigationLinks(sections).filter(({ label }) => label.toLocaleLowerCase("fr").includes(query.trim().toLocaleLowerCase("fr")));
-  return <div className="ui-portal">
+  return <div className="ui-portal" data-menu={rail ? "reduit" : undefined}>
     <a className="ui-skip" href="#main">Aller au contenu</a>
-    <aside className="ui-rail">
-      <Link className="ui-brand-mark" to="/" aria-label="UniPortail, accueil">U</Link>
-      <nav aria-label="Navigation principale"><PortalNavigation entries={navigation} rail /></nav>
-      <nav aria-label="Préférences">
-        <PortalNavigation entries={sections.slice(-1)} />
-        {onSignOut && <Button variant="ghost" className="ui-icon-button" aria-label="Se déconnecter" title="Se déconnecter" onClick={onSignOut}>
-          <LogOut size={21} aria-hidden="true" />
-        </Button>}
-      </nav>
+    <aside className="ui-side">
+      <Link className="ui-side-brand" to="/" aria-label="UniPortail, accueil">
+        <GraduationCap size={26} aria-hidden="true" /><span>UniPortail<small>{space}</small></span>
+      </Link>
+      <nav aria-label="Navigation principale"><PortalNavigation entries={navigation} footer={footer} rail={rail} /></nav>
+      <div className="ui-side-actions">
+        {!narrow && <button type="button" className="ui-nav-link" aria-label={reduced ? "Agrandir le menu" : "Réduire le menu"}
+          title={reduced ? "Agrandir le menu" : "Réduire le menu"} onClick={toggleMenu}>
+          {reduced ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={19} aria-hidden="true" />}
+          <span className="ui-nav-label">Réduire le menu</span>
+        </button>}
+        {onSignOut && <button type="button" className="ui-nav-link" aria-label="Se déconnecter" title="Se déconnecter" onClick={onSignOut}>
+          <LogOut size={19} aria-hidden="true" /><span className="ui-nav-label">Se déconnecter</span>
+        </button>}
+      </div>
     </aside>
     <header className="ui-topbar">
-      <Link to="/" className="ui-topbar-brand"><GraduationCap size={21} aria-hidden="true" /> UniPortail <small>{space}</small></Link>
+      <Link to="/" className="ui-topbar-brand" aria-label="UniPortail, accueil"><GraduationCap size={24} aria-hidden="true" /></Link>
       <Button variant="outline" className="ui-topbar-search" onClick={() => setDialog("search")} aria-label="Rechercher une rubrique">
         <Search size={18} aria-hidden="true" /><span>Rechercher une rubrique…</span>
       </Button>
@@ -48,8 +79,8 @@ export function PortalLayout({ space, name, detail, navigation, children, onSign
     </header>
     <main id="main" className="ui-portal-main" tabIndex={-1}>{children}</main>
     <nav className="ui-bottom-nav" aria-label="Navigation mobile">
-      <PortalNavigation entries={getNavigationLinks(navigation).slice(0, 3)} />
-      <Button variant="ghost" className="ui-nav-link" onClick={() => setDialog("menu")}><Menu size={21} aria-hidden="true" /><span>Menu</span></Button>
+      <PortalNavigation entries={mobile} />
+      <Button variant="ghost" className="ui-nav-link" onClick={() => setDialog("menu")}><Menu size={20} aria-hidden="true" /><span className="ui-nav-label">Plus</span></Button>
     </nav>
     <Dialog title="Navigation" open={dialog === "menu"} onClose={close}>
       <nav className="ui-menu-list" aria-label="Toutes les rubriques">

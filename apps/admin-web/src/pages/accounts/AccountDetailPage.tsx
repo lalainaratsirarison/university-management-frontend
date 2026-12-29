@@ -51,7 +51,7 @@ function AssignRole({ account, open, onClose, onSuccess }: {
       </> : <Alert>Aucun rôle actif supplémentaire ne peut être attribué à ce compte.</Alert>}
       <div className="ui-dialog-actions">
         <Button variant="outline" disabled={mutation.isPending} onClick={onClose}>Annuler</Button>
-        {available.length > 0 && <Button variant="secondary" type="submit" isLoading={mutation.isPending}>Confirmer l’attribution</Button>}
+        {available.length > 0 && <Button variant="primary" type="submit" isLoading={mutation.isPending}>Confirmer l’attribution</Button>}
       </div>
     </form>
   </Dialog>;
@@ -66,7 +66,7 @@ function AccountDetail({ account, canManage }: { account: Account; canManage: bo
 
   return <div className="ui-dashboard">
     <AccountHeading account={account} actions={canManage && <>
-      <Link to={"/utilisateurs/" + account.id + "/modifier"} className="ui-button ui-button--secondary">
+      <Link to={"/utilisateurs/" + account.id + "/modifier"} className="ui-button ui-button--primary">
         <Pencil size={16} aria-hidden="true" /> Modifier le compte
       </Link>
       {canManageRoles && <Button variant="outline" onClick={() => { setRoleNotice(false); setAssigning(true); }}>

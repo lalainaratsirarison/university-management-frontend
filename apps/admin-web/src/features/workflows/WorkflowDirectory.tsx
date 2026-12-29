@@ -49,7 +49,7 @@ export function WorkflowDirectory({ workflows }: { workflows: readonly Workflow[
 
   return <div className="ui-dashboard">
     <PageHeader title="Workflows et circuits de validation" description="Configurez les étapes, les transitions et les rôles autorisés pour chaque circuit."
-      action={canEditWorkflows && <Button variant="secondary" onClick={() => { create.reset(); setCreating(true); }}>
+      action={canEditWorkflows && <Button variant="primary" onClick={() => { create.reset(); setCreating(true); }}>
         <Plus size={18} aria-hidden="true" /> Nouveau workflow
       </Button>} />
     <div role="status" className="ui-alert ui-alert--success admin-policy-feedback">{notice}</div>
@@ -124,7 +124,7 @@ export function WorkflowDirectory({ workflows }: { workflows: readonly Workflow[
         {create.error && <Alert tone="danger">{create.error.message}</Alert>}
         <div className="ui-dialog-actions">
           <Button variant="outline" disabled={create.isPending} onClick={() => setCreating(false)}>Annuler</Button>
-          <Button type="submit" variant="secondary" isLoading={create.isPending}>Créer le workflow</Button>
+          <Button type="submit" variant="primary" isLoading={create.isPending}>Créer le workflow</Button>
         </div>
       </form>}
     </Dialog>

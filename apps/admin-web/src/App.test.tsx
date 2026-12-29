@@ -145,7 +145,6 @@ describe("rôles et matrice sur mocks", () => {
     renderApp("/roles/matrice?role=BIBLIOTHEQUE");
     expect(await screen.findByRole("switch", { name })).toBeChecked();
     const navigation = within(screen.getByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(navigation.getByRole("button", { name: "Comptes et sécurité" }));
     fireEvent.click(navigation.getByRole("link", { name: "Utilisateurs" }));
     fireEvent.click(await screen.findByRole("link", { name: "Julien Lefèvre" }));
     fireEvent.click(await screen.findByRole("button", { name: "Attribuer un rôle" }));
@@ -155,7 +154,6 @@ describe("rôles et matrice sur mocks", () => {
     expect(await screen.findByText("Rôle attribué.")).toBeInTheDocument();
     expect(screen.getAllByText("Service bibliothèque").length).toBeGreaterThan(0);
 
-    fireEvent.click(navigation.getByRole("button", { name: "Comptes et sécurité" }));
     fireEvent.click(navigation.getByRole("link", { name: "Rôles et permissions" }));
     fireEvent.click(await screen.findByRole("link", { name: "Service bibliothèque" }));
     fireEvent.click(await screen.findByRole("switch", { name: "Rôle actif" }));
@@ -185,7 +183,7 @@ describe("sessions et audit sur mocks", () => {
     renderApp("/");
     await signIn();
     const navigation = within(await screen.findByRole("navigation", { name: "Navigation principale" }));
-    const group = navigation.getByRole("button", { name: "Comptes et sécurité" });
+    const group = navigation.getByRole("button", { name: "Comptes et accès" });
     expect(group).toHaveAttribute("aria-expanded", "false");
     expect(navigation.queryByRole("link", { name: "Sessions utilisateurs" })).not.toBeInTheDocument();
 
@@ -205,7 +203,6 @@ describe("sessions et audit sur mocks", () => {
     expect(await within(row).findByText("Révoquée")).toBeInTheDocument();
     expect(sessions.getByText("Cette session")).toBeInTheDocument();
 
-    fireEvent.click(group);
     fireEvent.click(navigation.getByRole("link", { name: "Journal d’audit" }));
     await screen.findByRole("table", { name: "Événements du journal d’audit" });
     fireEvent.change(screen.getByRole("combobox", { name: "Filtrer par module" }), { target: { value: "Sessions" } });
@@ -222,7 +219,7 @@ describe("sessions et audit sur mocks", () => {
     await signIn("Direction · lecture seule");
     expect(await screen.findByRole("heading", { name: "Accès interdit" })).toBeInTheDocument();
     const navigation = within(screen.getByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(navigation.getByRole("button", { name: "Comptes et sécurité" }));
+    fireEvent.click(navigation.getByRole("button", { name: "Comptes et accès" }));
     expect(navigation.queryByRole("link", { name: "Journal d’audit" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("link", { name: /Profil de / }));
@@ -243,7 +240,7 @@ describe("paramètres et référentiels sur mocks", () => {
     const app = renderApp("/");
     await signIn();
     const menu = within(await screen.findByRole("navigation", { name: "Navigation principale" }));
-    const group = menu.getByRole("button", { name: "Administration" });
+    const group = menu.getByRole("button", { name: "Réglages" });
     expect(menu.queryByRole("link", { name: "Paramètres système" })).not.toBeInTheDocument();
     fireEvent.click(group);
     expect(group).toHaveAttribute("aria-expanded", "true");
@@ -292,7 +289,7 @@ describe("paramètres et référentiels sur mocks", () => {
     expect(within(row).getByRole("button", { name: "Activer Déplacement autorisé" })).toBeInTheDocument();
 
     const menu = within(screen.getByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(menu.getByRole("button", { name: "Comptes et sécurité" }));
+    fireEvent.click(menu.getByRole("button", { name: "Comptes et accès" }));
     fireEvent.click(menu.getByRole("link", { name: "Journal d’audit" }));
     expect(await screen.findByRole("row", { name: /Statut d’une entrée modifié.*DEPLACEMENT/ })).toBeInTheDocument();
   });
@@ -302,7 +299,7 @@ describe("paramètres et référentiels sur mocks", () => {
     await signIn("Direction · lecture seule");
     expect(await screen.findByRole("heading", { name: "Accès interdit" })).toBeInTheDocument();
     const menu = within(screen.getByRole("navigation", { name: "Navigation principale" }));
-    expect(menu.queryByRole("button", { name: "Administration" })).not.toBeInTheDocument();
+    expect(menu.queryByRole("button", { name: "Réglages" })).not.toBeInTheDocument();
   });
 });
 
@@ -311,7 +308,7 @@ describe("numérotation et feature flags sur mocks", () => {
     renderApp("/");
     await signIn();
     const menu = within(await screen.findByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(menu.getByRole("button", { name: "Administration" }));
+    fireEvent.click(menu.getByRole("button", { name: "Réglages" }));
     fireEvent.click(menu.getByRole("link", { name: "Numérotation automatique" }));
     await screen.findByRole("table", { name: "Séquences d’identifiants" });
     fireEvent.click(screen.getByRole("button", { name: "Nouvelle séquence" }));
@@ -368,7 +365,7 @@ describe("jobs, intégrations et maintenance sur mocks", () => {
     renderApp("/");
     await signIn();
     const menu = within(await screen.findByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(menu.getByRole("button", { name: "Administration" }));
+    fireEvent.click(menu.getByRole("button", { name: "Réglages" }));
     fireEvent.click(menu.getByRole("link", { name: "Jobs et intégrations" }));
     expect(await screen.findByRole("heading", { name: "1 incident" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Relancer la sauvegarde" }));
@@ -382,7 +379,6 @@ describe("jobs, intégrations et maintenance sur mocks", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Tester Connecteur ENT" }));
     expect(await screen.findByText(/Connecteur ENT dégradé/)).toBeInTheDocument();
-    fireEvent.click(menu.getByRole("button", { name: "Administration" }));
     fireEvent.click(menu.getByRole("link", { name: "Maintenance et sauvegardes" }));
     const table = within(await screen.findByRole("table", { name: "Historique des sauvegardes" }));
     const backup = within(table.getByRole("row", { name: new RegExp(backupId) }));
@@ -418,7 +414,7 @@ describe("workflows et rétention sur mocks", () => {
     renderApp("/");
     await signIn();
     const menu = within(await screen.findByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(menu.getByRole("button", { name: "Administration" }));
+    fireEvent.click(menu.getByRole("button", { name: "Réglages" }));
     fireEvent.click(menu.getByRole("link", { name: "Workflows" }));
     expect(await screen.findByRole("heading", { name: "Workflows et circuits de validation" })).toBeInTheDocument();
     fillForm(within(screen.getByRole("main")), { "Libellé de l’étape": "Vérification du dossier", "Vers Validé": "Approuver le dossier" });
@@ -458,8 +454,8 @@ describe("liste et fiche étudiant sur mocks", () => {
     renderApp("/");
     await signIn();
     const nav = within(await screen.findByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(nav.getByRole("button", { name: "Scolarité" }));
-    fireEvent.click(nav.getByRole("link", { name: "Étudiants" }));
+    fireEvent.click(nav.getByRole("button", { name: "Étudiants" }));
+    fireEvent.click(nav.getByRole("link", { name: "Dossiers étudiants" }));
     await screen.findByRole("table", { name: "Liste des étudiants" });
     fireEvent.click(screen.getByRole("button", { name: "Page suivante" }));
     expect(await screen.findByRole("row", { name: /Nora Martin/ })).toBeInTheDocument();
@@ -536,8 +532,8 @@ describe("inscription annuelle et historique sur mocks", () => {
     expect(result.getByText("60 / 60")).toBeInTheDocument();
     fireEvent.click(result.getByRole("button", { name: "Fermer" }));
     const nav = within(screen.getByRole("navigation", { name: "Navigation principale" }));
-    fireEvent.click(nav.getByRole("button", { name: "Scolarité" }));
-    expect(nav.queryByRole("link", { name: "Inscription annuelle" })).not.toBeInTheDocument();
+    fireEvent.click(nav.getByRole("button", { name: "Étudiants" }));
+    expect(nav.queryByRole("link", { name: "Inscriptions annuelles" })).not.toBeInTheDocument();
   });
 });
 

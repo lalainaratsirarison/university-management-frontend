@@ -72,7 +72,7 @@ export function MaintenanceDashboard({ state }: { state: OperationsState }) {
 
   return <div className="ui-dashboard">
     <PageHeader title="Maintenance et sauvegardes" description="Consultez les points de restauration et simulez les opérations de maintenance du portail."
-      action={canManageMaintenance && <Button variant="secondary" onClick={() => open({ kind: "backup" })}>
+      action={canManageMaintenance && <Button variant="primary" onClick={() => open({ kind: "backup" })}>
         <Plus size={18} aria-hidden="true" /> Créer une sauvegarde
       </Button>} />
     {notice && <Alert tone="success">{notice}</Alert>}
@@ -133,7 +133,7 @@ export function MaintenanceDashboard({ state }: { state: OperationsState }) {
         {mutation.error && <Alert tone="danger">{mutation.error.message}</Alert>}
         <div className="ui-dialog-actions">
           <Button variant="outline" disabled={mutation.isPending} onClick={close}>Annuler</Button>
-          <Button variant="secondary" type="submit" isLoading={mutation.isPending}>{confirmLabel}</Button>
+          <Button variant="primary" type="submit" isLoading={mutation.isPending}>{confirmLabel}</Button>
         </div>
       </form>}
     </Dialog>

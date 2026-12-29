@@ -45,7 +45,7 @@ export function AccountDirectory({ canManage }: { canManage: boolean }) {
 
   return <div className="ui-dashboard">
     <PageHeader title="Gestion des comptes utilisateurs" description="Administration des accès et des rôles"
-      action={canManage && <Link className="ui-button ui-button--secondary" to="/utilisateurs/nouveau">
+      action={canManage && <Link className="ui-button ui-button--primary" to="/utilisateurs/nouveau">
         <Plus size={18} aria-hidden="true" /> Nouvel utilisateur
       </Link>} />
     {accountsQuery.isPending ? <Card className="ui-panel"><Skeleton label="Chargement des utilisateurs" /></Card> :

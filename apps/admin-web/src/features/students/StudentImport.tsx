@@ -160,7 +160,7 @@ export function StudentImport({ students }: { students: readonly Student[] }) {
       <div className="ui-panel-header">
         <span role="status">{valid.length} {report ? "dossiers importés" : "lignes valides"} · {rejected} {report ? "lignes rejetées" : "lignes avec erreur"}</span>
         {report ? <Link className="ui-button ui-button--outline" to="/etudiants">Voir les étudiants</Link> :
-          <Button variant="secondary" disabled={!valid.length} isLoading={submit.isPending}
+          <Button variant="primary" disabled={!valid.length} isLoading={submit.isPending}
             onClick={() => submit.mutate(preview)}>{valid.length === 1 ? "Importer la ligne valide" : "Importer les " + valid.length + " lignes valides"}</Button>}
       </div>
       {submit.error && <Alert tone="danger">{submit.error.message}</Alert>}

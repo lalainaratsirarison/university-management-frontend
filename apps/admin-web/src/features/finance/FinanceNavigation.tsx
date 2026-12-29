@@ -1,14 +1,16 @@
-import { NavLink } from "react-router-dom";
-
-const links = [
-  ["/finance", "Vue d’ensemble"], ["/finance/frais", "Types de frais"], ["/finance/tarifs", "Tarifs"],
-  ["/finance/charges", "Charges"], ["/finance/echeanciers", "Échéanciers"], ["/finance/impayes", "Impayés"],
-  ["/finance/factures", "Factures"], ["/finance/paiements", "Paiements"], ["/finance/recus", "Reçus"], ["/finance/remboursements", "Remboursements"],
-  ["/finance/remises", "Remises"], ["/finance/penalites", "Pénalités"], ["/finance/caisse", "Caisse"], ["/finance/rapports", "Rapports"],
-] as const;
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { currentItem } from "@university/ui";
+import { financeGroups } from "../../layouts/adminNavigation";
 
 export function FinanceNavigation() {
-  return <nav className="ui-inline" aria-label="Rubriques de la scolarité financière">
-    {links.map(([to, label]) => <NavLink key={to} to={to} end className="ui-button ui-button--outline ui-button--sm">{label}</NavLink>)}
+  const { pathname } = useLocation();
+  const active = currentItem(financeGroups, pathname);
+  return <nav className="admin-section-nav" aria-label="Rubriques de la scolarité financière">
+    <div className="ui-tabs">
+      {financeGroups.map((group) => <Link key={group.id} to={group.to} aria-current={group === active ? "true" : undefined}>{group.label}</Link>)}
+    </div>
+    {active?.pages && <div className="ui-inline">
+      {active.pages.map(({ to, label }) => <NavLink key={to} to={to} end className="ui-button ui-button--outline ui-button--sm">{label}</NavLink>)}
+    </div>}
   </nav>;
 }
