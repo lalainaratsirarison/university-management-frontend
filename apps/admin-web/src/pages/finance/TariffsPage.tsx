@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, DataTable, PageHeader, Panel, SearchInput, Select, type Column } from "@university/ui";
+import { Alert, Badge, Button, countViews, DataTable, FilterBar, ListLayout, ListViews, PageHeader, SearchInput, Select, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
@@ -20,8 +20,8 @@ export function TariffsPage() {
   const [year, setYear] = useState("");
   const [status, setStatus] = useState("");
   const { tariffs } = mockFinance.list();
-  const rows = tariffs.filter((row) => (!year || row.year === year) && (!status || row.status === status)
-    && normalizeSearch([row.label, row.code, row.feeLabel, row.program].join(" ")).includes(normalizeSearch(query)));
+  const filtered = tariffs.filter((row) => (!year || row.year === year) && normalizeSearch([row.label, row.code, row.feeLabel, row.program].join(" ")).includes(normalizeSearch(query)));
+  const rows = filtered.filter((entry) => !status || entry.status === status);
   const columns: Column<Tariff>[] = [
     { id: "tariff", label: "Tarif", render: (row) => <div className="ui-item-copy"><strong>{row.label}</strong><small>{row.code} · V{row.version} · {row.feeLabel}</small></div> },
     { id: "scope", label: "Contexte", render: (row) => <div className="ui-item-copy"><strong>{row.program}</strong><small>{row.year} · {row.levelLabel}</small></div> },
@@ -41,26 +41,24 @@ export function TariffsPage() {
     {canManageCharges && tariff.status === "active" && <Link className="ui-button ui-button--outline ui-button--sm"
       to={"/finance/charges?tarif=" + tariff.id}>Générer des charges</Link>}
   </div> });
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Tarifs" }]} />
-    <PageHeader title="Tarifs" description="Définissez les montants par année universitaire, formation et niveau."
+  return <div className="ui-list-page">
+    <PageHeader title="Tarifs"
       action={canConfigureFinance && <Button onClick={() => setAction({ kind: "new" })}>Nouveau tarif</Button>} />
     <FinanceNavigation />
     {message && <Alert tone="success">{message}</Alert>}
-    <Panel title="Tarifs et versions">
-      <div className="admin-settings-fields">
-        <SearchInput label="Rechercher un tarif" value={query} onChange={(event) => setQuery(event.target.value)} />
-        <Select label="Année universitaire" value={year} onChange={(event) => setYear(event.target.value)}>
-          <option value="">Toutes les années</option>
-          {[...new Set(tariffs.map((row) => row.year))].map((id) => <option key={id}>{id}</option>)}
-        </Select>
-        <Select label="Statut" value={status} onChange={(event) => setStatus(event.target.value)}>
-          <option value="">Tous les statuts</option>
-          {(["draft", "active", "archived"] as const).map((value) => <option key={value} value={value}>{financeStatuses[value]}</option>)}
-        </Select>
-      </div>
+    <ListViews label="Statut du tarif" value={status} onChange={setStatus}
+      views={countViews(filtered, { draft: financeStatuses.draft, active: financeStatuses.active, archived: financeStatuses.archived }, (entry) => entry.status, "Tous")} />
+    <FilterBar result={rows.length + (rows.length > 1 ? " tarifs" : " tarif")}
+      onReset={query || year || status ? () => { setQuery(""); setYear(""); setStatus(""); } : undefined}
+      search={<SearchInput label="Rechercher un tarif" value={query} onChange={(event) => setQuery(event.target.value)} />}>
+      <Select label="Année universitaire" value={year} onChange={(event) => setYear(event.target.value)}>
+        <option value="">Toutes les années</option>
+        {[...new Set(tariffs.map((row) => row.year))].map((id) => <option key={id}>{id}</option>)}
+      </Select>
+    </FilterBar>
+    <ListLayout>
       <DataTable key={[query, year, status].join("|")} caption="Tarifs et versions" columns={columns} rows={rows} rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
     {action && (action.kind === "new" || action.kind === "edit" || action.kind === "revise") &&
       <TariffEditor current={action.kind === "edit" ? action.tariff : undefined} source={action.kind === "revise" ? action.tariff : undefined}
         actorId={profile.id} onClose={() => setAction(undefined)} onSave={() => setMessage("Brouillon du tarif enregistré.")} />}

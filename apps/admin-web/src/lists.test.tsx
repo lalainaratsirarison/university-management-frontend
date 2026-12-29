@@ -26,6 +26,9 @@ it.each([
   ["/roles", "Statut du rôle"], ["/enseignants", "Statut de l’enseignant"], ["/evaluations", "Statut de l’évaluation"], ["/notes", "Statut de l’évaluation"],
   ["/notes/publiees", "Statut de l’évaluation"], ["/examens", "Statut de l’épreuve"], ["/examens/sessions", "Statut de la session"],
   ["/presences", "Statut de l’appel"], ["/presences/justificatifs", "Statut du justificatif"], ["/bulletins", "Statut du bulletin"],
+  ["/finance/factures", "Statut de la facture"], ["/finance/paiements", "Statut du paiement"], ["/finance/charges", "Statut de la charge"],
+  ["/finance/tarifs", "Statut du tarif"], ["/finance/caisse", "Statut de la caisse"], ["/finance/remises", "Statut de la remise"],
+  ["/finance/remboursements", "Statut du remboursement"], ["/documents", "Statut du document"], ["/documents/modeles", "Document produit"],
   ["/classes", "Statut de la classe"], ["/programmes", "Statut du programme"], ["/enseignements", "Statut de l’enseignement"],
 ])("accorde les vues et le tableau (%s)", async (path, label) => {
   await open(path);

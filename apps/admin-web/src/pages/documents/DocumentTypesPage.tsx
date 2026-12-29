@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Alert, Badge, Button, DataTable, Input, ListLayout, PageHeader, Select, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { DocumentNavigation } from "../../features/documents/DocumentNavigation";
@@ -28,15 +28,14 @@ export function DocumentTypesPage() {
     <Button size="sm" variant="outline" onClick={() => setAction({ kind: "edit", type })}>Modifier</Button>
     <Button size="sm" variant="ghost" onClick={() => setAction({ kind: "toggle", type })}>{type.active ? "Désactiver" : "Réactiver"}</Button>
   </div> });
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Documents", to: "/documents" }, { label: "Types de documents" }]} />
-    <PageHeader title="Types de documents" description="Configurez les formats et le traitement attendu pour chaque type de pièce."
+  return <div className="ui-list-page">
+    <PageHeader title="Types de documents"
       action={canConfigureDocuments && <Button onClick={() => setAction("new")}>Nouveau type de document</Button>} />
     <DocumentNavigation />
     {message && <Alert tone="success">{message}</Alert>}
-    <Panel title="Référentiel documentaire">
+    <ListLayout>
       <DataTable caption="Types de documents" rows={mockDocuments.types()} columns={columns} rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
     {(action === "new" || (typeof action === "object" && action.kind === "edit")) &&
       <AdminFormDialog title={previous ? "Modifier le type" : "Nouveau type de document"} onClose={() => setAction(undefined)} onSave={(form) => {
         mockDocuments.saveType({ code: field(form, "code"), name: field(form, "name"), category: field(form, "category") as DocumentType["category"],

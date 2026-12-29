@@ -10,7 +10,9 @@ export function DocumentStatusBadge({ record }: { record: DocumentRecord }) {
   </Badge>;
 }
 
-export function DocumentTable({ rows, caption = "Registre des documents" }: { rows: DocumentRecord[]; caption?: string }) {
+export function DocumentTable({ rows, caption = "Registre des documents", selected, onSelect }: {
+  rows: DocumentRecord[]; caption?: string; selected?: string; onSelect?: (row: DocumentRecord) => void;
+}) {
   const columns: Column<DocumentRecord>[] = [
     { id: "document", label: "Document", render: (row) => <div className="ui-item-copy"><Link to={"/documents/" + row.id}>{row.title}</Link>
       <small>{row.reference} · {row.typeName}{row.confidential ? " · Confidentiel" : ""}</small></div> },
@@ -20,5 +22,5 @@ export function DocumentTable({ rows, caption = "Registre des documents" }: { ro
       <small>{studentDate.format(new Date(row.versions[0].uploadedAt))}</small></div> },
     { id: "status", label: "Statut", render: (row) => <DocumentStatusBadge record={row} /> },
   ];
-  return <DataTable columns={columns} rows={rows} caption={caption} rowKey={({ id }) => id} />;
+  return <DataTable columns={columns} rows={rows} caption={caption} rowKey={({ id }) => id} selected={selected} onSelect={onSelect} />;
 }

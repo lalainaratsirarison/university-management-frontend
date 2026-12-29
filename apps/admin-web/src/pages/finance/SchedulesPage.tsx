@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Badge, Breadcrumb, Button, DataTable, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Badge, Button, DataTable, ListLayout, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
 import { ScheduleEditor } from "../../features/finance/ScheduleEditor";
 import { currentSchedule, financeStatuses, formatMoney, type PaymentSchedule } from "@university/mocks/finance/financeModels";
@@ -28,9 +28,8 @@ export function SchedulesPage() {
     } },
     { id: "status", label: "Statut", render: ({ status }) => <Badge variant={status === "active" ? "success" : "default"}>{financeStatuses[status]}</Badge> },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Échéanciers" }]} />
-    <PageHeader title="Échéanciers" description="Répartissez les charges actives en échéances datées."
+  return <div className="ui-list-page">
+    <PageHeader title="Échéanciers"
       action={canManageCharges && <Button disabled={!eligible.length} onClick={() => setCreating(true)}>Nouvel échéancier</Button>} />
     <FinanceNavigation />
     {creating && canManageCharges && <Panel title="Sélection de la charge">
@@ -40,7 +39,7 @@ export function SchedulesPage() {
       </Select>
       {!eligible.length && <p>Aucune nouvelle charge à échelonner.</p>}
     </Panel>}
-    <Panel title="Échéanciers enregistrés"><DataTable caption="Échéanciers" rows={data.schedules} columns={columns} rowKey={({ id }) => id} /></Panel>
+    <ListLayout><DataTable caption="Échéanciers" rows={data.schedules} columns={columns} rowKey={({ id }) => id} /></ListLayout>
     {creating && charge && <ScheduleEditor charge={charge} actorId={profile.id} onClose={() => { setCreating(false); setChargeId(""); }}
       onSave={({ id }) => navigate("/finance/echeanciers/" + id)} />}
   </div>;

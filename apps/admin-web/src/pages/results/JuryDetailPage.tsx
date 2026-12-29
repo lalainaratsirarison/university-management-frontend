@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ClipboardCheck, GraduationCap, TriangleAlert } from "lucide-react";
 import { Alert, Badge, Breadcrumb, Button, EmptyState, PageHeader, Panel } from "@university/ui";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
 import { JuryActions } from "../../features/results/JuryActions";
@@ -35,10 +34,10 @@ function JuryDetail({ initial }: { initial: Jury }) {
         {jury.status === "published" && <Link className="ui-button ui-button--primary" to={"/bulletins?jury=" + jury.id}>Voir les bulletins</Link>}
       </div>} />
     {message && <Alert tone="success">{message}</Alert>}
-    <section className="ui-metrics admin-configuration-metrics" aria-label="État du jury">
-      <ConfigurationMetric label="Étudiants" value={String(jury.rows.length)} icon={GraduationCap} tone="ink" />
-      <ConfigurationMetric label="Dossiers prêts" value={String(jury.rows.length - incomplete)} icon={ClipboardCheck} />
-      <ConfigurationMetric label="Dossiers incomplets" value={String(incomplete)} icon={TriangleAlert} />
+    <section className="admin-figures" aria-label="État du jury">
+      <ConfigurationMetric label="Étudiants" value={String(jury.rows.length)} />
+      <ConfigurationMetric label="Dossiers prêts" value={String(jury.rows.length - incomplete)} />
+      <ConfigurationMetric label="Dossiers incomplets" value={String(incomplete)} />
     </section>
     <Panel title="Préparation et publication">
       <p>{rule.compensation ? "Compensation par UE à partir de 10 / 20" : "Seuil propre à chaque matière"} · {rule.unjustifiedAsZero ? "Absence non justifiée comptée à zéro" : "Absences non justifiées à traiter"} · Programme V{scope.version}</p>

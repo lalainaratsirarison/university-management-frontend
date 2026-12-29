@@ -36,7 +36,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, pageSize = 25, se
   const visiblePage = Math.min(page, lastPage);
   const compare = columns.find((column) => column.id === sort?.id)?.compare;
   const sorted = compare ? [...rows].sort((a, b) => compare(a, b) * (sort?.descending ? -1 : 1)) : rows;
-  if (!rows.length) return <EmptyState title="Aucun résultat" description="Modifiez vos critères de recherche." />;
+  if (!rows.length) return <EmptyState title="Aucun résultat" description="Rien à afficher pour cette sélection." />;
   return <>
     <div className="ui-table-scroll" tabIndex={0} role="region" aria-labelledby={captionId}>
       <table className="ui-table" data-selectable={onSelect ? "" : undefined}>

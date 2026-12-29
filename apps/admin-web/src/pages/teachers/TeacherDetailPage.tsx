@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { BookOpen, CalendarClock, Clock } from "lucide-react";
 import { Alert, Avatar, Badge, Breadcrumb, Card, EmptyState, PageHeader, Panel } from "@university/ui";
 import { mockAcademicStructure } from "@university/mocks/academic-structure/mockAcademicStructure";
 import { activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
@@ -38,10 +37,10 @@ export function TeacherDetailPage() {
         </div>} />
     </Card>
     {typeof state?.message === "string" && <Alert tone="success">{state.message}</Alert>}
-    <section className="ui-metrics admin-configuration-metrics" aria-label="Charge pédagogique prévue">
-      <ConfigurationMetric label="Charge prévue" value={formatHours(open.reduce((sum, { hours }) => sum + hours, 0))} detail={currentYear} icon={Clock} />
-      <ConfigurationMetric label="Affectations ouvertes" value={String(open.length)} icon={BookOpen} />
-      <ConfigurationMetric label="Disponibilités par semaine" value={String(teacher.availability.length)} icon={CalendarClock} />
+    <section className="admin-figures" aria-label="Charge pédagogique prévue">
+      <ConfigurationMetric label="Charge prévue" value={formatHours(open.reduce((sum, { hours }) => sum + hours, 0))} detail={currentYear} />
+      <ConfigurationMetric label="Affectations ouvertes" value={String(open.length)} />
+      <ConfigurationMetric label="Disponibilités par semaine" value={String(teacher.availability.length)} />
     </section>
     <div className="admin-structure-grid">
       <Panel title="Informations professionnelles">

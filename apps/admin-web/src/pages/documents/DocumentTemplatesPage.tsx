@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, DataTable, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Alert, Badge, Button, countViews, DataTable, ListLayout, ListViews, PageHeader, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { DocumentNavigation } from "../../features/documents/DocumentNavigation";
 import { DocumentTemplateEditor } from "../../features/documents/DocumentTemplateEditor";
@@ -35,18 +35,15 @@ export function DocumentTemplatesPage() {
     {canGenerateDocuments && template.status === "active" && <Link className="ui-button ui-button--outline ui-button--sm"
       to={"/documents/generation?type=" + template.kind}>Utiliser le modèle</Link>}
   </div> });
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Documents", to: "/documents" }, { label: "Modèles" }]} />
-    <PageHeader title="Modèles documentaires" description="Versionnez les titres et les textes qui encadrent les données métier dans les PDF."
+  return <div className="ui-list-page">
+    <PageHeader title="Modèles documentaires"
       action={canConfigureDocuments && <Button onClick={() => setAction("new")}>Nouveau modèle</Button>} />
     <DocumentNavigation />
     {message && <Alert tone="success">{message}</Alert>}
-    <Panel title="Modèles et versions">
-      <Select label="Document produit" value={filter} onChange={(event) => setFilter(event.target.value)}>
-        <option value="">Tous les documents</option>{Object.entries(generatedKinds).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-      </Select>
+    <ListViews label="Document produit" value={filter} onChange={setFilter} views={countViews(data, generatedKinds, ({ kind }) => kind)} />
+    <ListLayout>
       <DataTable key={filter} caption="Modèles documentaires" columns={columns} rows={rows} rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
     {action && (action === "new" || action.kind !== "activate") && <DocumentTemplateEditor
       current={action !== "new" && action.kind === "edit" ? action.template : undefined}
       base={action !== "new" && action.kind === "revise" ? action.template : undefined}

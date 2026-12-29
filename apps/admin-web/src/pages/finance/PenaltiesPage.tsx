@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, DataTable, PageHeader, Panel, type Column } from "@university/ui";
+import { Alert, Badge, Button, DataTable, PageHeader, Panel, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { academicDate } from "@university/mocks/academic-years/mockAcademicYears";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
@@ -45,8 +45,7 @@ export function PenaltiesPage() {
     } },
   ];
   return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Pénalités" }]} />
-    <PageHeader title="Pénalités de retard" description="Configurez les règles, simulez le calcul et consultez les applications."
+    <PageHeader title="Pénalités de retard"
       action={<div className="ui-inline">
         <Button variant="outline" onClick={() => setAction("preview")}>Simuler une pénalité</Button>
         {canConfigureFinance && <Button onClick={() => setAction("new")}>Nouvelle règle</Button>}

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { BookOpen, Clock, GraduationCap } from "lucide-react";
 import { Alert, Badge, Breadcrumb, Button, Card, Dialog, EmptyState, Input, PageHeader, Select, Textarea } from "@university/ui";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
@@ -67,10 +66,10 @@ function CurriculumDetail({ id }: { id: string | undefined }) {
     </div>
     {curriculum.description && <p className="ui-muted">{curriculum.description}</p>}
     {message && <Alert tone="success">{message}</Alert>}
-    <section className="ui-metrics admin-configuration-metrics" aria-label="Synthèse du programme">
-      <ConfigurationMetric label="Crédits ECTS" value={String(totals.credits)} icon={GraduationCap} tone="ink" />
-      <ConfigurationMetric label="Volume prévu" value={totals.hours + " h"} icon={Clock} />
-      <ConfigurationMetric label="Éléments constitutifs" value={String(rows.length)} icon={BookOpen} />
+    <section className="admin-figures" aria-label="Synthèse du programme">
+      <ConfigurationMetric label="Crédits ECTS" value={String(totals.credits)} />
+      <ConfigurationMetric label="Volume prévu" value={totals.hours + " h"} />
+      <ConfigurationMetric label="Éléments constitutifs" value={String(rows.length)} />
     </section>
     <Card className="ui-panel">
       <div className="admin-settings-fields">

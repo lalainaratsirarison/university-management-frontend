@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAdmin } from "../../layouts/AdminLayout";
-import { Award, BadgeCheck, CalendarCheck, IdCard } from "lucide-react";
+import { IdCard } from "lucide-react";
 import { Alert, Avatar, Badge, Breadcrumb, Card, Dialog, PageHeader, Tabs } from "@university/ui";
 import { ConfigurationMetric } from "../administration/ConfigurationMetric";
 import { activeAcademicYear } from "@university/mocks/academic-years/mockAcademicYears";
@@ -81,13 +81,11 @@ export function StudentRecord({ student, returnTo, search, notice }: { student: 
         <Link className="ui-button ui-button--outline" to={"/historique-academique?etudiant=" + student.id}>Historique académique</Link>
       </div>
     </Card>
-    <section className="ui-metrics admin-student-record-metrics" aria-label="Indicateurs du dossier étudiant">
-      <ConfigurationMetric label="Moyenne du semestre" value={average === null ? "—" : studentNumber.format(average) + " / 20"}
-        icon={Award} tone="ink" />
-      <ConfigurationMetric label="Crédits ECTS validés" value={student.credits + " / 180"} icon={BadgeCheck} />
-      <ConfigurationMetric label="Taux d’assiduité" value={rate === null ? "—" : rate + " %"} icon={CalendarCheck} />
-      <ConfigurationMetric label="Situation administrative" value={adminStatus} detail={[facultyForProgram(mockAcademicStructure.list(), enrollment.faculty)?.label, enrollment.year].filter(Boolean).join(" · ")}
-        icon={IdCard} tone="coral" />
+    <section className="admin-figures" aria-label="Indicateurs du dossier étudiant">
+      <ConfigurationMetric label="Moyenne du semestre" value={average === null ? "—" : studentNumber.format(average) + " / 20"} />
+      <ConfigurationMetric label="Crédits ECTS validés" value={student.credits + " / 180"} />
+      <ConfigurationMetric label="Taux d’assiduité" value={rate === null ? "—" : rate + " %"} />
+      <ConfigurationMetric label="Situation administrative" value={adminStatus} detail={[facultyForProgram(mockAcademicStructure.list(), enrollment.faculty)?.label, enrollment.year].filter(Boolean).join(" · ")} />
     </section>
     <div className="admin-student-tabs">
       <Tabs label="Dossier étudiant" tabs={tabs} />

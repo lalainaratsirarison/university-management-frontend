@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Badge, Breadcrumb, DataTable, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Badge, countViews, DataTable, ListLayout, ListViews, PageHeader, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
 import { formatMoney } from "@university/mocks/finance/financeModels";
 import { refundStatuses, type Refund } from "@university/mocks/finance/ledgerModels";
@@ -20,17 +20,13 @@ export function RefundsPage() {
     { id: "reason", label: "Motif", render: ({ reason }) => reason },
     { id: "status", label: "Statut", render: ({ status: value }) => <Badge>{refundStatuses[value]}</Badge> },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Remboursements" }]} />
-    <PageHeader title="Remboursements" description="Consultez les demandes et suivez leur traitement depuis le paiement d’origine." />
+  return <div className="ui-list-page">
+    <PageHeader title="Remboursements" />
     <FinanceNavigation />
-    <Panel title="Demandes de remboursement">
-      <Select label="Statut" value={status} onChange={(event) => setStatus(event.target.value)}>
-        <option value="">Tous les statuts</option>
-        {Object.entries(refundStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-      </Select>
+    <ListViews label="Statut du remboursement" value={status} onChange={setStatus} views={countViews(data.refunds, refundStatuses, (row) => row.status)} />
+    <ListLayout>
       <DataTable key={status} caption="Remboursements" rows={data.refunds.filter((row) => !status || row.status === status)}
         columns={columns} rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
   </div>;
 }

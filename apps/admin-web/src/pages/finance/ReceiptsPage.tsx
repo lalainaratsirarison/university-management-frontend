@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Badge, Breadcrumb, DataTable, PageHeader, Panel, SearchInput, type Column } from "@university/ui";
+import { Badge, DataTable, FilterBar, ListLayout, PageHeader, SearchInput, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
 import { formatMoney } from "@university/mocks/finance/financeModels";
 import { paymentStatuses, type Receipt } from "@university/mocks/finance/ledgerModels";
@@ -27,13 +27,13 @@ export function ReceiptsPage() {
       return payment && <Badge>{paymentStatuses[payment.status]}</Badge>;
     } },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Reçus" }]} />
-    <PageHeader title="Reçus de paiement" description="Retrouvez les justificatifs numérotés des encaissements simulés." />
+  return <div className="ui-list-page">
+    <PageHeader title="Reçus de paiement" />
     <FinanceNavigation />
-    <Panel title="Registre des reçus">
-      <SearchInput label="Rechercher un reçu" value={query} onChange={(event) => setQuery(event.target.value)} />
+    <FilterBar result={rows.length + (rows.length > 1 ? " reçus" : " reçu")} onReset={query ? () => setQuery("") : undefined}
+      search={<SearchInput label="Rechercher un reçu" value={query} onChange={(event) => setQuery(event.target.value)} />} />
+    <ListLayout>
       <DataTable key={query} caption="Reçus" columns={columns} rows={rows} rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
   </div>;
 }

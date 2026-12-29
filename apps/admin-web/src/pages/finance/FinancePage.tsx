@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarClock, ClipboardList, Wallet } from "lucide-react";
-import { Breadcrumb, DataTable, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { DataTable, FilterBar, PageHeader, Panel, Select, type Column } from "@university/ui";
 import { ConfigurationMetric } from "../../features/administration/ConfigurationMetric";
 import { mockAcademicYears } from "@university/mocks/academic-years/mockAcademicYears";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
@@ -46,21 +45,19 @@ export function FinancePage() {
     { id: "overdue", label: "Dont en retard", render: ({ overdue: value, currency }) => formatMoney(value, currency) },
   ];
   if (!year) columns.push({ id: "credit", label: "Crédit non affecté", render: ({ credit, currency }) => formatMoney(credit, currency) });
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière" }]} />
-    <PageHeader title="Scolarité financière" description="Suivez les frais, les charges des étudiants et leurs échéances."
+  return <div className="ui-list-page">
+    <PageHeader title="Scolarité financière"
       action={<Link className="ui-button ui-button--primary" to="/finance/charges">Voir les charges</Link>} />
     <FinanceNavigation />
-    <Panel title="Périmètre">
+    <FilterBar result={active.length + (active.length > 1 ? " charges actives" : " charge active")}>
       <Select label="Année universitaire" value={year} onChange={(event) => setYear(event.target.value)}>
         <option value="">Toutes les années</option>
         {mockAcademicYears.list().map(({ id }) => <option key={id}>{id}</option>)}
       </Select>
-    </Panel>
-    <section className="ui-metrics admin-configuration-metrics" aria-label="Indicateurs financiers">
-      <ConfigurationMetric icon={ClipboardList} tone="ink" label="Brouillons à traiter" value={String(charges.filter(({ status }) => status === "draft").length)} />
-      <ConfigurationMetric icon={Wallet} label="Charges actives" value={String(active.length)} />
-      <ConfigurationMetric icon={CalendarClock} label="Charges en retard" value={String(overdue.length)} />
+    </FilterBar>
+    <section className="admin-figures" aria-label="Indicateurs financiers">
+      <ConfigurationMetric label="Brouillons à traiter" value={String(charges.filter(({ status }) => status === "draft").length)} />
+      <ConfigurationMetric label="Charges en retard" value={String(overdue.length)} />
     </section>
     <Panel title="Soldes par devise" action={<Link className="ui-button ui-button--outline" to="/finance/impayes">Voir les impayés</Link>}>
       <DataTable caption="Soldes par devise" columns={columns} rows={[...totals.values()]} rowKey={({ currency }) => currency} />

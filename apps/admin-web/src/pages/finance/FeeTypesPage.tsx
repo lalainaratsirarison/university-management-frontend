@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, SearchInput, Select, Textarea, type Column } from "@university/ui";
+import { Alert, Badge, Button, DataTable, FilterBar, Input, ListLayout, PageHeader, SearchInput, Select, Textarea, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
@@ -26,16 +26,16 @@ export function FeeTypesPage() {
   </div> });
   const selected = action && action !== "new" ? action.fee : undefined;
   const archiving = action && action !== "new" && action.kind === "archive";
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Types de frais" }]} />
-    <PageHeader title="Types de frais" description="Configurez les catégories de frais utilisées dans les tarifs et les charges étudiantes."
+  return <div className="ui-list-page">
+    <PageHeader title="Types de frais"
       action={canConfigureFinance && <Button onClick={() => setAction("new")}>Nouveau type de frais</Button>} />
     <FinanceNavigation />
     {message && <Alert tone="success">{message}</Alert>}
-    <Panel title="Catalogue des frais">
-      <SearchInput label="Rechercher un type de frais" value={query} onChange={(event) => setQuery(event.target.value)} />
+    <FilterBar result={rows.length + (rows.length > 1 ? " types de frais" : " type de frais")} onReset={query ? () => setQuery("") : undefined}
+      search={<SearchInput label="Rechercher un type de frais" value={query} onChange={(event) => setQuery(event.target.value)} />} />
+    <ListLayout>
       <DataTable key={query} columns={columns} caption="Types de frais" rows={rows} rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
     {action && !archiving && <AdminFormDialog title={selected ? "Modifier le type de frais" : "Nouveau type de frais"}
       onClose={() => setAction(undefined)} onSave={(form) => {
         mockFinance.saveFee({ code: field(form, "code"), label: field(form, "label"), description: field(form, "description"),

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Breadcrumb, DataTable, Input, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { DataTable, FilterBar, Input, ListLayout, PageHeader, Select, type Column } from "@university/ui";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
 import { type Charge, currentSchedule, dueBalance, financeDay, formatMoney } from "@university/mocks/finance/financeModels";
 import { mockFinance } from "@university/mocks/finance/mockFinance";
@@ -18,18 +18,18 @@ export function OverdueChargesPage() {
     { id: "charge", label: "Charge", render: ({ charge }) => <Link to={"/finance/charges/" + charge.id}>{charge.code} · {charge.feeLabel}</Link> },
     { id: "overdue", label: "Solde en retard", render: ({ charge, amount }) => formatMoney(amount, charge.currency) },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Impayés" }]} />
-    <PageHeader title="Impayés" description="Consultez les montants restant dus sur les échéances dépassées à la date choisie." />
+  return <div className="ui-list-page">
+    <PageHeader title="Impayés" />
     <FinanceNavigation />
-    <Panel title="Charges et échéances en retard">
-      <div className="admin-settings-fields">
-        <Input label="Date de référence" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
-        <Select label="Année universitaire" value={year} onChange={(event) => setYear(event.target.value)}>
-          <option value="">Toutes les années</option>{[...new Set(data.charges.map((row) => row.year))].map((id) => <option key={id}>{id}</option>)}
-        </Select>
-      </div>
+    <FilterBar result={entries.length + (entries.length > 1 ? " charges en retard" : " charge en retard")}
+      onReset={year ? () => setYear("") : undefined}>
+      <Input label="Date de référence" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
+      <Select label="Année universitaire" value={year} onChange={(event) => setYear(event.target.value)}>
+        <option value="">Toutes les années</option>{[...new Set(data.charges.map((row) => row.year))].map((id) => <option key={id}>{id}</option>)}
+      </Select>
+    </FilterBar>
+    <ListLayout>
       <DataTable key={day + year} caption="Charges en retard" columns={columns} rows={entries} rowKey={({ charge }) => charge.id} />
-    </Panel>
+    </ListLayout>
   </div>;
 }

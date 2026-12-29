@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Alert, Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, Select, Textarea, type Column } from "@university/ui";
+import { Alert, Badge, Button, countViews, DataTable, Input, ListLayout, ListViews, PageHeader, Select, Textarea, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
@@ -22,7 +22,8 @@ export function DiscountsPage() {
   const [message, setMessage] = useState("");
   const data = mockFinance.list();
   const charges = data.charges.filter((item) => item.status === "active" && chargeBalance(item) > 0);
-  const rows = data.discounts.filter((item) => (!chargeId || item.chargeId === chargeId) && (!status || item.status === status));
+  const filtered = data.discounts.filter((item) => (!chargeId || item.chargeId === chargeId));
+  const rows = filtered.filter((entry) => !status || entry.status === status);
   const columns: Column<Discount>[] = [
     { id: "charge", label: "Charge", render: (item) => {
       const charge = data.charges.find(({ id }) => id === item.chargeId);
@@ -39,19 +40,16 @@ export function DiscountsPage() {
     <Button size="sm" onClick={() => setAction({ decision: "approved", item })}>Approuver</Button>
     <Button size="sm" variant="outline" onClick={() => setAction({ decision: "rejected", item })}>Refuser</Button>
   </div> });
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Remises" }]} />
-    <PageHeader title="Remises et exonérations" description="Demandez une réduction du montant dû et suivez sa décision."
+  return <div className="ui-list-page">
+    <PageHeader title="Remises et exonérations"
       action={canRequestDiscount && <Button disabled={!charges.length} onClick={() => { setKind("fixed"); setAction("request"); }}>Demander une remise</Button>} />
     <FinanceNavigation />
     {message && <Alert tone="success">{message}</Alert>}
-    <Panel title="Demandes de remise">
-      <Select label="Statut" value={status} onChange={(event) => setStatus(event.target.value)}>
-        <option value="">Tous les statuts</option>
-        {Object.entries(discountStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-      </Select>
+    <ListViews label="Statut de la remise" value={status} onChange={setStatus}
+      views={countViews(filtered, discountStatuses, (entry) => entry.status, "Toutes")} />
+    <ListLayout>
       <DataTable key={status} caption="Remises et exonérations" columns={columns} rows={rows} rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
     {action === "request" && <AdminFormDialog title="Demander une remise" onClose={() => setAction(undefined)} onSave={(form) => {
       mockAdjustments.requestDiscount(field(form, "charge"), kind, parseMoney(field(form, "value")), field(form, "reason"), profile.id);
       setMessage("Demande enregistrée.");

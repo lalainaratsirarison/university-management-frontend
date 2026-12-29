@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Badge, Breadcrumb, Button, DataTable, Input, PageHeader, Panel, Select, type Column } from "@university/ui";
+import { Badge, Button, countViews, DataTable, Input, ListLayout, ListViews, PageHeader, Select, type Column } from "@university/ui";
 import { AdminFormDialog } from "../../components/AdminFormDialog";
 import { field } from "../../features/academic-structure/StructureEditor";
 import { FinanceNavigation } from "../../features/finance/FinanceNavigation";
@@ -28,18 +28,16 @@ export function CashSessionsPage() {
     { id: "difference", label: "Écart de clôture", render: (row) => row.closing ? formatMoney(row.closing.difference, row.currency) : "—" },
     { id: "status", label: "Statut", render: ({ closing }) => <Badge variant={closing ? "default" : "success"}>{closing ? "Clôturée" : "Ouverte"}</Badge> },
   ];
-  return <div className="ui-dashboard">
-    <Breadcrumb items={[{ label: "Scolarité financière", to: "/finance" }, { label: "Caisse" }]} />
-    <PageHeader title="Sessions de caisse" description="Suivez les encaissements en espèces, le comptage et les écarts."
+  return <div className="ui-list-page">
+    <PageHeader title="Sessions de caisse"
       action={canOperateCash && <Button onClick={() => setCreating(true)}>Ouvrir une caisse</Button>} />
     <FinanceNavigation />
-    <Panel title="Journal de caisse">
-      <Select label="Statut" value={status} onChange={(event) => setStatus(event.target.value)}>
-        <option value="">Tous les statuts</option><option value="open">Ouvertes</option><option value="closed">Clôturées</option>
-      </Select>
+    <ListViews label="Statut de la caisse" value={status} onChange={setStatus}
+      views={countViews(data.cashSessions, { open: "Ouvertes", closed: "Clôturées" }, (row) => row.closing ? "closed" : "open", "Toutes")} />
+    <ListLayout>
       <DataTable key={status} caption="Sessions de caisse" columns={columns} rows={data.cashSessions.filter((row) => !status || Boolean(row.closing) === (status === "closed"))}
         rowKey={({ id }) => id} />
-    </Panel>
+    </ListLayout>
     {creating && <AdminFormDialog title="Ouvrir une caisse" onClose={() => setCreating(false)} onSave={(form) => {
       const session = mockCash.open(field(form, "currency") as Currency, parseMoney(field(form, "opening")), profile.id);
       navigate("/finance/caisse/" + session.id);

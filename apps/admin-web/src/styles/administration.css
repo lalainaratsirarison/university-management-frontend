@@ -40,27 +40,18 @@
   .admin-reference-metrics > :last-child { grid-column: 1 / -1; min-height: auto; }
 }
 
-.admin-configuration-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.admin-configuration-metric { min-height: 6.5rem; align-content: start; }
 .admin-section-nav { display: grid; min-width: 0; }
 .admin-links .ui-button[aria-current="page"], .admin-section-nav .ui-button[aria-current="page"] { border-color: transparent; background: var(--ui-warning); color: var(--ui-on-warning); }
-.admin-configuration-metric strong { overflow-wrap: anywhere; }
-.admin-configuration-metric.ui-card--ink { color: var(--campus-paper); }
-.admin-configuration-metric.ui-card--coral { color: var(--campus-ink); }
 .admin-configuration-icon {
   display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
   border-radius: var(--ui-radius); background: var(--ui-layer);
 }
-.admin-configuration-metric.ui-card--ink .admin-configuration-icon { background: var(--campus-gold); color: var(--campus-ink); }
-.admin-configuration-metric.ui-card--coral .admin-configuration-icon { background: rgb(255 255 255 / 38%); }
 .admin-configuration-list > .ui-search { max-width: 35rem; }
 .admin-configuration-list code { overflow-wrap: anywhere; }
 .admin-configuration-actions { min-width: 13rem; gap: .25rem; }
 .admin-number-preview { font-weight: 700; }
 @media (max-width: 560px) {
-  .admin-configuration-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .admin-configuration-metrics > :last-child { grid-column: 1 / -1; min-height: auto; }
-}
+    }
 
 .admin-operations-grid {
   display: grid;
@@ -165,3 +156,7 @@
   .admin-workflow-step-roles { max-width: none; flex-basis: 100%; justify-content: start; margin-inline-start: 3.25rem; }
   .admin-workflow-summary { grid-template-columns: minmax(0, 1fr); }
 }
+
+.admin-figures { display: flex; flex-wrap: wrap; border: 1px solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-surface); }
+.admin-figure { display: grid; flex: 1 1 9rem; align-content: start; gap: .125rem; padding: .875rem 1.125rem; }
+.admin-figure strong { font: 600 1.375rem/1.25 var(--ui-font-heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
