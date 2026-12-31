@@ -78,6 +78,8 @@
 .ui-menu-list .ui-nav-link { min-height: 2.75rem; }
 .ui-page-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
 .ui-page-heading h1 { margin-block: .375rem; }
+/* Un nom long se coupe au lieu d’élargir la page. */
+.ui-portal h1 { overflow-wrap: anywhere; }
 .ui-page-heading p { color: var(--ui-muted); max-width: 65ch; }
 .ui-breadcrumb ol { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
 .ui-breadcrumb li:not(:first-child)::before { content: "/"; margin-right: .5rem; color: var(--ui-muted); }
