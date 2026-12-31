@@ -27,8 +27,8 @@ function ago(at: string, now: Date) {
   return minutes > -1440 ? relative.format(Math.round(minutes / 60), "hour") : relative.format(Math.round(minutes / 1440), "day");
 }
 
-function todaySessions(day: string) {
-  const sheets = new Map(mockAttendance.list().sheets.map((sheet) => [sheet.occurrence.id, sheet.status]));
+function todaySessions(day: string, withCalls: boolean) {
+  const sheets = new Map(!withCalls ? [] : mockAttendance.list().sheets.map((sheet) => [sheet.occurrence.id, sheet.status]));
   return publishedOccurrences().filter(({ occurrence }) => occurrence.date === day)
     .sort((a, b) => a.occurrence.start.localeCompare(b.occurrence.start))
     .map(({ occurrence }) => ({ occurrence, status: sheets.get(occurrence.id) ?? "planned" as const }));
@@ -57,7 +57,7 @@ export function DashboardPage() {
   const rights = adminTaskRights(admin);
   const decides = rights.proofs || rights.enrollments || rights.validateGrades || rights.publishGrades || rights.documents || rights.payments;
   const tasks = attempt(() => adminTasks(rights, now)).data;
-  const sessions = admin.canReadSchedule ? attempt(() => todaySessions(day)) : undefined;
+  const sessions = admin.canReadSchedule ? attempt(() => todaySessions(day, admin.canReadAttendance)) : undefined;
   const year = activeAcademicYear() ?? currentAcademicYear;
   const enrollments = admin.canReadStudents ? attempt(() => mockStudents.list()).data
     ?.flatMap((student) => student.enrollments.filter((entry) => entry.year === year)) : undefined;
@@ -91,7 +91,8 @@ export function DashboardPage() {
             : sessions.data.length ? <Card><DayAgenda clock={clock} sessions={sessions.data.map(({ occurrence, status }) => ({
               id: occurrence.id, title: occurrence.subject, detail: [occurrence.roomLabel, occurrence.teacherName].filter(Boolean).join(", "),
               date: occurrence.date, start: occurrence.start, end: occurrence.end, cancelled: occurrence.status === "cancelled",
-              action: occurrence.status !== "cancelled" && (status !== "planned" || occurrence.start <= clock) && <Badge variant={status === "closed" || status === "validated" ? "success" : "default"}>
+              moved: occurrence.status === "moved",
+              action: admin.canReadAttendance && occurrence.status !== "cancelled" && (status !== "planned" || occurrence.start <= clock) && <Badge variant={status === "closed" || status === "validated" ? "success" : "default"}>
                 {status === "planned" ? "Appel à faire" : sheetStatuses[status]}</Badge>,
             }))} /></Card> : <p className="ui-muted">Aucune séance publiée pour aujourd’hui.</p>}
         </HomeSection>}

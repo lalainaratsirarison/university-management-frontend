@@ -50,7 +50,7 @@ function SearchPanel({ sections, onSearch, placeholder, onClose }: Omit<Paramete
   }
 
   return <div ref={panel} className="ui-stack" onKeyDown={onKeyDown}>
-    <SearchInput label="Rechercher" placeholder={placeholder} value={query} autoFocus autoComplete="off" onChange={(event) => setQuery(event.target.value)} />
+    <SearchInput label="Rechercher" placeholder={placeholder} value={query} data-autofocus autoComplete="off" onChange={(event) => setQuery(event.target.value)} />
     <div role="status" className="ui-muted">
       {failed && <p>Les dossiers n’ont pas pu être lus. Seules les rubriques sont proposées.</p>}
       {!failed && !results.length && <p>Aucun résultat. Vérifiez l’orthographe, ou essayez un matricule ou une rubrique.</p>}

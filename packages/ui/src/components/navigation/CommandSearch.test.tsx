@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { Home } from "lucide-react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { CommandSearch } from "./CommandSearch";
 import { PortalLayout } from "../../layouts/PortalLayout";
 
 function Where() { return <p data-testid="where">{useLocation().pathname}</p>; }
@@ -59,5 +60,15 @@ describe("recherche globale", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Aucun résultat");
     type("panne");
     expect(screen.getByRole("status")).toHaveTextContent("Les dossiers n’ont pas pu être lus");
+  });
+
+  it("place le curseur dans le champ, même si le navigateur vise d’abord le bouton de fermeture", () => {
+    const showModal = vi.spyOn(HTMLDialogElement.prototype, "showModal").mockImplementation(function (this: HTMLDialogElement) {
+      this.open = true;
+      this.querySelector("button")?.focus();
+    });
+    render(<MemoryRouter><CommandSearch open onClose={() => {}} sections={[]} placeholder="Rechercher" /></MemoryRouter>);
+    expect(input()).toHaveFocus();
+    showModal.mockRestore();
   });
 });

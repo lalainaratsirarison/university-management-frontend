@@ -14,7 +14,11 @@ export function Dialog({ open, title, children, onClose, className }: {
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // React ne transmet pas « autofocus » : sans cela, le navigateur vise le bouton de fermeture.
+      dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (

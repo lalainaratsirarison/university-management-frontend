@@ -41,3 +41,10 @@ it("change de semaine et revient à la semaine en cours", () => {
   fireEvent.click(screen.getByRole("button", { name: "Cette semaine" }));
   expect(change.mock.calls).toEqual([["2026-09-28"], ["2026-09-07"]]);
 });
+
+it("rend chaque séance accessible au clavier, même sans lien", () => {
+  show([entry("A", "2026-09-07", "08:00", "09:00")]);
+  const article = screen.getByText("Cours A").closest("article")!;
+  article.focus();
+  expect(article).toHaveFocus();
+});

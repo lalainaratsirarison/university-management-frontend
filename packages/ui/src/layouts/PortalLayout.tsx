@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Bell, CircleHelp, GraduationCap, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Search, Settings } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "../components/actions/Button";
 import { Dialog } from "../components/feedback/Dialog";
+import { PageBoundary } from "../components/feedback/PageBoundary";
 import { EmptyState } from "../components/feedback/EmptyState";
 import { Avatar } from "../components/data-display/Avatar";
 
@@ -37,6 +38,7 @@ export function PortalLayout({ space, name, detail, navigation, footer = [profil
   searchHint?: string;
   onSignOut?: () => void;
 }) {
+  const { pathname } = useLocation();
   const [dialog, setDialog] = useState<"menu" | "search" | "notifications" | "help">();
   const close = () => setDialog(undefined);
   const narrow = useNarrowScreen();
@@ -88,7 +90,7 @@ export function PortalLayout({ space, name, detail, navigation, footer = [profil
         </Link>
       </div>
     </header>
-    <main id="main" className="ui-portal-main" tabIndex={-1}>{children}</main>
+    <main id="main" className="ui-portal-main" tabIndex={-1}><PageBoundary page={pathname}>{children}</PageBoundary></main>
     <nav className="ui-bottom-nav" aria-label="Navigation mobile">
       <PortalNavigation entries={mobile} />
       <Button variant="ghost" className="ui-nav-link" onClick={() => setDialog("menu")}><Menu size={20} aria-hidden="true" /><span className="ui-nav-label">Plus</span></Button>

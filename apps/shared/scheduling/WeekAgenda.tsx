@@ -50,7 +50,7 @@ export function WeekAgenda({ first, entries, onWeekChange, subjectLink, actions,
           <div>
             {lanes.map(({ entry, lane, lanes: total }) => {
               const link = subjectLink?.(entry);
-              return <article key={entry.id} className="week-entry" data-status={entry.status}
+              return <article key={entry.id} className="week-entry" tabIndex={0} data-status={entry.status}
                 data-current={(day === today && entry.start <= clock && entry.end > clock && entry.status !== "cancelled") || undefined}
                 style={position({ "--from": hours(entry.start) - opening, "--span": hours(entry.end) - hours(entry.start), "--lane": lane, "--lanes": total })}>
                 <small>{entry.start}–{entry.end}</small>

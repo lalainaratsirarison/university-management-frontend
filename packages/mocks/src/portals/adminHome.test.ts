@@ -67,3 +67,10 @@ it("ne propose rien sans droit", () => {
   absence(); evaluation("review");
   expect(only({})).toEqual([]);
 });
+
+it("compte aussi les documents générés, que la file de vérification présente", () => {
+  const record = { id: "D1", title: "Certificat", confidential: false, links: [], versions: [{ status: "generated" }], history: [] } as unknown as DocumentRecord;
+  const store = (documents: DocumentRecord[]) => saved.set("inedit.admin.demo.documents.v1", JSON.stringify({ documents, types: [], templates: [], nextNumber: 3 }));
+  store([record, { ...record, id: "D2", archived: { at: "2026-09-01T08:00:00Z", actorId: "ADM-001", reason: "Doublon" } }]);
+  expect(only({ documents: true })).toEqual([expect.objectContaining({ id: "documents", count: 1 })]);
+});

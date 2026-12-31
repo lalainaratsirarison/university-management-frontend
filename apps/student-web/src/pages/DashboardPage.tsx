@@ -14,7 +14,7 @@ import { canJustify, studentYear } from "../studentRecords";
 import { useStudent } from "../useStudent";
 
 const homeSession = ({ id, subject, date, start, end, status, roomLabel, teacherName }: Occurrence): HomeSession =>
-  ({ id, title: subject, detail: [roomLabel, teacherName].filter(Boolean).join(", "), date, start, end, cancelled: status === "cancelled" });
+  ({ id, title: subject, detail: [roomLabel, teacherName].filter(Boolean).join(", "), date, start, end, cancelled: status === "cancelled", moved: status === "moved" });
 
 export function DashboardPage() {
   const student = useStudent();
@@ -26,7 +26,7 @@ export function DashboardPage() {
   const absences = entries.filter(canJustify);
   return <div className="home">
     <PageHeader title={"Bonjour " + student.name.split(" ")[0]} description={capitalized(dayLabel(day))} />
-    <NextSession session={upcoming(sessions, day, clock)} day={day} clock={clock} />
+    <NextSession session={upcoming(sessions, day, clock)} day={day} clock={clock} hadSession={daily.some(({ cancelled }) => !cancelled)} />
     <div className="home-columns">
       <div>
         <HomeSection title="À faire">

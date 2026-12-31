@@ -253,3 +253,15 @@ it("ne montre pas à l’enseignant la décision sur un justificatif", async () 
   expect(await screen.findByText("Appel clôturé")).toBeInTheDocument();
   expect(screen.queryByText(/cardiologie/)).not.toBeInTheDocument();
 });
+
+it("propose de réessayer quand les données de l’accueil sont illisibles", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.setSystemTime(new Date(2026, 8, 7, 18));
+  publish((entries) => [...entries, { ...entries[0], id: "SEA-0009", date: "2026-09-08" }]);
+  localStorage.setItem("inedit.admin.demo.attendance.v1", "{abîmé");
+  await openPage("/");
+  expect(await screen.findByText("Cette page n’a pas pu être affichée.")).toBeInTheDocument();
+  localStorage.removeItem("inedit.admin.demo.attendance.v1");
+  fireEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+  expect(await screen.findByRole("heading", { name: "Plus de cours aujourd’hui" })).toBeInTheDocument();
+});

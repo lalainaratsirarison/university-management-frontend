@@ -43,3 +43,14 @@ it("fait avancer l’heure et change de jour sans recharger", () => {
   act(() => { vi.advanceTimersByTime(30_000); });
   expect(screen.getByText("2026-09-08 00:00")).toBeInTheDocument();
 });
+
+it("distingue une journée terminée d’un jour sans cours", () => {
+  render(<MemoryRouter><NextSession day="2026-09-04" clock="18:00" hadSession session={session("A", "10:15", "12:15")} /></MemoryRouter>);
+  expect(screen.getByRole("heading", { name: "Plus de cours aujourd’hui" })).toBeInTheDocument();
+});
+
+it("signale une séance reportée en tête et dans la journée", () => {
+  const moved = { ...session("A", "14:00", "16:00"), moved: true };
+  render(<MemoryRouter><NextSession day="2026-09-07" clock="09:00" session={moved} /><DayAgenda clock="09:00" sessions={[moved]} /></MemoryRouter>);
+  expect(screen.getAllByText("Reportée")).toHaveLength(2);
+});

@@ -1,6 +1,6 @@
 import { activeAcademicYear } from "../academic-years/mockAcademicYears";
 import { mockAttendance } from "../attendance/mockAttendance";
-import { documentStatus, type DocumentAccess } from "../documents/documentModels";
+import { awaitsReview, type DocumentAccess } from "../documents/documentModels";
 import { mockDocuments } from "../documents/mockDocuments";
 import { mockEvaluations } from "../evaluations/mockEvaluations";
 import { readFinance } from "../finance/financeStorage";
@@ -55,7 +55,7 @@ export function adminTasks(rights: AdminTaskRights, now: Date): AdminTask[] {
       to: "/evaluations?statut=validated", section: "/evaluations" });
   }
   if (rights.documents) {
-    const documents = mockDocuments.list(rights.documentAccess).filter((record) => documentStatus(record) === "pending");
+    const documents = mockDocuments.list(rights.documentAccess).filter(awaitsReview);
     add({ id: "documents", label: "Documents à vérifier", count: documents.length, detail: summary(documents.map(({ title }) => title)),
       to: "/documents/validations", section: "/documents/validations" });
   }

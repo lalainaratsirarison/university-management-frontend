@@ -5,7 +5,7 @@ import { useAdmin } from "../../layouts/AdminLayout";
 import { normalizeSearch } from "@university/mocks/roles/models";
 import { DocumentNavigation } from "./DocumentNavigation";
 import { DocumentStatusBadge, DocumentTable } from "./DocumentTable";
-import { documentCategories, documentStatus, documentStatuses } from "@university/mocks/documents/documentModels";
+import { documentCategories, awaitsReview, documentStatus, documentStatuses } from "@university/mocks/documents/documentModels";
 import { mockDocuments } from "@university/mocks/documents/mockDocuments";
 
 export function DocumentDirectory({ queue = false }: { queue?: boolean }) {
@@ -17,8 +17,7 @@ export function DocumentDirectory({ queue = false }: { queue?: boolean }) {
   const [status, setStatus] = useState("");
   const student = params.get("etudiant");
   const scoped = records.filter((item) => !student || item.links.some(({ studentId }) => studentId === student));
-  const awaitingReview = (item: typeof scoped[number]) => item.versions[0].status === "pending" || item.versions[0].status === "generated";
-  const filtered = scoped.filter((item) => (!category || item.category === category) && (!queue || (!item.archived && awaitingReview(item)))
+  const filtered = scoped.filter((item) => (!category || item.category === category) && (!queue || awaitsReview(item))
     && normalizeSearch([item.title, item.reference, item.typeName, ...item.links.map(({ label }) => label)].join(" ")).includes(normalizeSearch(query)));
   const rows = filtered.filter((item) => !status || documentStatus(item) === status);
   const [current, setCurrent] = useState<string>();

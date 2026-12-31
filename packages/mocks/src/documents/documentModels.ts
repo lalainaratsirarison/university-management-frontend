@@ -46,6 +46,9 @@ export function documentStatus(record: DocumentRecord, day = documentDay()): Doc
   return version.status;
 }
 
+/** Décision attendue sur la dernière version, déposée ou générée. */
+export const awaitsReview = ({ archived, versions: [{ status }] }: DocumentRecord) => !archived && (status === "pending" || status === "generated");
+
 export function mayReadDocument(record: DocumentRecord, access: DocumentAccess) {
   return access.read && (!record.confidential || access.confidential);
 }

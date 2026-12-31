@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, configure, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { beforeAll, expect, it } from "vitest";
+import { beforeAll, expect, it, vi } from "vitest";
 import { mockAttendance } from "@university/mocks/attendance/mockAttendance";
 import { useMemoryStorage } from "@university/mocks/portals/testData";
+import { initialRoles } from "@university/mocks/roles/fixtures";
 import App from "./App";
 
 configure({ asyncUtilTimeout: 12000 });
@@ -65,4 +66,24 @@ it("signale des données illisibles au lieu d’annoncer que tout est traité", 
   saved.delete("inedit.admin.demo.attendance.v1");
   fireEvent.click(screen.getAllByRole("button", { name: "Réessayer" })[0]);
   expect(screen.getByRole("heading", { level: 1, name: "3 éléments attendent une décision" })).toBeInTheDocument();
+});
+
+it("propose de réessayer quand l’année universitaire est illisible", async () => {
+  saved.set("inedit.admin.demo.academic-years.v1", "{abîmé");
+  await open();
+  expect(await screen.findByText("Cette page n’a pas pu être affichée.")).toBeInTheDocument();
+  saved.delete("inedit.admin.demo.academic-years.v1");
+  fireEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+  expect(await screen.findByRole("heading", { level: 1, name: "3 éléments attendent une décision" })).toBeInTheDocument();
+});
+
+it("montre l’état des appels seulement avec le droit de lire les présences", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 8, 7, 9) });
+  try {
+    const without = initialRoles.map((role) => ({ ...role, permissions: role.permissions.filter((entry) => entry !== "attendance.read") }));
+    localStorage.setItem("inedit.admin.demo.roles.v5", JSON.stringify(without));
+    await open("Direction · lecture seule");
+    expect(await screen.findByText("Algorithmique et programmation")).toBeInTheDocument();
+    expect(screen.queryByText("Appel à faire")).not.toBeInTheDocument();
+  } finally { vi.useRealTimers(); }
 });

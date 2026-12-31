@@ -17,7 +17,7 @@ const callAction = ({ status }: TeacherCall) => status === "planned" ? "Faire l�
 function homeSession(call: TeacherCall): HomeSession {
   const { occurrence, maintained } = call;
   return {
-    id: occurrence.id, title: occurrence.subject, date: occurrence.date, start: occurrence.start, end: occurrence.end, cancelled: !maintained,
+    id: occurrence.id, title: occurrence.subject, date: occurrence.date, start: occurrence.start, end: occurrence.end, cancelled: !maintained, moved: occurrence.status === "moved",
     detail: [occurrence.roomLabel, ...occurrence.targets.map(({ label }) => label)].filter(Boolean).join(", "),
     action: maintained && isDone(call) && <Badge variant="success"><Check size={14} aria-hidden="true" />Appel clôturé</Badge>,
   };
@@ -48,7 +48,7 @@ export function DashboardPage() {
   return <div className="home">
     <PageHeader title={capitalized(dayLabel(day))}
       description={maintained ? maintained + (maintained > 1 ? " séances" : " séance") + " aujourd’hui" : undefined} />
-    <NextSession session={next} day={day} clock={clock} action={nextCall && !isDone(nextCall) &&
+    <NextSession session={next} day={day} clock={clock} hadSession={maintained > 0} action={nextCall && !isDone(nextCall) &&
       <Link to={sheetPath(nextCall.occurrence.id)} className="ui-button ui-button--primary"><ClipboardCheck size={18} aria-hidden="true" />{callAction(nextCall)}</Link>} />
     <div className="home-columns">
       <div>
